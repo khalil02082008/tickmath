@@ -13,8 +13,11 @@ service cloud.firestore {
     }
 
     // Each player's own runs, solved questions and settings: private.
+    // The site's host (the owner's two accounts) can read everything for the Host dashboard.
+    function isHost() { return request.auth != null && request.auth.uid in ['NWUFIfF3Q1VMobygTIsHTBbQDgl2', 'yWPlNqw73VYYnDRrPr1gC0i8UFa2']; }
     match /users/{uid} {
       allow read, write: if isMe(uid);
+      allow read: if isHost();
     }
 
     // Best score per mode, shown on the leaderboard: anyone can read, only you can write yours.
@@ -94,7 +97,7 @@ service cloud.firestore {
 
     // 1v1 matches. Each player can only write their own score; the invited player accepts or declines.
     match /matches/{id} {
-      allow read: if signedIn() && (request.auth.uid in resource.data.players || resource.data.to == request.auth.uid);
+      allow read: if signedIn() && (request.auth.uid in resource.data.players || resource.data.to == request.auth.uid || isHost());
       allow create: if signedIn()
         && request.resource.data.from == request.auth.uid
         && request.resource.data.players is list && request.resource.data.players.size() == 2

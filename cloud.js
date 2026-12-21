@@ -283,6 +283,30 @@ async function boot() {
     notify(kind, id) { if (cfg.pushUrl && !emu) send({ op: kind, id }).catch(() => { }); }
   };
   api.push = push;
+  // ---------- Host dashboard: reads everyone's data; firestore.rules only allow this for the host accounts ----------
+  // (?emu&host=<uid> on localhost picks a test host for the emulator.)
+  api.hosts = emu ? (new URLSearchParams(location.search).get('host') || '').split(',') : (cfg.hosts || []);
+  api.admin = {
+    async load(day) {
+      const ms = v => (v && v.toMillis) ? v.toMillis() : 0;
+      const [u, b, p, m, n, d] = await Promise.all([
+        F.getDocs(F.collection(db, 'users')),
+        F.getDocs(F.collection(db, 'board')),
+        F.getDocs(F.collection(db, 'profiles')),
+        F.getDocs(F.query(F.collection(db, 'matches'), F.orderBy('created', 'desc'), F.limit(200))),
+        F.getCountFromServer(F.collection(db, 'matches')),
+        F.getCountFromServer(F.collection(db, 'daily', day, 'scores'))
+      ]);
+      return {
+        at: Date.now(),
+        users: u.docs.map(x => { const v = x.data(); return { uid: x.id, name: v.name || '', runs: Array.isArray(v.runs) ? v.runs : [], solved: v.solved ? Object.keys(v.solved).length : 0, updated: ms(v.updated) }; }),
+        board: b.docs.map(x => ({ uid: x.id, ...x.data(), updated: ms(x.get('updated')) })),
+        profiles: p.docs.map(x => ({ uid: x.id, ...x.data(), seen: ms(x.get('seen')) })),
+        matches: m.docs.map(x => ({ id: x.id, ...x.data(), created: ms(x.get('created')) })),
+        matchCount: n.data().count, daily: d.data().count
+      };
+    }
+  };
   api.vs = vs;
   QF.ready(api);
   A.getRedirectResult(auth).then(r => r && newGoogleUser(r)).catch(() => { });

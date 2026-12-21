@@ -180,6 +180,25 @@ nav a{position:relative}
 .vsScore{font:600 24px/1.2 "Inter Tight",sans-serif;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
 .vsPick{display:grid;gap:14px;margin:6px 0 4px}.vsPick .seg button{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
 .vsPush{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}.vsPush p{margin:0;flex:1 1 220px}
+/* host dashboard */
+.adTiles{grid-template-columns:repeat(4,minmax(0,1fr))}.adTiles div{padding:14px 10px 14px 0}
+.adChart{position:relative;margin:8px 0 28px;max-width:860px}
+.adBars{display:flex;align-items:flex-end;gap:2px;height:160px;border-bottom:1px solid var(--line);padding-top:18px}
+.adBars>div{flex:1;height:100%;display:flex;align-items:flex-end;cursor:default;position:relative}
+.adBars i{display:block;width:100%;min-height:2px;background:var(--acc);border-radius:4px 4px 0 0}
+.adBars>div:hover i,.adBars>div.on i{opacity:.75}
+.adAx{display:flex;gap:2px;font-size:12px;color:var(--mute);margin-top:6px}.adAx span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.adTip{position:absolute;top:0;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:8px;pointer-events:none;white-space:nowrap}
+.adTools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px}.adTools input{flex:1 1 220px;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+.adWrap{overflow-x:auto;margin-bottom:28px}
+.adTable{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+.adTable th{text-align:left;font-weight:600;color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.adTable th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}.adTable th[aria-sort] button{color:var(--ink)}
+.adTable td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.adTable td.n,.adTable th.n{text-align:right;font-variant-numeric:tabular-nums}
+.adTable tbody tr{cursor:pointer}.adTable tbody tr:hover{background:var(--surf)}
+.adTable .who2 b{display:block}.adTable .who2 span{font-size:13px;color:var(--mute)}
+.adLinks{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
 .recent{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
 .recent li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
 .recent .W{color:#2f9e5f;font-weight:700}.recent .L{color:var(--bad);font-weight:700}.recent .D{color:var(--mute);font-weight:700}
@@ -418,6 +437,7 @@ body.authOn{overflow:hidden}
    <div class="authCard">
     <form id="meForm"><label>Name on the leaderboard<input id="meName" maxlength="24"></label><button class="btn" type="submit">Save name</button></form>
     <p class="aMsg" id="meMsg" aria-live="polite"></p>
+    <a class="btn" id="meHost" href="#admin" hidden style="width:100%;margin-top:8px;text-align:center;text-decoration:none">Host dashboard</a>
     <button type="button" class="btn line" id="meOut" style="width:100%;margin-top:8px">Sign out</button>
     <button type="button" class="delAcct" id="meDel">Delete my account</button>
    </div>
@@ -515,6 +535,13 @@ body.authOn{overflow:hidden}
 </section>
 
 <!-- LEARN -->
+<section class="view" id="v-admin">
+  <div class="band"><div class="wrap">
+    <h2 class="sec">Host dashboard</h2>
+    <p class="lede" id="adLede" hidden>Only you can see this page. Numbers come straight from the database each time you open it.</p>
+    <div id="adBody"></div>
+  </div></div>
+</section>
 <section class="view" id="v-vs">
   <div class="band"><div class="wrap">
     <h2 class="sec">1v1</h2>
@@ -1100,7 +1127,7 @@ function mergeCloud(d){
  if(d.solved&&typeof d.solved==='object'){for(const k in d.solved)if(!solved[k])solved[k]=d.solved[k];LS.set('qf.solved',solved)}
 }
 const initials=n=>(n||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
-function drawAcct(){const a=$('acct');a.hidden=!C;a.innerHTML=ME?`<span class="av">${esc(initials(ME.name))}</span>${esc(ME.name.split(' ')[0])}`:'Sign in'}
+function drawAcct(){const h=$('meHost');if(h)h.hidden=!isHost();if(location.hash==='#admin')drawAdmin();const a=$('acct');a.hidden=!C;a.innerHTML=ME?`<span class="av">${esc(initials(ME.name))}</span>${esc(ME.name.split(' ')[0])}`:'Sign in'}
 let authMode='in',authFirst=false;
 function setMode(m){authMode=m;const up=m==='up';$('nameWrap').hidden=!up;$('aSubmit').textContent=up?'Create account':'Sign in';$('aToggle').textContent=up?'Have an account? Sign in':'New here? Create an account';$('aPw').autocomplete=up?'new-password':'current-password';$('aMsg').textContent='';$('aMsg').className='aMsg'}
 function showAuth(first){
@@ -1448,6 +1475,92 @@ function vsLate(m){
 }
 function vsAgain(){const l=VS.last;VS.onClose=null;closeSheet();if(!l)return;if(l.kind==='ranked')vsFind();else vsChallenge(l.opp,{mode:l.mode,dur:l.dur})}
 
+// ---------- Host dashboard: only host accounts (firebase-config.js hosts); the database rules enforce it ----------
+const isHost=()=>!!(ME&&C&&C.hosts&&C.hosts.includes(ME.uid));
+const AD={d:null,sort:'last',dir:-1,q:'',busy:false};
+const CLASSIC_KEY=cfgKey(PRESETS.classic);
+const bestClassic=rs=>{let m=null;rs.forEach(r=>{if(r&&typeof r.score==='number'&&typeof r.key==='string'&&(r.key===CLASSIC_KEY||r.key.startsWith('daily:')||r.key.startsWith('practice:daily:'))&&(m==null||r.score>m))m=r.score});return m};
+const ago=t=>{if(!t)return '–';const m=Math.round((Date.now()-t)/60000);if(m<2)return 'now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';const d=Math.round(h/24);return d<31?d+' d ago':new Date(t).toLocaleDateString()};
+async function drawAdmin(force){
+ const el=$('adBody');
+ if(!C){el.innerHTML='<p class="small">Loading…</p>';return}
+ $('adLede').hidden=!isHost();
+ if(!isHost()){el.innerHTML='<p class="small">This page is only for the site\'s host.</p>';return}
+ if(AD.d&&!force)return adRender();
+ if(AD.busy)return;AD.busy=true;
+ if(!AD.d)el.innerHTML='<p class="small">Loading every player…</p>';
+ try{AD.d=await C.admin.load(today())}catch(e){AD.busy=false;el.innerHTML='<p class="small">Couldn\'t load: '+esc(e.message||String(e))+'</p><button type="button" class="btn line sm" data-ad="refresh">Try again</button>';return}
+ AD.busy=false;adRender();
+}
+function adPlayers(){
+ const d=AD.d,map=new Map(),get=id=>{if(!map.has(id))map.set(id,{uid:id,name:'',username:'',runs:[],solved:0,board:null,prof:null,last:0});return map.get(id)};
+ d.users.forEach(u=>{const p=get(u.uid);p.name=u.name||p.name;p.runs=u.runs;p.solved=u.solved;p.last=Math.max(p.last,u.updated||0,...u.runs.map(r=>+r.at||0))});
+ d.board.forEach(b=>{const p=get(b.uid);p.board=b;p.name=p.name||b.name||'';p.last=Math.max(p.last,b.updated||0)});
+ d.profiles.forEach(f=>{const p=get(f.uid);p.prof=f;p.username=f.username||'';p.last=Math.max(p.last,f.seen||0)});
+ const wk=Date.now()-7*864e5;
+ return [...map.values()].map(p=>({...p,best:bestClassic(p.runs)??(p.board&&p.board.classic!=null?p.board.classic:null),drills:p.runs.length,week:p.runs.filter(r=>+r.at>wk).length,tro:p.prof?(p.prof.trophies??1000):null,wl:p.prof?(p.prof.w||0)+'–'+(p.prof.l||0):'–',wins:p.prof?p.prof.w||0:-1}));
+}
+function adRender(){
+ const d=AD.d,P=adPlayers(),wk=Date.now()-7*864e5,day=Date.now()-864e5;
+ const allRuns=P.flatMap(p=>p.runs.map(r=>({at:+r.at||0,uid:p.uid})));
+ const tile=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+ // last 14 days
+ const days=[];for(let i=13;i>=0;i--){const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()-i);days.push({t:+t,n:0,u:new Set()})}
+ const end=days[days.length-1].t+864e5;
+ allRuns.forEach(r=>{if(r.at<days[0].t||r.at>=end)return;const x=days.find((d,i)=>r.at>=d.t&&(i===days.length-1||r.at<days[i+1].t));x.n++;x.u.add(r.uid)});
+ const mx=Math.max(1,...days.map(x=>x.n));
+ const dn=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',day:'numeric'});
+ const q=AD.q.trim().toLowerCase();
+ let rows=P.filter(p=>!q||(p.name+' '+p.username+' '+p.uid).toLowerCase().includes(q));
+ const key={name:p=>(p.username||p.name||'').toLowerCase(),best:p=>p.best??-1,drills:p=>p.drills,week:p=>p.week,tro:p=>p.tro??-1,wl:p=>p.wins,last:p=>p.last}[AD.sort];
+ rows.sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*AD.dir});
+ const th=(k,l,n)=>`<th${n?' class="n"':''}${AD.sort===k?` aria-sort="${AD.dir>0?'ascending':'descending'}"`:''}><button type="button" data-sort="${k}">${l}${AD.sort===k?(AD.dir>0?' ↑':' ↓'):''}</button></th>`;
+ const kinds=d.matches.reduce((o,m)=>(o[m.kind]=(o[m.kind]||0)+1,o),{});
+ $('adBody').innerHTML=`
+ <div class="tiles adTiles">
+  ${tile(P.length,'Players with an account')}${tile(P.filter(p=>p.last>wk).length,'Active in the last 7 days')}${tile(P.filter(p=>p.last>day).length,'Active in the last 24 h')}${tile(d.daily,'Daily challenge today')}
+  ${tile(allRuns.length.toLocaleString(),'Drills played (synced)')}${tile(allRuns.filter(r=>r.at>wk).length.toLocaleString(),'Drills in the last 7 days')}${tile(d.profiles.length,'1v1 players')}${tile(d.matchCount,'1v1 matches')}
+ </div>
+ <h3>Drills per day, last 14 days</h3>
+ <div class="adChart" id="adChart"><div class="adBars" role="img" aria-label="Drills per day for the last 14 days">${days.map((x,i)=>`<div data-i="${i}" tabindex="0" aria-label="${dn(x.t)}: ${x.n} drills by ${x.u.size} players"><i style="height:${x.n/mx*100}%"></i></div>`).join('')}</div>
+ <div class="adAx">${days.map((x,i)=>`<span>${i%2===days.length%2?'':dn(x.t)}</span>`).join('')}</div><div class="adTip" id="adTip" hidden></div>
+ <p class="small">Peak ${mx===1&&!days.some(x=>x.n)?'none yet':mx+' drills in a day'}. Only players with an account are counted: guests play on their own device.</p></div>
+ <h3>Players</h3>
+ <div class="adTools"><input id="adQ" placeholder="Search name or username" value="${esc(AD.q)}" aria-label="Search players"><button type="button" class="btn line sm" data-ad="refresh">Refresh</button></div>
+ <div class="adWrap"><table class="adTable"><thead><tr>${th('name','Player')}${th('best','Best Classic',1)}${th('drills','Drills',1)}${th('week','Last 7 days',1)}${th('tro','Trophies',1)}${th('wl','1v1 W–L',1)}${th('last','Last active')}</tr></thead>
+ <tbody>${rows.map(p=>`<tr data-uid="${esc(p.uid)}"><td class="who2"><b>${esc(p.name||'(no name)')}</b><span>${p.username?esc(atU(p.username)):'no username'}</span></td><td class="n">${p.best!=null?p.best+' '+badge(tierOf(p.best)):'–'}</td><td class="n">${p.drills}</td><td class="n">${p.week}</td><td class="n">${p.tro??'–'}</td><td class="n">${p.wl}</td><td>${ago(p.last)}</td></tr>`).join('')||'<tr><td colspan="7" class="small">No players match.</td></tr>'}</tbody></table></div>
+ <h3>Recent 1v1 matches</h3>
+ <p class="small">${d.matchCount} in total${d.matches.length?': '+(kinds.ranked||0)+' ranked and '+(kinds.friend||0)+' friend challenges among the latest '+d.matches.length:''}.</p>
+ <ul class="recent" style="max-width:860px">${d.matches.slice(0,25).map(m=>{const [a,b]=m.players||[],nm=id=>esc(atU(m.names?.[id]));return `<li><span>${nm(a)} <b>${m.s?.[a]||0}</b> – <b>${m.s?.[b]||0}</b> ${nm(b)}<span class="small"> · ${m.kind==='ranked'?'Ranked':esc(vsMatchText(m))} · ${m.status==='live'?'played':m.status==='invite'?'not answered':esc(m.status||'')}</span></span><span class="small">${ago(m.created)}</span></li>`}).join('')||'<li><span class="small">No matches yet.</span></li>'}</ul>
+ <h3 style="margin-top:28px">More</h3>
+ <div class="adLinks"><a class="btn line sm" href="https://console.firebase.google.com/u/1/project/quickfire-d3b93/authentication/users" target="_blank" rel="noopener">Emails and sign-up dates (Firebase)</a><a class="btn line sm" href="https://search.google.com/u/1/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fkhalil02082008.github.io%2Ftickmath%2F" target="_blank" rel="noopener">Google search clicks (Search Console)</a><a class="btn line sm" href="https://console.firebase.google.com/u/1/project/quickfire-d3b93/firestore/databases/-default-/usage" target="_blank" rel="noopener">Database usage vs free limit</a></div>
+ <p class="small">Loaded ${new Date(d.at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}.</p>`;
+ AD.days=days.map(x=>({l:dn(x.t),n:x.n,u:x.u.size}));
+}
+function adPlayer(uid){
+ const p=adPlayers().find(x=>x.uid===uid);if(!p)return;
+ const rs=p.runs.slice().sort((a,b)=>(+b.at||0)-(+a.at||0)).slice(0,10);
+ const bests=p.board?Object.entries(PRESETS).filter(([k])=>p.board[k]!=null).map(([k,v])=>`<li><span>${esc(v.name)}</span><span>${p.board[k]}</span></li>`).join(''):'';
+ sheet(`<h3>${esc(p.name||'(no name)')}</h3><p class="small">${p.username?esc(atU(p.username))+' · ':''}Last active ${ago(p.last)} · ${p.solved} interview question${p.solved===1?'':'s'} solved${p.prof?' · '+(p.prof.trophies??1000)+' trophies, '+(p.prof.w||0)+' W '+(p.prof.l||0)+' L '+(p.prof.d||0)+' D':''}</p>
+ ${bests?`<p class="small" style="margin-bottom:0">Best scores</p><ul class="recent">${bests}</ul>`:''}
+ <p class="small" style="margin:14px 0 0">Latest drills</p><ul class="recent">${rs.map(r=>`<li><span>${esc(r.label||'Drill')}<span class="small"> · ${ago(+r.at)}</span></span><span>${+r.score||0}</span></li>`).join('')||'<li><span class="small">No synced drills.</span></li>'}</ul>
+ <p class="small" style="margin-top:12px;word-break:break-all">Account ID ${esc(p.uid)}</p>`);
+}
+$('v-admin').addEventListener('click',e=>{
+ const s=e.target.closest('[data-sort]');if(s){const k=s.dataset.sort;if(AD.sort===k)AD.dir=-AD.dir;else{AD.sort=k;AD.dir=k==='name'?1:-1}return adRender()}
+ if(e.target.closest('[data-ad=refresh]'))return drawAdmin(true);
+ const tr=e.target.closest('tr[data-uid]');if(tr)return adPlayer(tr.dataset.uid);
+});
+$('v-admin').addEventListener('input',e=>{if(e.target.id!=='adQ')return;AD.q=e.target.value;const pos=e.target.selectionStart;adRender();const i=$('adQ');i.focus();i.setSelectionRange(pos,pos)});
+const adTip=e=>{const b=e.target.closest('.adBars>div');const tip=$('adTip');if(!tip)return;
+ document.querySelectorAll('.adBars>div.on').forEach(x=>x.classList.remove('on'));
+ if(!b){tip.hidden=true;return}
+ const x=AD.days[+b.dataset.i],box=$('adChart').getBoundingClientRect(),r=b.getBoundingClientRect();
+ b.classList.add('on');tip.textContent=x.l+': '+x.n+' drills · '+x.u+(x.u===1?' player':' players');tip.hidden=false;
+ tip.style.left=Math.min(Math.max(r.left-box.left+r.width/2,70),box.width-70)+'px'};
+$('v-admin').addEventListener('pointerover',adTip);$('v-admin').addEventListener('focusin',adTip);
+$('v-admin').addEventListener('pointerleave',()=>{const t=$('adTip');if(t)t.hidden=true});
+
 window.QF={ready(api){if(!api.configured)return;C=api;drawAcct();api.onUser(onUser)}};
 function dayStreak(){
  const days=new Set(runs.map(r=>{const d=new Date(r.at);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}));
@@ -1494,13 +1607,13 @@ try{navigator.storage?.persist?.()}catch(e){}
 function initCloud(){}
 
 /* ---------- routing ---------- */
-const VIEWS=['play','vs','learn','prep','stats','ranks'];
+const VIEWS=['play','vs','learn','prep','stats','ranks','admin'];
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'play';
  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v!=='play'){if(G&&!G.over)quit();B.classList.remove('finished')}
- if(v==='vs')drawVs(true);if(v==='stats')drawStats();if(v==='learn')drawLessons();if(v==='ranks'){drawBoard();drawLB()}if(v==='prep'){drawTracks();drawQs()}
+ if(v==='vs')drawVs(true);if(v==='admin')drawAdmin(true);if(v==='stats')drawStats();if(v==='learn')drawLessons();if(v==='ranks'){drawBoard();drawLB()}if(v==='prep'){drawTracks();drawQs()}
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 drawOps();route();initCloud();
