@@ -1197,7 +1197,7 @@ function drawVs(fresh){
   drawFriends();
   if(fresh)vsFriendProfiles(true).then(drawFriends);
  }
- if(fresh&&C)drawTop();
+ if(C&&(fresh||!$('vsTop').innerHTML))drawTop();
 }
 function drawFriends(){
  if(!VS.p||!ME)return;
