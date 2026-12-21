@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a3cdb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quickfire">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Free mental math and interview prep for finance students: timed drills, quant and banking modes, shortcuts, and 74 interview questions with solutions.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Quickfire mental math</title>
+<meta name="claude:search" content="Quickfire is a mental math and interview prep trainer for finance students: timed arithmetic drills with classic, quant trading and investment banking modes, a daily challenge, leaderboard and score history chart. A Learn section teaches calculation shortcuts with a drill for each, and an Interview section has probability, brain teaser, estimation, market making, sequence, accounting and LBO questions with solutions and a mock interview. Cobalt blue and white design with a yellow accent that works on phones with an on-screen keypad. Similar to speed arithmetic tests used for trading and quant interviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Unbounded:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1011);--surf:light-dark(#f4f4f2,#171a1c);--ink:light-dark(#121416,#ecedee);--mute:light-dark(#62666b,#9aa0a6);
+--line:light-dark(#e3e4ec,#262a3a);--acc:light-dark(#2a3cdb,#8b97ff);--accInk:light-dark(#ffffff,#0b0e22);--bad:light-dark(#c4314b,#ff8a9a);
+--blue:light-dark(#2a3cdb,#18208a);--blue2:light-dark(#1f2db3,#10166a);--lemon:#ffd84a;
+--term:var(--blue2);--tInk:#ffffff;--tMute:rgba(255,255,255,.72);--tAcc:var(--lemon);--tLine:rgba(255,255,255,.2);
+--safeB:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"tnum" 1,"cv11" 1}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0;font-weight:700;letter-spacing:-.015em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{font:700 19px/1 "Inter Tight",sans-serif;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo i{width:14px;height:14px;background:var(--acc);display:block;border-radius:3px}
+nav{display:flex;gap:2px;margin-left:auto}
+nav a{color:var(--mute);text-decoration:none;padding:0 14px;font-weight:500;height:60px;display:flex;align-items:center;border-bottom:2px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+nav svg{display:none}
+@media(max-width:700px){
+ header .wrap{height:52px}
+ nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:var(--safeB);z-index:9;margin:0;gap:0}
+ nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;height:58px;font-size:12px;padding:0;border:0}
+ nav svg{display:block;width:22px;height:22px}
+ nav a[aria-current=page]{color:var(--acc)}
+ body{padding-bottom:calc(58px + var(--safeB))}
+ body.playing nav,body.playing header{display:none}
+ body.playing{padding-bottom:0}
+}
+.view{display:none}.view.on{display:block}
+.band{padding-block:clamp(24px,4vw,56px)}
+.band+.band{border-top:1px solid var(--line)}
+h2.sec{font-size:clamp(26px,3.6vw,36px);margin-bottom:8px}
+.lede{color:var(--mute);max-width:42em;margin:0 0 20px}
+.small{font-size:14px;color:var(--mute)}
+.btn{background:var(--acc);color:var(--accInk);border:0;border-radius:10px;padding:0 20px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.big{min-height:54px;font-size:18px;padding:0 30px}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--surf);border:1px solid transparent;border-radius:999px;padding:0 14px;min-height:40px;font-weight:500;font-size:15px;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* play setup */
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.setup{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,5.4vw,52px)}
+.hero p{max-width:32em;color:var(--mute);margin:14px 0 22px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:22px 0}
+.modes button{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:64px;color:var(--ink)}
+.modes button b{display:block;font-weight:600}
+.modes button span{font-size:13px;color:var(--mute)}
+.modes button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:8px}
+.mini div{padding:14px 0 0}
+.mini b{display:block;font:600 26px/1.1 "Inter Tight",sans-serif}
+.mini span{font-size:13px;color:var(--mute)}
+details.cfg{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+details.cfg summary{padding:16px 18px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+details.cfg summary::after{content:"+";font-size:20px;color:var(--mute)}
+details.cfg[open] summary::after{content:"−"}
+details.cfg form{padding:0 18px 16px}
+@media(min-width:861px){details.cfg summary{pointer-events:none}details.cfg summary::after{display:none}}
+.op{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.op label.t{display:flex;align-items:center;gap:10px;font-weight:500;min-height:40px}
+.op input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.rng{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.rng input{width:66px;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.sel{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
+.sel label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px;flex:1 1 140px}
+select{font-size:16px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);min-height:44px}
+/* game terminal */
+.term{background:var(--term);color:var(--tInk);border-radius:18px;padding:clamp(18px,3vw,32px);display:none}
+body.playing .setup,body.finished .setup{display:none}
+body.playing .term.game{display:block}
+.hud{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--tMute);font-size:14px}
+.hud b{font:600 26px/1 "Inter Tight",sans-serif;color:var(--tInk)}
+.qbtn{background:transparent;border:1px solid var(--tLine);color:var(--tMute);border-radius:8px;width:36px;height:36px;margin-right:6px}
+.bar{height:3px;background:var(--tLine);border-radius:3px;overflow:hidden;margin:14px 0 0}
+.bar i{display:block;height:100%;background:var(--tAcc);width:100%}
+.prob{font:600 clamp(46px,10vw,96px)/1.1 "Inter Tight",sans-serif;margin:clamp(28px,7vh,72px) 0 18px;text-align:center;letter-spacing:-.02em}
+.prob.long{font-size:clamp(24px,5.4vw,46px);line-height:1.2}
+.ansrow{display:flex;justify-content:center}
+#ans{width:min(100%,340px);font:600 38px/1 "Inter Tight",sans-serif;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--tLine);background:transparent;color:var(--tInk);caret-color:var(--tAcc)}
+.streak{height:28px;margin-top:12px;text-align:center;color:var(--tAcc);font-weight:600}
+.hint{color:var(--tMute);font-size:13px;text-align:center}
+.flash{animation:fl .2s}.shake{animation:sh .28s}
+@keyframes fl{from{color:var(--tAcc)}}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.flash,.shake{animation:none}}
+.pad{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.touch .pad{display:grid}
+.pad button{background:#1f2326;border:0;border-radius:12px;color:var(--tInk);font:600 24px/1 "Inter Tight",sans-serif;min-height:58px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pad button:active{background:#2d3236}
+.pad .k-ent{background:var(--tAcc);color:#0e1011;font-size:16px}
+.pad .wide{grid-column:span 2}
+@media(max-width:700px){
+ body.playing .stagewrap{padding:0}
+ body.playing .term.game{border-radius:0;min-height:100dvh;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(14px + var(--safeB))}
+ body.playing .prob{margin:auto 0 14px}
+ .touch #ans{font-size:34px;padding:8px}
+}
+/* done */
+body.finished .term.done{display:grid}
+.done{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.done{grid-template-columns:minmax(0,1fr)}}
+.score{font:600 clamp(84px,15vw,140px)/.95 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:8px 0}
+.tier{font:600 22px/1.1 "Inter Tight",sans-serif}
+.tag{display:inline-block;border:1px solid var(--tAcc);color:var(--tAcc);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;margin-left:8px;vertical-align:middle}
+.done .btn{background:var(--tInk);color:#121416}
+.done .btn.line{background:transparent;color:var(--tInk);border-color:var(--tLine)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--tLine);border-bottom:1px solid var(--tLine);margin-bottom:18px}
+.kv div{padding:12px 0}
+.kv b{display:block;font:600 22px/1.1 "Inter Tight",sans-serif}
+.kv span{font-size:13px;color:var(--tMute)}
+.done h3{font-size:15px;margin:0 0 8px;color:var(--tMute);font-weight:500;font-family:Inter,sans-serif;letter-spacing:0}
+.slow{margin:0;padding:0;list-style:none}
+.slow li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--tLine)}
+.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bars s{display:block;height:8px;background:var(--acc);border-radius:4px;text-decoration:none}
+.term .bars s{background:var(--tAcc)}
+.bars em{font-style:normal;text-align:right}
+/* daily strip */
+.strip{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.strip h3{font-size:19px}
+.tiers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}
+@media(max-width:700px){.tiers{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tiers div{border-top:3px solid var(--line);padding-top:8px;font-size:14px}
+.tiers div.on{border-color:var(--acc)}
+.tiers b{display:block;font-weight:600}
+/* learn */
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card h3{font-size:18px}
+.card .cat{font-size:13px;color:var(--mute)}
+.ex{margin:0;list-style:none;padding:12px 14px;background:var(--surf);border-radius:10px;font-size:15px}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+/* stats */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 24px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles div{padding:14px 0}
+.tiles b{display:block;font:600 clamp(26px,4vw,34px)/1.1 "Inter Tight",sans-serif}
+.tiles span{font-size:14px;color:var(--mute)}
+#chart{width:100%;height:240px;display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+.hist{width:100%;border-collapse:collapse;font-size:15px}
+.hist td,.hist th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.hist th{font-size:13px;color:var(--mute);font-weight:500}
+/* board */
+.board{list-style:none;margin:16px 0 0;padding:0;max-width:720px}
+.board li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.board li.me{background:var(--surf)}
+.board .pos{color:var(--mute);font-weight:600}
+.board .sc{font:600 20px/1 "Inter Tight",sans-serif}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--mute)}
+/* interview */
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:1000px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tracks{grid-template-columns:minmax(0,1fr)}}
+.track{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.track h3{font-size:18px}
+.track ul{margin:0;padding-left:18px;font-size:15px}
+.track .meter{height:6px;background:var(--surf);border-radius:3px;overflow:hidden}
+.track .meter i{display:block;height:100%;background:var(--acc)}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:14px}
+@media(max-width:700px){.plan{grid-template-columns:minmax(0,1fr)}}
+.plan div{padding:14px 16px 14px 0}
+.plan b{display:block;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:6px 0 16px}
+.filters label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.q .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute)}
+.q .meta span{background:var(--surf);border-radius:99px;padding:2px 10px}
+.q .meta .ok{background:var(--acc);color:var(--accInk)}
+.q p.text{margin:0;font-weight:500}
+.q form{display:flex;gap:8px}
+.q input{flex:1;font-size:16px;padding:0 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.q .fb{font-size:14px;min-height:1.3em;margin:0}
+.q .fb.good{color:var(--acc);font-weight:600}.q .fb.bad{color:var(--bad)}
+.q .choices{display:grid;gap:6px}
+.q .choices button{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;color:var(--ink)}
+.q .choices button.right{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.q .choices button.wrong{border-color:var(--bad)}
+.q details{font-size:15px}
+.q details summary{cursor:pointer;color:var(--acc);font-weight:500;min-height:32px;display:flex;align-items:center}
+.q .sol{background:var(--surf);border-radius:10px;padding:12px 14px;margin-top:6px}
+.mock{border:1px solid var(--ink);border-radius:16px;padding:clamp(16px,3vw,28px);margin-bottom:28px}
+.mock .q{border:0;padding:0}
+.mock .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:var(--mute);font-size:14px}
+.mock .top b{color:var(--ink);font:600 22px/1 "Inter Tight",sans-serif}
+footer{padding-block:24px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px;max-width:60em}
+/* --- toned cobalt theme --- */
+:root{--surf:light-dark(#f3f4fb,#141831);--bg:light-dark(#ffffff,#0b0e22);--ink:light-dark(#0f1230,#eef0ff);--mute:light-dark(#5a5f80,#a2a8cc)}
+header{background:var(--blue);border-bottom:0;color:#fff}
+.logo{color:#fff;font-family:Unbounded,"Inter Tight",sans-serif;font-size:18px}
+.logo i{background:var(--lemon);border-radius:4px}
+nav a{color:rgba(255,255,255,.78)}
+nav a[aria-current=page]{color:#fff;border-color:var(--lemon)}
+@media(max-width:700px){nav a{color:var(--mute)}nav a[aria-current=page]{color:var(--acc)}}
+.stagewrap{background:var(--blue);color:#fff}
+.stagewrap .hero p,.stagewrap .mini span{color:rgba(255,255,255,.78)}
+.stagewrap .mini{border-color:rgba(255,255,255,.22)}
+.stagewrap .btn{background:var(--lemon);color:#0f1230}
+.stagewrap .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.modes button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.modes button span{color:rgba(255,255,255,.7)}
+.modes button[aria-pressed=true]{border-color:var(--lemon);box-shadow:inset 0 0 0 1px var(--lemon);background:rgba(255,216,74,.1)}
+details.cfg{color:var(--ink);border:0;box-shadow:0 12px 0 var(--blue2)}
+.term{background:var(--blue2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bar{height:5px}
+.score{font-family:Unbounded,"Inter Tight",sans-serif;letter-spacing:-.03em}
+.hud b{color:#fff}
+.pad button{background:rgba(255,255,255,.1)}
+.pad button:active{background:rgba(255,255,255,.22)}
+.pad .k-ent{background:var(--lemon);color:#0f1230}
+.done .btn{background:var(--lemon);color:#0f1230}
+.done .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.tag{border-color:var(--lemon);color:var(--lemon)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.tiers div.on{border-color:var(--acc)}
+h2.sec{font-weight:800}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#play"><i></i>Quickfire</a>
+  <nav aria-label="Sections">
+    <a href="#play" data-v="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Drill</a>
+    <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>Learn</a>
+    <a href="#prep" data-v="prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/></svg>Interview</a>
+    <a href="#stats" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>Progress</a>
+    <a href="#ranks" data-v="ranks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Records</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- DRILL -->
+<section class="view" id="v-play">
+  <div class="band stagewrap"><div class="wrap">
+    <div class="setup">
+      <div class="hero">
+        <h1>Mental math, at interview speed.</h1>
+        <p>Answer as many problems as you can before time runs out. One point per correct answer, nothing for a wrong one. The next problem appears the moment you get it right.</p>
+        <div class="row"><button class="btn big" id="start">Start drill</button><button class="btn line" id="dailyBtn">Daily challenge</button></div>
+        <div class="modes" id="presets" role="group" aria-label="Mode"></div>
+        <div class="mini">
+          <div><b id="mBest">–</b><span>Best in this mode</span></div>
+          <div><b id="mLast">–</b><span>Last score</span></div>
+          <div><b id="mTier">–</b><span>Tier</span></div>
+        </div>
+      </div>
+      <details class="cfg" id="cfgBox" open>
+        <summary>Custom settings</summary>
+        <form id="cfg" autocomplete="off">
+          <div id="ops"></div>
+          <div class="sel">
+            <label>Duration<select id="dur"><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option><option value="300">300 seconds</option><option value="480">8 minutes</option></select></label>
+            <label>Answer mode<select id="mode"><option value="auto">Auto-advance when right</option><option value="strict">Submit, wrong counts</option></select></label>
+            <label>Sound<select id="snd"><option value="off">Off</option><option value="on">On</option></select></label>
+          </div>
+        </form>
+      </details>
+    </div>
+
+    <div class="term game" id="game">
+      <div class="hud"><span><button type="button" id="quitBtn" class="qbtn" aria-label="Quit drill">✕</button> <span id="gLabel">Classic</span></span><span><b id="gTime">120</b> s</span><span>Score <b id="gScore">0</b></span></div>
+      <div class="bar"><i id="gBar"></i></div>
+      <div class="prob" id="gProb">–</div>
+      <div class="ansrow"><input id="ans" inputmode="decimal" autocomplete="off" aria-label="Your answer"></div>
+      <div class="streak" id="gStreak"></div>
+      <div class="pad" id="pad"></div>
+      <div class="hint" id="gHint">Esc to quit</div>
+    </div>
+
+    <div class="term done" id="done">
+      <div>
+        <div id="dLabel" style="color:var(--tMute)"></div>
+        <div class="score" id="dScore">0</div>
+        <div class="tier"><span id="dTier"></span><span class="tag" id="dPB" hidden>Personal best</span></div>
+        <p id="dNext" style="color:var(--tMute);margin:6px 0 20px"></p>
+        <div class="row">
+          <button class="btn big" id="again">Go again</button>
+          <button class="btn line" id="copy">Copy score</button>
+          <button class="btn line" id="back">Change mode</button>
+        </div>
+        <p id="copied" class="small" style="color:var(--tMute)" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="kv">
+          <div><b id="dRate">0</b><span>Per minute</span></div>
+          <div><b id="dAvg">0</b><span>Sec per answer</span></div>
+          <div><b id="dAcc">–</b><span>Accuracy</span></div>
+        </div>
+        <h3>Speed by type</h3>
+        <div class="bars" id="dOps"></div>
+        <h3 style="margin-top:16px">Slowest problems</h3>
+        <ul class="slow" id="dSlow"></ul>
+      </div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="strip">
+      <div><h3>Daily challenge</h3><div class="small" id="dailyInfo">Same 120 seconds of Classic problems for everyone today. Your first run counts on the board.</div></div>
+      <button class="btn" id="dailyBtn2">Play today's</button>
+    </div>
+    <h3 style="margin-top:28px;font-size:19px">Tiers</h3>
+    <p class="small" style="margin:4px 0 0">Score per 120 seconds of Classic. Other lengths are scaled.</p>
+    <div class="tiers" id="tierBars"></div>
+  </div></div>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="v-learn">
+  <div class="band"><div class="wrap">
+    <h2 class="sec">Shortcuts that buy you seconds</h2>
+    <p class="lede">Each trick has a rule, a worked example and a 60-second drill of only that pattern. Learn the rule, then drill it until it's automatic.</p>
+    <div class="seg" id="cats" role="group" aria-label="Category"></div>
+    <div class="lessons" id="lessons"></div>
+  </div></div>
+</section>
+
+<!-- INTERVIEW -->
+<section class="view" id="v-prep">
+  <div class="band"><div class="wrap">
+    <h2 class="sec">Interview prep</h2>
+    <p class="lede">What each path actually tests, and the questions to practise. Solve questions to fill the readiness bars.</p>
+    <div class="tracks" id="tracks"></div>
+    <h3 style="margin-top:32px;font-size:19px">A daily routine that works</h3>
+    <div class="plan">
+      <div><b>10 minutes of speed</b><span class="small">Daily challenge, then one run in your target mode. Speed compounds; consistency beats long sessions.</span></div>
+      <div><b>One shortcut</b><span class="small">Drill the lesson that matches your slowest type on the Progress page until its score stops rising.</span></div>
+      <div><b>Three questions, out loud</b><span class="small">Interviewers grade your reasoning. Say each step before you check the solution.</span></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div id="mockBox"></div>
+    <h2 class="sec" style="font-size:28px">Question bank</h2>
+    <div class="filters">
+      <label>Topic<select id="fCat"></select></label>
+      <label>Path<select id="fTrack"><option value="all">All paths</option><option value="quant">Quant and trading</option><option value="ib">Banking and PE</option></select></label>
+      <label>Difficulty<select id="fLvl"><option value="0">Any</option><option value="1">Warm-up</option><option value="2">Standard</option><option value="3">Hard</option></select></label>
+      <label>Show<select id="fDone"><option value="all">All</option><option value="todo">Unsolved</option><option value="done">Solved</option></select></label>
+      <button class="btn" id="mockStart">Start mock interview</button>
+    </div>
+    <p class="small" id="qCount"></p>
+    <div class="qs" id="qs"></div>
+  </div></div>
+</section>
+
+<!-- STATS -->
+<section class="view" id="v-stats">
+  <div class="band"><div class="wrap">
+    <h2 class="sec">Your progress</h2>
+    <div class="filters" style="margin-top:12px"><label>Mode<select id="sKey"></select></label></div>
+    <div class="tiles" id="sTiles"></div>
+    <svg id="chart" role="img" aria-label="Score per run"></svg>
+    <div class="two">
+      <div><h3 style="font-size:19px;margin-bottom:10px">Seconds per answer, by type</h3><div class="bars" id="sOps"></div><p class="small">Across all your runs. Drill the longest bar first.</p></div>
+      <div><h3 style="font-size:19px;margin-bottom:10px">Recent runs</h3><div class="scroll"><table class="hist"><thead><tr><th>Date</th><th>Mode</th><th>Score</th><th>Per min</th></tr></thead><tbody id="sHist"></tbody></table></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- RANKS -->
+<section class="view" id="v-ranks">
+  <div class="band"><div class="wrap">
+    <h2 class="sec">Your records</h2>
+    <p class="lede">Personal bests in every standard mode. Copy your card and post it in your group chat to start the competition.</p>
+    <div class="tiles" id="recTop"></div>
+    <ol class="board" id="board"></ol>
+    <div class="row" style="margin-top:18px"><button class="btn" id="shareRec">Copy my records</button><span class="small" id="shareMsg" aria-live="polite"></span></div>
+  </div></div>
+  <div class="band"><div class="wrap" id="install">
+    <h2 class="sec" style="font-size:28px">Put Quickfire on your phone</h2>
+    <div class="two" style="margin-top:12px">
+      <div><h3 style="font-size:19px;margin-bottom:6px">iPhone</h3><p class="small" style="margin:0">Open this site in <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>. It opens full screen like an app and works offline.</p></div>
+      <div><h3 style="font-size:19px;margin-bottom:6px">Android and computers</h3><p class="small" style="margin:0 0 10px">In Chrome, tap the menu and choose <b>Install app</b> or <b>Add to Home screen</b>, or use the button below when it appears.</p><button class="btn" id="installBtn" hidden>Install Quickfire</button></div>
+    </div>
+    <h3 style="font-size:19px;margin:28px 0 6px">Back up your progress</h3>
+    <p class="small" style="margin:0 0 10px">Your scores live on this device only. Save a backup file to move them to a new phone or browser.</p>
+    <div class="row"><button class="btn line" id="exportBtn">Save backup</button><label class="btn line" for="importFile" style="cursor:pointer">Restore backup</label><input type="file" id="importFile" accept="application/json,.json" hidden><span class="small" id="bakMsg" aria-live="polite"></span></div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap">
+  <p>Quickfire is free. Scores and solved questions are saved on this device. <a href="#install" style="color:inherit">Install it on your phone</a>.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const r6=x=>Math.round(x*1e6)/1e6;
+const touch=matchMedia('(pointer:coarse)').matches;
+if(touch)document.body.classList.add('touch');
+
+/* ---------- settings ---------- */
+const OPS=[
+ {k:'add',name:'Addition',a:1,b:1},
+ {k:'sub',name:'Subtraction',note:'Addition in reverse'},
+ {k:'mul',name:'Multiplication',a:1,b:1},
+ {k:'div',name:'Division',note:'Multiplication in reverse'},
+ {k:'pct',name:'Percent of',note:'15% of 240'},
+ {k:'sq',name:'Squares',a:1},
+ {k:'dec',name:'Decimals',note:'0.35 × 640, 7.2 ÷ 0.4'},
+ {k:'frac',name:'Fractions',note:'3/8 of 96, 3/8 + 1/4'},
+ {k:'chg',name:'Growth and % change',note:'80 → 92, % change'},
+ {k:'fin',name:'Valuation quick math',note:'multiples, margins, NOPAT'}];
+const BASE=['add','sub','mul','div','pct','sq'];
+const mk=(o)=>{const d={add:{on:0,a:[2,100],b:[2,100]},sub:{on:0},mul:{on:0,a:[2,12],b:[2,100]},div:{on:0},pct:{on:0},sq:{on:0,a:[11,30]},dec:{on:0},frac:{on:0},chg:{on:0},fin:{on:0}};for(const k in o)d[k]={...d[k],...o[k]};return d};
+const PRESETS={
+ classic:{name:'Classic',desc:'The standard four operations',dur:120,mode:'auto',ops:mk({add:{on:1},sub:{on:1},mul:{on:1},div:{on:1}})},
+ quant:{name:'Quant trading',desc:'Bigger numbers, decimals, fractions',dur:120,mode:'auto',ops:mk({add:{on:1,a:[10,999],b:[10,999]},sub:{on:1},mul:{on:1,a:[2,25],b:[2,99]},div:{on:1},dec:{on:1},frac:{on:1}})},
+ ib:{name:'Banking',desc:'Percentages, growth, multiples',dur:120,mode:'auto',ops:mk({add:{on:1,a:[10,999],b:[10,999]},sub:{on:1},mul:{on:1},div:{on:1},pct:{on:1},chg:{on:1},fin:{on:1}})},
+ warm:{name:'Warm-up',desc:'Small numbers, 60 seconds',dur:60,mode:'auto',ops:mk({add:{on:1,a:[2,50],b:[2,50]},sub:{on:1},mul:{on:1,a:[2,10],b:[2,12]},div:{on:1}})},
+ test:{name:'8-minute test',desc:'Long-form, wrong answers count',dur:480,mode:'strict',ops:mk({add:{on:1,a:[10,999],b:[10,999]},sub:{on:1},mul:{on:1,a:[2,25],b:[2,99]},div:{on:1},pct:{on:1},dec:{on:1},frac:{on:1}})},
+ hard:{name:'Hardcore',desc:'Two-digit by two-digit and more',dur:120,mode:'strict',ops:mk({add:{on:1,a:[100,9999],b:[100,9999]},sub:{on:1},mul:{on:1,a:[11,99],b:[11,99]},div:{on:1},sq:{on:1,a:[11,99]},dec:{on:1}})}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=LS.get('qf.settings',null);
+if(!S||!S.ops)S=clone(PRESETS.classic);else S.ops=mk(S.ops);
+// key stays compatible with earlier saved runs: base six always present, newer types only when on
+const cfgKey=s=>JSON.stringify([s.dur,s.mode,BASE.map(k=>{const v=s.ops[k];return v.on?[k,v.a||0,v.b||0]:0}),...OPS.filter(o=>!BASE.includes(o.k)&&s.ops[o.k].on).map(o=>o.k)]);
+const presetOf=s=>Object.keys(PRESETS).find(p=>cfgKey(PRESETS[p])===cfgKey(s));
+const labelOf=s=>{const p=presetOf(s);return p?PRESETS[p].name:'Custom '+s.dur+'s'};
+
+function drawOps(){
+ $('ops').innerHTML=OPS.map(o=>{const v=S.ops[o.k];
+  const rng=(p,lab)=>`<input id="${p}1-${o.k}" type="number" inputmode="numeric" value="${v[p][0]}" aria-label="${o.name} ${lab} from"><span>–</span><input id="${p}2-${o.k}" type="number" inputmode="numeric" value="${v[p][1]}" aria-label="${o.name} ${lab} to">`;
+  return `<div class="op"><label class="t"><input type="checkbox" id="on-${o.k}" ${v.on?'checked':''}>${o.name}</label><div class="rng">${o.a?rng('a','first number'):''}${o.b?'<span>by</span>'+rng('b','second number'):''}${o.note?`<span>${o.note}</span>`:''}</div></div>`}).join('');
+ $('dur').value=S.dur;$('mode').value=S.mode;$('snd').value=LS.get('qf.snd2','off');
+ drawPresets();drawMini();
+}
+function drawPresets(){
+ const p=presetOf(S);
+ $('presets').innerHTML=Object.entries(PRESETS).map(([k,v])=>`<button type="button" data-p="${k}" aria-pressed="${p===k}"><b>${v.name}</b><span>${v.desc}</span></button>`).join('');
+}
+function readOps(){
+ const n=(id,d)=>{const x=parseInt($(id)?.value,10);return isFinite(x)?Math.max(1,Math.min(99999,x)):d};
+ OPS.forEach(o=>{const v=S.ops[o.k];v.on=$('on-'+o.k).checked?1:0;
+  for(const p of ['a','b'])if(o[p]){const a=n(p+'1-'+o.k,v[p][0]),b=n(p+'2-'+o.k,v[p][1]);v[p]=[Math.min(a,b),Math.max(a,b)]}});
+ S.dur=+$('dur').value;S.mode=$('mode').value;LS.set('qf.settings',S);LS.set('qf.snd2',$('snd').value);
+ drawPresets();drawMini();
+}
+$('cfg').addEventListener('change',readOps);
+$('cfg').addEventListener('submit',e=>e.preventDefault());
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S=clone(PRESETS[b.dataset.p]);LS.set('qf.settings',S);drawOps()});
+if(matchMedia('(max-width:860px)').matches)$('cfgBox').open=false;
+
+/* ---------- tiers ---------- */
+const TIERS=[[0,'Rookie'],[20,'Abacus'],[35,'Analyst'],[50,'Trader'],[65,'Quant'],[80,'Market maker'],[100,'Legend']];
+const tierOf=per120=>{let t=TIERS[0];for(const x of TIERS)if(per120>=x[0])t=x;return t};
+
+/* ---------- problem generation ---------- */
+let rnd=Math.random;
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function mulberry(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const fmt=n=>String(r6(n));
+const GEN={
+ add:o=>{const x=ri(...o.add.a),y=ri(...o.add.b);return{t:`${x} + ${y}`,a:x+y}},
+ sub:o=>{const x=ri(...o.add.a),y=ri(...o.add.b);return{t:`${x+y} − ${x}`,a:y}},
+ mul:o=>{const x=ri(...o.mul.a),y=ri(...o.mul.b);return{t:`${x} × ${y}`,a:x*y}},
+ div:o=>{const x=ri(...o.mul.a),y=ri(...o.mul.b);return{t:`${x*y} ÷ ${x}`,a:y}},
+ pct:()=>{for(;;){const p=pick([5,10,12,15,20,25,30,40,45,50,60,75,80,90]),b=ri(1,40)*10;if(p*b%100===0)return{t:`${p}% of ${b}`,a:p*b/100}}},
+ sq:o=>{const n=ri(...o.sq.a);return{t:`${n}²`,a:n*n}},
+ dec:()=>{const f=ri(0,2);
+  if(f===0){const x=ri(11,99)/10,y=ri(2,40);return{t:`${fmt(x)} × ${y}`,a:r6(x*y)}}
+  if(f===1){const p=pick([0.05,0.15,0.25,0.35,0.45,0.6,0.75,0.125,0.375]),b=ri(2,40)*20;return{t:`${p} × ${b}`,a:r6(p*b)}}
+  const y=pick([0.2,0.25,0.4,0.5,0.8,1.5,2.5]),q=ri(2,60);return{t:`${fmt(q*y)} ÷ ${y}`,a:q}},
+ frac:()=>{const f=ri(0,2);
+  if(f===0){const d=pick([3,4,5,6,8,12]),n=ri(1,d-1),b=d*ri(3,25);return{t:`${n}/${d} of ${b}`,a:n*b/d}}
+  if(f===1){const d1=pick([2,4,8]),d2=pick([4,8,5]),n1=ri(1,d1-1),n2=ri(1,d2-1);return{t:`${n1}/${d1} + ${n2}/${d2}`,a:r6(n1/d1+n2/d2),u:'as a decimal'}}
+  const[n,d]=pick([[1,8],[3,8],[5,8],[7,8],[1,16],[3,16],[1,3],[2,3],[1,6],[5,6],[1,12],[7,20],[3,40],[1,7]]);return{t:`${n}/${d} in %`,a:r6(n/d*100),tol:.05}},
+ chg:()=>{const f=ri(0,2),b=ri(2,40)*20;
+  if(f===0){const g=pick([5,10,15,20,25,30,40,50]);return{t:`${b} grown ${g}%`,a:b*(1+g/100)}}
+  if(f===1){const g=pick([-40,-25,-20,-15,-10,-5,5,10,15,20,25,30,50,60]);return{t:`${b} → ${r6(b*(1+g/100))}, % change`,a:g}}
+  const y=pick([40,80,120,160,200,250,400,500,800]);for(;;){const p=ri(1,19)*5;if(y*p%100===0)return{t:`${y*p/100} is what % of ${y}`,a:p}}},
+ fin:()=>{const f=ri(0,5);
+  if(f===0){const m=ri(4,15),e=ri(2,40)*5;return{t:`${e} EBITDA at ${m}x → EV`,a:m*e}}
+  if(f===1){const m=ri(4,15),e=ri(2,40)*5;return{t:`EV ${m*e}, EBITDA ${e} → multiple`,a:m}}
+  if(f===2){const pe=ri(8,25),eps=pick([1.5,2,2.4,3,3.2,4,5]);return{t:`P/E ${pe}x, EPS ${eps} → price`,a:r6(pe*eps)}}
+  if(f===3){const r=ri(2,50)*20,m=ri(1,8)*5;return{t:`Revenue ${r}, ${m}% margin → EBITDA`,a:r*m/100}}
+  if(f===4){const r=pick([3,4,6,8,9,12,18,24]);return{t:`Rule of 72 at ${r}% → years to double`,a:72/r}}
+  const e=ri(2,40)*20,t=pick([20,25,30,40]);return{t:`EBIT ${e}, ${t}% tax → NOPAT`,a:e*(1-t/100)}}};
+const OPN={add:'Addition',sub:'Subtraction',mul:'Multiplication',div:'Division',pct:'Percent of',sq:'Squares',dec:'Decimals',frac:'Fractions',chg:'Growth and % change',fin:'Valuation math'};
+function genArith(s){const on=OPS.filter(o=>s.ops[o.k].on).map(o=>o.k);const k=pick(on.length?on:['add']);return{op:k,...GEN[k](s.ops)}}
+
+/* ---------- lessons ---------- */
+const CATS=['All','Multiplication','Squares','Add and subtract','Percent and fractions','Finance math','Division'];
+const L=[
+ {id:'x11',c:'Multiplication',h:'Times 11',r:'Write the two digits apart and put their sum in the middle. Carry if the sum is 10 or more.',ex:['43 × 11 → 4 _ 3, middle 4 + 3 = 7','= 473','78 × 11 → 7 | 15 | 8, carry the 1 → 858'],g:()=>{const x=ri(12,99);return{t:`${x} × 11`,a:x*11}}},
+ {id:'x5',c:'Multiplication',h:'Times 5',r:'Multiply by 10, then halve.',ex:['68 × 5','680 ÷ 2 = 340'],g:()=>{const x=ri(12,198);return{t:`${x} × 5`,a:x*5}}},
+ {id:'x25',c:'Multiplication',h:'Times 25',r:'25 is 100 ÷ 4. Divide by 4, then multiply by 100.',ex:['36 × 25 → 36 ÷ 4 = 9 → 900','37 × 25 → 9.25 → 925'],g:()=>{const x=ri(8,99);return{t:`${x} × 25`,a:x*25}}},
+ {id:'x9',c:'Multiplication',h:'Times 9 and 99',r:'Multiply by 10 or 100, then subtract the number once.',ex:['47 × 9 = 470 − 47 = 423','47 × 99 = 4700 − 47 = 4653'],g:()=>{const x=ri(12,99),m=pick([9,99]);return{t:`${x} × ${m}`,a:x*m}}},
+ {id:'brk',c:'Multiplication',h:'Break it apart',r:'Split into tens and units, multiply each, add. Work left to right.',ex:['78 × 6','70 × 6 = 420, 8 × 6 = 48','420 + 48 = 468'],g:()=>{const x=ri(13,99),y=ri(3,9);return{t:`${x} × ${y}`,a:x*y}}},
+ {id:'dbl',c:'Multiplication',h:'Double and halve',r:'Halve one number and double the other. The product stays the same and often gets round.',ex:['16 × 35 = 8 × 70 = 560'],g:()=>{const x=ri(6,24)*2,y=ri(1,9)*10+5;return{t:`${x} × ${y}`,a:x*y}}},
+ {id:'n100',c:'Multiplication',h:'Near 100',r:'Take each number\'s gap below 100. First part: one number minus the other\'s gap. Last two digits: the gaps multiplied.',ex:['97 × 94, gaps 3 and 6','97 − 6 = 91, 3 × 6 = 18','= 9118'],g:()=>{const x=ri(88,99),y=ri(88,99);return{t:`${x} × ${y}`,a:x*y}}},
+ {id:'xs',c:'Multiplication',h:'Two-digit criss-cross',r:'Tens × tens, then the two cross products added, then units × units. Carry as you go.',ex:['23 × 41','2×4 = 8 | 2×1 + 3×4 = 14 | 3×1 = 3','8 | 14 | 3 → 943'],g:()=>{const x=ri(11,49),y=ri(11,49);return{t:`${x} × ${y}`,a:x*y}}},
+ {id:'dos',c:'Squares',h:'Difference of squares',r:'Two numbers evenly around a round number m multiply to m² minus the gap squared.',ex:['47 × 53, both 3 from 50','2500 − 9 = 2491'],g:()=>{const m=ri(2,9)*10,d=ri(1,9);return{t:`${m-d} × ${m+d}`,a:m*m-d*d}}},
+ {id:'sq5',c:'Squares',h:'Squares ending in 5',r:'Take the leading part n, multiply n by n + 1, then write 25.',ex:['65² → 6 × 7 = 42','= 4225'],g:()=>{const x=ri(1,14)*10+5;return{t:`${x}²`,a:x*x}}},
+ {id:'sq50',c:'Squares',h:'Squares near 50',r:'For 50 + d: the first part is 25 + d, the last two digits are d².',ex:['47² (d = −3)','25 − 3 = 22, 3² = 09','= 2209'],g:()=>{const x=ri(41,59);return{t:`${x}²`,a:x*x}}},
+ {id:'ltr',c:'Add and subtract',h:'Add left to right',r:'Hundreds, then tens, then units, with a running total.',ex:['468 + 357','700 → 810 → 825'],g:()=>{const x=ri(120,899),y=ri(120,899);return{t:`${x} + ${y}`,a:x+y}}},
+ {id:'cmp',c:'Add and subtract',h:'Round and fix',r:'Subtract a round number nearby, then correct for the difference.',ex:['523 − 298','523 − 300 = 223, add back 2','= 225'],g:()=>{const h=ri(1,7)*100,b=h+pick([-5,-4,-3,-2,-1,1,2,3,4]),a=ri(b+20,999);return{t:`${a} − ${b}`,a:a-b}}},
+ {id:'pct',c:'Percent and fractions',h:'Percent flip',r:'x% of y equals y% of x. Flip whichever way is easier.',ex:['16% of 25 = 25% of 16','= 4'],g:()=>{for(;;){const e=pick([25,50,20,10,5,75]),y=ri(2,99);if(e*y%100===0)return{t:`${y}% of ${e}`,a:e*y/100}}}},
+ {id:'frac',c:'Percent and fractions',h:'Fractions to decimals',r:'Know eighths, fifths and sixteenths by heart and build the rest from them.',ex:['1/8 = 0.125, 3/8 = 0.375','1/16 = 0.0625, 4/5 = 0.8'],g:()=>{const[d,n]=pick([[8,1],[8,3],[8,5],[8,7],[5,1],[5,2],[5,3],[5,4],[4,1],[4,3],[16,1],[16,3],[16,5],[20,1],[20,3],[20,7],[25,1],[25,2],[40,1],[40,3]]);return{t:`${n}/${d}`,a:n/d}}},
+ {id:'chg',c:'Finance math',h:'Percent change',r:'Change ÷ starting value. Find 1% of the start first, then count how many 1%s the change is.',ex:['80 → 92: change is 12','1% of 80 = 0.8','12 ÷ 0.8 = 15%'],g:()=>{const b=ri(2,40)*20,g=pick([-25,-20,-15,-10,-5,5,10,15,20,25,30,50]);return{t:`${b} → ${r6(b*(1+g/100))}, % change`,a:g}}},
+ {id:'r72',c:'Finance math',h:'Rule of 72',r:'Years to double ≈ 72 ÷ annual rate. It also runs backwards: doubling in 6 years is about 12% a year.',ex:['8% → 72 ÷ 8 = 9 years','Double in 4 years → about 18%'],g:()=>{const r=pick([3,4,6,8,9,12,18,24,36]);return rnd()<.5?{t:`72 rule: ${r}% → years`,a:72/r}:{t:`72 rule: ${72/r} yrs → %`,a:r}}},
+ {id:'decm',c:'Finance math',h:'Multiplying decimals',r:'Drop the decimal points, multiply whole numbers, then put back the total number of decimal places.',ex:['0.35 × 640','35 × 64 = 2240','two places back → 22.40 × 10 = 224'],g:()=>{const p=pick([0.05,0.15,0.25,0.35,0.45,0.6,0.75]),b=ri(2,40)*20;return{t:`${p} × ${b}`,a:r6(p*b)}}},
+ {id:'ddec',c:'Finance math',h:'Dividing by decimals',r:'Scale both numbers by 10 or 100 until the divisor is whole.',ex:['7.2 ÷ 0.4','= 72 ÷ 4','= 18'],g:()=>{const y=pick([0.2,0.25,0.4,0.5,0.8,1.5,2.5]),q=ri(2,60);return{t:`${fmt(q*y)} ÷ ${y}`,a:q}}},
+ {id:'mult',c:'Finance math',h:'Multiples both ways',r:'EV = multiple × EBITDA, so multiple = EV ÷ EBITDA. Round the EBITDA, then adjust.',ex:['EBITDA 85 at 12x','12 × 85 = 1020'],g:()=>{const m=ri(5,14),e=ri(3,30)*5;return rnd()<.5?{t:`${e} at ${m}x → EV`,a:m*e}:{t:`EV ${m*e}, EBITDA ${e} → x`,a:m}}},
+ {id:'d5',c:'Division',h:'Divide by 5 and 25',r:'÷ 5 is double then ÷ 10. ÷ 25 is × 4 then ÷ 100.',ex:['340 ÷ 5 = 680 ÷ 10 = 68','900 ÷ 25 = 3600 ÷ 100 = 36'],g:()=>{const m=pick([5,25]),y=ri(4,99);return{t:`${m*y} ÷ ${m}`,a:y}}}];
+let cat='All';
+function drawLessons(){
+ const best=bestByKey();
+ $('cats').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+ $('lessons').innerHTML=L.filter(l=>cat==='All'||l.c===cat).map(l=>{const b=best['lesson:'+l.id];return `<article class="card"><span class="cat">${l.c}</span><h3>${l.h}</h3><div>${l.r}</div><ul class="ex">${l.ex.map(x=>`<li>${x}</li>`).join('')}</ul><div class="foot"><span class="small">${b!=null?'Best: '+b+' in 60s':'Not drilled yet'}</span><button class="btn" data-l="${l.id}">Drill 60s</button></div></article>`}).join('');
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawLessons()}});
+$('lessons').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=L.find(x=>x.id===b.dataset.l);location.hash='#play';start({key:'lesson:'+l.id,label:l.h+' drill',dur:60,mode:'auto',gen:()=>({op:l.id,...l.g()})})});
+
+/* ---------- interview question bank ---------- */
+// type: num (answer a, optional range [lo,hi] or tol), mc (choices, a = index), open (self-check)
+const QC=['Probability and EV','Brain teasers','Estimation','Market making','Sequences','Accounting and valuation','LBO and returns'];
+const Q=[
+ {id:'p1',c:0,t:'quant',l:1,q:'What is the expected value of one roll of a fair six-sided die?',a:3.5,s:'(1+2+3+4+5+6) ÷ 6 = 21 ÷ 6 = 3.5.'},
+ {id:'p2',c:0,t:'quant',l:2,q:'You roll a die and are paid its face value in dollars. After seeing the first roll you may roll once more, but then must take the second result. What is the game worth?',a:4.25,h:'Reroll only when the first roll is below the value of a fresh roll.',s:'A reroll is worth 3.5, so keep 4, 5 or 6 and reroll 1, 2 or 3. Value = (4+5+6)/6 + (3/6) × 3.5 = 2.5 + 1.75 = 4.25.'},
+ {id:'p3',c:0,t:'quant',l:1,q:'Two cards are drawn from a standard 52-card deck without replacement. What is the probability both are aces? (Fraction or decimal.)',a:1/221,s:'4/52 × 3/51 = 12/2652 = 1/221 ≈ 0.0045.'},
+ {id:'p4',c:0,t:'quant',l:2,q:'What is the expected number of fair coin flips until you see two heads in a row?',a:6,h:'Set up states: E0 (no progress) and E1 (just saw one head).',s:'E0 = 1 + ½E1 + ½E0 and E1 = 1 + ½·0 + ½E0. Solving: E0 = 6.'},
+ {id:'p5',c:0,t:'quant',l:1,q:'You roll three fair dice. What is the probability that all three show different numbers?',a:5/9,s:'6 × 5 × 4 ÷ 6³ = 120 ÷ 216 = 5/9 ≈ 0.556.'},
+ {id:'p6',c:0,t:'quant',l:2,q:'What is the smallest number of people in a room for the chance that two share a birthday to exceed 50%?',a:23,s:'The probability all birthdays differ is 365/365 × 364/365 × … It first falls below 50% at 23 people (about 49.3% all different).'},
+ {id:'p7',c:0,t:'quant',l:2,q:'What is the probability of at least one six in four rolls of a fair die?',a:671/1296,s:'1 − (5/6)⁴ = 1 − 625/1296 = 671/1296 ≈ 0.518.'},
+ {id:'p8',c:0,t:'quant',l:3,q:'A stick is broken at two uniformly random points. What is the probability the three pieces can form a triangle?',a:.25,h:'Every piece must be shorter than half the stick.',s:'Each piece must be under ½. In the unit square of the two break points, the region where that holds has area ¼.'},
+ {id:'p9',c:0,t:'quant',l:1,q:'Three doors, one prize. You pick a door, the host (who knows) opens an empty one and offers a switch. What is your win probability if you switch?',a:2/3,s:'Your first pick wins 1/3 of the time. Switching wins whenever your first pick was wrong: 2/3.'},
+ {id:'p10',c:0,t:'quant',l:2,q:'Expected number of rolls of a fair die to see every face at least once?',a:14.7,range:[14.6,14.8],s:'Coupon collector: 6 × (1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6) = 6 × 2.45 = 14.7.'},
+ {id:'p11',c:0,t:'quant',l:2,q:'A family has two children and at least one is a boy. What is the probability both are boys?',a:1/3,s:'Equally likely cases with a boy: BB, BG, GB. Only BB works: 1/3.'},
+ {id:'p12',c:0,t:'quant',l:2,q:'You roll two dice and are paid the higher of the two. What is the expected payout?',a:161/36,s:'P(max = k) = (2k − 1)/36. Sum of k(2k − 1) for k = 1..6 is 161, so 161/36 ≈ 4.47.'},
+ {id:'p13',c:0,t:'quant',l:1,q:'A bag holds 3 red and 2 blue balls. Draw two without replacement. Probability they are the same colour?',a:.4,s:'(C(3,2) + C(2,2)) ÷ C(5,2) = (3 + 1) ÷ 10 = 0.4.'},
+ {id:'p14',c:0,t:'quant',l:3,q:'You have $3 and bet $1 on fair coin flips until you reach $10 or go broke. Probability you reach $10?',a:.3,s:'A fair game is a martingale: P(reach 10) = start ÷ target = 3/10.'},
+ {id:'p15',c:0,t:'quant',l:1,q:'Expected value of the product of two independent fair dice?',a:12.25,s:'Independent, so E[XY] = E[X]E[Y] = 3.5 × 3.5 = 12.25.'},
+ {id:'p16',c:0,t:'quant',l:2,q:'Expected number of rolls of a die until the first six?',a:6,s:'Geometric with p = 1/6, so the mean is 1/p = 6.'},
+ {id:'b1',c:1,t:'both',l:1,q:'A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How much is the ball, in dollars?',a:.05,s:'Ball x, bat x + 1. 2x + 1 = 1.10 so x = 0.05. The instinctive 0.10 is wrong.'},
+ {id:'b2',c:1,t:'quant',l:2,q:'100 lockers start closed. Person k toggles every k-th locker, for k = 1 to 100. How many are open at the end?',a:10,s:'A locker is toggled once per divisor. Only perfect squares have an odd number of divisors: 1, 4, …, 100 — ten lockers.'},
+ {id:'b3',c:1,t:'both',l:1,q:'What is the angle between the hour and minute hands at 3:15, in degrees?',a:7.5,s:'Minute hand at 90°. Hour hand at 90° + 15 × 0.5° = 97.5°. Difference 7.5°.'},
+ {id:'b4',c:1,t:'quant',l:2,q:'How many trailing zeros does 100! have?',a:24,s:'Count factors of 5: ⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24.'},
+ {id:'b5',c:1,t:'quant',l:3,q:'25 horses, a track that races 5 at a time, no stopwatch. Minimum races to find the 3 fastest?',a:7,s:'5 heats, then race the 5 winners (6). Only the top 3 groups matter; the 7th race runs the 2nd and 3rd of the fastest group, 1st and 2nd of the next group, and the winner of the third group.'},
+ {id:'b6',c:1,t:'both',l:2,type:'open',q:'Two ropes each take exactly 60 minutes to burn, but unevenly. How do you measure 45 minutes?',s:'Light rope A at both ends and rope B at one end. A burns out at 30 minutes; at that moment light B\'s other end. B\'s remaining 30 minutes now burns in 15. Total 45.'},
+ {id:'b7',c:1,t:'both',l:1,q:'What is the sum of the integers from 1 to 100?',a:5050,s:'n(n + 1)/2 = 100 × 101 / 2 = 5050.'},
+ {id:'b8',c:1,t:'both',l:1,q:'A patch of lily pads doubles in size every day and covers the lake on day 48. On which day did it cover half?',a:47,s:'It doubles daily, so the day before full it was half: day 47.'},
+ {id:'b9',c:1,t:'quant',l:2,q:'Eight identical-looking balls, one heavier. Minimum weighings on a balance scale to always find it?',a:2,s:'Weigh 3 vs 3. If balanced it\'s in the last 2 (one more weighing); otherwise weigh 1 vs 1 from the heavy three.'},
+ {id:'b10',c:1,t:'both',l:1,q:'Ten people each shake hands once with everyone else. How many handshakes?',a:45,s:'C(10,2) = 10 × 9 / 2 = 45.'},
+ {id:'b11',c:1,t:'quant',l:2,q:'How many squares of any size are on an 8 × 8 chessboard?',a:204,s:'1² + 2² + … + 8² = 204.'},
+ {id:'b12',c:1,t:'both',l:1,q:'A snail climbs 3 m each day and slips 2 m each night in a 10 m well. On which day does it get out?',a:8,s:'After 7 days and nights it is at 7 m. On day 8 it climbs 3 m and reaches 10 m before slipping.'},
+ {id:'b13',c:1,t:'quant',l:2,q:'What is the last digit of 7^100?',a:1,s:'Last digits of powers of 7 cycle 7, 9, 3, 1. 100 is divisible by 4, so it ends in 1.'},
+ {id:'b14',c:1,t:'both',l:2,q:'Two trains 100 miles apart approach each other at 50 mph each. A fly flies back and forth between them at 75 mph until they meet. How many miles does it fly?',a:75,s:'They meet after 100 ÷ 100 = 1 hour. The fly flies for 1 hour at 75 mph.'},
+ {id:'b15',c:1,t:'quant',l:2,q:'How many times do a clock\'s hour and minute hands overlap in 24 hours?',a:22,s:'The minute hand laps the hour hand 11 times every 12 hours, so 22 times a day.'},
+ {id:'e1',c:2,t:'both',l:2,q:'Estimate the number of gas stations in the United States.',a:145000,range:[50000,400000],s:'One approach: about 330M people, about 1 car per 1.2 people ≈ 280M cars. A car fills about once a week; a station serves about 2,000 fills a week. 280M ÷ 2,000 ≈ 140k. The real figure is around 145,000 (about).'},
+ {id:'e2',c:2,t:'both',l:2,q:'Estimate how many golf balls fit in a school bus.',a:500000,range:[150000,1500000],s:'Bus interior about 2.4 × 2 × 10 m ≈ 50 m³, less seats ≈ 40 m³. A golf ball is about 4.3 cm across ≈ 40 cm³, packing ~64% → ~60 cm³ each. 40,000,000 ÷ 60 ≈ 650k. Anything in the hundreds of thousands with clear steps is a good answer.'},
+ {id:'e3',c:2,t:'both',l:2,q:'Estimate how many smartphones are sold worldwide each year, in millions.',a:1200,range:[600,2500],s:'About 8B people, maybe 5B smartphone users, replacing every 3–4 years ≈ 1.3–1.7B a year. Reported sales are around 1.2B a year (about).'},
+ {id:'e4',c:2,t:'both',l:2,q:'Estimate how many commercial flights take off worldwide each day.',a:100000,range:[40000,250000],s:'About 4.5B passengers a year ÷ 365 ≈ 12M a day; at roughly 120 passengers a flight ≈ 100k flights. Industry figures are around 100,000 a day (about).'},
+ {id:'e5',c:2,t:'both',l:1,q:'Estimate the number of piano tuners in a city of 3 million people.',a:150,range:[30,600],s:'3M people ÷ 2.5 per household = 1.2M homes; 1 in 20 has a piano = 60k pianos, tuned once a year. A tuner does about 4 a day × 250 days = 1,000 a year. 60,000 ÷ 1,000 = 60, plus schools and venues → roughly 60–200.'},
+ {id:'e6',c:2,t:'quant',l:1,q:'Roughly how many seconds are in a year, in millions?',a:31.5,range:[30,33],s:'365 × 24 × 3600 = 31,536,000 ≈ 31.5 million. Handy: π × 10⁷.'},
+ {id:'e7',c:2,t:'quant',l:1,q:'Without a calculator, estimate the square root of 2000 to one decimal.',a:44.72,range:[44.5,45],s:'45² = 2025, so a bit under 45. 2025 − 2000 = 25; correction ≈ 25 ÷ (2 × 45) ≈ 0.28 → ≈ 44.72.'},
+ {id:'e8',c:2,t:'quant',l:2,q:'Estimate e³ to one decimal.',a:20.09,range:[19.8,20.4],s:'e ≈ 2.718; e² ≈ 7.389; × 2.718 ≈ 20.09.'},
+ {id:'e9',c:2,t:'quant',l:1,q:'2^30 is about how many billion? (One decimal.)',a:1.07,range:[1,1.1],s:'2^10 = 1024 ≈ 10³, so 2^30 ≈ 1.024³ × 10⁹ ≈ 1.07 billion.'},
+ {id:'m1',c:3,t:'quant',l:1,q:'I pay you the square of one fair die roll. What is the fair price of this game?',a:91/6,s:'(1 + 4 + 9 + 16 + 25 + 36) ÷ 6 = 91 ÷ 6 ≈ 15.17.'},
+ {id:'m2',c:3,t:'quant',l:2,q:'You roll a die and get its face value, but you may pay $1 to reroll once (and must take the reroll). What is the game worth?',a:23/6,h:'Reroll only if the face is worth less than 3.5 − 1.',s:'A paid reroll is worth 2.5, so reroll 1 and 2. Value = (3+4+5+6)/6 + (2/6)(3.5 − 1) = 3 + 0.833 = 3.83.'},
+ {id:'m3',c:3,t:'quant',l:1,q:'Draw one card from a deck; you are paid its rank (A = 1 … K = 13). Fair price?',a:7,s:'Ranks 1 to 13 equally likely: (1 + 13) ÷ 2 = 7.'},
+ {id:'m4',c:3,t:'quant',l:2,type:'open',q:'Make me a market on the sum of two dice. Then: I lift your offer. What do you learn and what do you do next?',s:'Fair value is 7. Quote around it, e.g. 6.5 bid at 7.5. If someone lifts your offer, they may know something (or the dice are loaded): widen and shade higher, e.g. 7 at 8, and ask questions. Interviewers look for a tight, centred first quote and a sensible update, not a perfect number.'},
+ {id:'m5',c:3,t:'quant',l:2,type:'open',q:'Make a market on the number of piano keys in this building.',s:'Start from what you know (a full piano has 88 keys), estimate the number of pianos (0–3 in most offices), and quote wide because uncertainty is high: e.g. 0 at 200. Then tighten as you get information. Show how width reflects uncertainty.'},
+ {id:'m6',c:3,t:'quant',l:1,q:'A coin flip pays you $2 on heads and costs you $1 on tails. Expected value per flip, in dollars?',a:.5,s:'½ × 2 − ½ × 1 = 0.5.'},
+ {id:'s1',c:4,t:'both',l:1,q:'Next in the sequence: 2, 6, 12, 20, 30, …',a:42,s:'n(n + 1): differences 4, 6, 8, 10, 12. Next 42.'},
+ {id:'s2',c:4,t:'both',l:1,q:'Next: 1, 1, 2, 3, 5, 8, …',a:13,s:'Each term is the sum of the previous two.'},
+ {id:'s3',c:4,t:'both',l:1,q:'Next: 1, 8, 27, 64, …',a:125,s:'Cubes: 5³ = 125.'},
+ {id:'s4',c:4,t:'both',l:1,q:'Next: 1, 2, 6, 24, 120, …',a:720,s:'Factorials: 6! = 720.'},
+ {id:'s5',c:4,t:'both',l:2,q:'Next: 4, 7, 12, 19, 28, …',a:39,s:'Differences 3, 5, 7, 9 → next is +11 = 39.'},
+ {id:'s6',c:4,t:'quant',l:2,q:'Next: 2, 3, 5, 7, 11, 13, …',a:17,s:'Primes.'},
+ {id:'s7',c:4,t:'quant',l:3,q:'Next: 1, 11, 21, 1211, 111221, …',a:312211,s:'Look and say: read the last term aloud — three 1s, two 2s, one 1 → 312211.'},
+ {id:'s8',c:4,t:'quant',l:2,q:'Next: 3, 5, 9, 17, 33, …',a:65,s:'Double and subtract 1 (or differences double): 65.'},
+ {id:'a1',c:5,t:'ib',l:1,q:'Equity value is 500, debt 200, cash 50. What is enterprise value?',a:650,s:'EV = equity value + debt − cash = 500 + 200 − 50 = 650.'},
+ {id:'a2',c:5,t:'ib',l:2,q:'Depreciation goes up by $10 and the tax rate is 25%. By how much does cash change? (Use − for a decrease.)',a:2.5,s:'Pre-tax income −10, net income −7.5. On the cash flow statement add back the 10 of depreciation: −7.5 + 10 = +2.5 (the tax shield).'},
+ {id:'a3',c:5,t:'ib',l:1,q:'Inventory increases by $20. Ignoring tax, how does cash change? (Use − for a decrease.)',a:-20,s:'An increase in a current operating asset uses cash: −20.'},
+ {id:'a4',c:5,t:'ib',l:2,type:'mc',q:'Which of these is subtracted, not added, when going from equity value to enterprise value?',ch:['Debt','Preferred stock','Minority interest','Cash'],a:3,s:'Cash is subtracted; debt, preferred stock and minority (non-controlling) interest are added.'},
+ {id:'a5',c:5,t:'ib',l:2,type:'mc',q:'An acquirer at 20x P/E buys a target at 10x P/E paying entirely in stock. Ignoring synergies, the deal is:',ch:['Accretive','Dilutive','Neutral','Impossible to tell'],a:0,s:'The acquirer "pays" with stock costing a 5% earnings yield (1/20) and buys earnings at a 10% yield (1/10). It gets more earnings per share than it gives up: accretive.'},
+ {id:'a6',c:5,t:'ib',l:2,q:'Share price $20, 100 shares outstanding, 10 options with a $10 strike. Diluted shares under the treasury stock method?',a:105,s:'Exercise brings in 10 × 10 = 100, which buys back 100 ÷ 20 = 5 shares. Net new shares 10 − 5 = 5 → 105.'},
+ {id:'a7',c:5,t:'ib',l:1,q:'Revenue 200, EBITDA margin 25%, valued at 10x EBITDA. What is EV?',a:500,s:'EBITDA = 50; EV = 10 × 50 = 500.'},
+ {id:'a8',c:5,t:'ib',l:2,q:'Cash flow of 10 a year forever, discount rate 8%. What is it worth today?',a:125,s:'Perpetuity: CF ÷ r = 10 ÷ 0.08 = 125.'},
+ {id:'a9',c:5,t:'ib',l:2,q:'Next year\'s cash flow is 10, growing 2% a year forever, discount rate 10%. Value today?',a:125,s:'Growing perpetuity: CF ÷ (r − g) = 10 ÷ 0.08 = 125.'},
+ {id:'a10',c:5,t:'ib',l:2,q:'Revenue grows from 100 to 121 over two years. What is the annual growth rate, in %?',a:10,s:'121/100 = 1.21 = 1.1², so 10% a year.'},
+ {id:'a11',c:5,t:'ib',l:2,q:'Price of a zero-coupon bond paying 100 in two years at a 10% yield?',a:82.64,range:[82.5,82.8],s:'100 ÷ 1.1² = 100 ÷ 1.21 ≈ 82.64.'},
+ {id:'a12',c:5,t:'ib',l:3,type:'open',q:'Walk me through the three statements when a company buys $100 of equipment with cash.',s:'Income statement: no change at purchase. Cash flow statement: −100 in investing (capex), cash down 100. Balance sheet: cash −100, PP&E +100, assets unchanged, so it balances. Later, depreciation flows through the income statement each year.'},
+ {id:'l1',c:6,t:'ib',l:2,q:'Buy a company with EBITDA 100 at 10x using 60% debt. Five years later EBITDA is 150, exit at 10x, and the debt is unchanged. Money-on-money multiple?',a:2.25,s:'Entry EV 1,000; debt 600; equity 400. Exit EV 1,500; less 600 debt = 900 equity. 900 ÷ 400 = 2.25x.'},
+ {id:'l2',c:6,t:'ib',l:1,q:'Approximate IRR of doubling your money in 5 years, in %?',a:15,range:[14,16],s:'2^(1/5) ≈ 1.149 → about 15%. Rule of 72: 72 ÷ 5 ≈ 14.4%.'},
+ {id:'l3',c:6,t:'ib',l:2,q:'Approximate IRR of tripling your money in 5 years, in %?',a:24.6,range:[24,26],s:'3^(1/5) ≈ 1.246 → about 25%.'},
+ {id:'l4',c:6,t:'ib',l:2,q:'Approximate IRR of doubling your money in 3 years, in %?',a:26,range:[25,27],s:'2^(1/3) ≈ 1.26 → about 26%.'},
+ {id:'l5',c:6,t:'ib',l:3,q:'Buy at 8x EBITDA of 50 with 50% debt. In year 5 EBITDA is 75, exit at 8x, and debt has been paid down to 100. Equity multiple?',a:2.5,s:'Entry EV 400, debt 200, equity 200. Exit EV 600, less 100 debt = 500. 500 ÷ 200 = 2.5x.'},
+ {id:'l6',c:6,t:'ib',l:3,q:'In the deal above (2.5x over 5 years), what is the approximate IRR, in %?',a:20,range:[19,21.5],s:'2.5^(1/5) ≈ 1.20 → about 20%. Memorise: 2x/5y ≈ 15%, 2.5x/5y ≈ 20%, 3x/5y ≈ 25%.'},
+ {id:'l7',c:6,t:'ib',l:1,q:'Net debt 300, EBITDA 100. Leverage, in turns of EBITDA?',a:3,s:'300 ÷ 100 = 3.0x.'},
+ {id:'l8',c:6,t:'ib',l:2,type:'mc',q:'Holding everything else equal, which raises an LBO\'s IRR?',ch:['Lower purchase multiple','Less debt','Longer holding period with the same exit equity','Lower EBITDA growth'],a:0,s:'Paying less raises returns. More leverage, faster growth, a higher exit multiple and earlier exits also tend to raise IRR.'}];
+const TRACKS=[
+ {k:'qt',n:'Quant trading',d:'Market makers and prop shops.',items:['Arithmetic speed under a clock (long timed tests are common)','Probability and expected value','Market making and betting games','Number sequences'],cats:[0,3,4],drill:'quant'},
+ {k:'qr',n:'Quant research',d:'Researcher and quant developer roles.',items:['Probability, conditional probability, expectations','Brain teasers and proofs out loud','Estimation and order of magnitude','Coding and statistics (practise elsewhere)'],cats:[0,1,2],drill:'quant'},
+ {k:'ib',n:'Banking and PE',d:'Investment banking, PE, corporate finance.',items:['Accounting: walking the three statements','EV vs equity value, multiples, DCF basics','LBO returns and IRR rules of thumb','Fast percentages and growth math'],cats:[5,6],drill:'ib'},
+ {k:'st',n:'Sales and trading',d:'Desk roles in banks.',items:['Quick mental math and percentages','Estimation and market sense','Brain teasers','Pitching a trade idea (practise out loud)'],cats:[1,2,4],drill:'classic'}];
+let solved=LS.get('qf.solved',{});
+const parseNum=s=>{s=String(s).trim().toLowerCase().replace(/[, $]/g,'');if(!s)return NaN;let pct=false;if(s.endsWith('%')){pct=true;s=s.slice(0,-1)}
+ let mul=1;const m=s.match(/(k|m|mn|b|bn|x)$/);if(m){mul={k:1e3,m:1e6,mn:1e6,b:1e9,bn:1e9,x:1}[m[1]];s=s.slice(0,-m[1].length)}
+ let v;if(s.includes('/')){const[a,b]=s.split('/').map(Number);v=a/b}else v=Number(s.replace('−','-'));return pct?v/100:v*mul};
+function checkQ(q,raw){
+ let v=parseNum(raw);if(!isFinite(v))return null;
+ const tol=Math.abs(q.a)<1?Math.max(.0005,Math.abs(q.a)*.01):Math.max(.006,Math.abs(q.a)*.005);
+ const ok=x=>q.range?x>=q.range[0]&&x<=q.range[1]:Math.abs(x-q.a)<=tol;
+ if(ok(v))return true;
+ if(/%/.test(raw)&&ok(v*100))return true; // answered "15%" where 15 expected
+ if(q.a<=1&&q.a>0&&!/%/.test(raw)&&ok(v/100))return true; // gave a percent for a probability
+ if(q.c===2&&q.range&&q.a>=1e5&&ok(v*1e3))return true;
+ return false;
+}
+function markSolved(id){if(solved[id])return;solved[id]=Date.now();LS.set('qf.solved',solved);cloudSolved(id);drawTracks()}
+function qCard(q,inMock){
+ const lv=['','Warm-up','Standard','Hard'][q.l];
+ let body='';
+ if(q.type==='mc')body=`<div class="choices">${q.ch.map((c,i)=>`<button type="button" data-i="${i}">${esc(c)}</button>`).join('')}</div>`;
+ else if(q.type==='open')body=`<p class="small" style="margin:0">Answer out loud, then compare with the model answer.</p>`;
+ else body=`<form><input aria-label="Your answer" inputmode="decimal" placeholder="Your answer" autocomplete="off"><button class="btn">Check</button></form>`;
+ return `<article class="card q" data-q="${q.id}"><div class="meta"><span>${QC[q.c]}</span><span>${lv}</span><span>${q.t==='ib'?'Banking':q.t==='quant'?'Quant':'All paths'}</span>${solved[q.id]?'<span class="ok">Solved</span>':''}</div><p class="text">${esc(q.q)}</p>${body}<p class="fb" aria-live="polite"></p>${q.h?`<details><summary>Hint</summary><div class="sol">${esc(q.h)}</div></details>`:''}<details class="soln"><summary>${q.type==='open'?'Model answer':'Solution'}</summary><div class="sol">${esc(q.s)}</div>${q.type==='open'?'<div class="row" style="margin-top:8px"><button class="btn line" data-self="1" type="button">I had it</button></div>':''}</details></article>`;
+}
+function qHandle(root,onResult){
+ root.addEventListener('submit',e=>{const card=e.target.closest('[data-q]');if(!card)return;e.preventDefault();const q=Q.find(x=>x.id===card.dataset.q),inp=card.querySelector('input'),fb=card.querySelector('.fb');
+  const r=checkQ(q,inp.value);
+  if(r===null){fb.className='fb bad';fb.textContent='Enter a number. Fractions like 1/3, percents and k, m, b work.';return}
+  if(r){fb.className='fb good';fb.textContent=q.range?'Within a sensible range. Check the solution for a clean approach.':'Correct.';markSolved(q.id);onResult&&onResult(q,true)}
+  else{fb.className='fb bad';fb.textContent='Not quite. Try again or open the hint.';onResult&&onResult(q,false)}});
+ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('[data-q]');if(!card)return;const q=Q.find(x=>x.id===card.dataset.q),fb=card.querySelector('.fb');
+  if(b.dataset.i!=null){const i=+b.dataset.i;card.querySelectorAll('.choices button').forEach((x,j)=>x.classList.toggle('right',j===q.a&&i===q.a));if(i===q.a){fb.className='fb good';fb.textContent='Correct.';markSolved(q.id);onResult&&onResult(q,true)}else{b.classList.add('wrong');fb.className='fb bad';fb.textContent='Not that one.';onResult&&onResult(q,false)}}
+  if(b.dataset.self){markSolved(q.id);fb.className='fb good';fb.textContent='Marked as solved.';onResult&&onResult(q,true)}});
+}
+function drawTracks(){
+ $('tracks').innerHTML=TRACKS.map(t=>{const pool=Q.filter(q=>t.cats.includes(q.c)),n=pool.filter(q=>solved[q.id]).length,pc=Math.round(100*n/pool.length);
+  return `<div class="track"><h3>${t.n}</h3><span class="small">${t.d}</span><ul>${t.items.map(i=>`<li>${i}</li>`).join('')}</ul><div><div class="row" style="justify-content:space-between"><span class="small">Readiness</span><b>${pc}%</b></div><div class="meter"><i style="width:${pc}%"></i></div><span class="small">${n} of ${pool.length} questions solved</span></div><div class="row" style="margin-top:auto"><button class="btn" data-drill="${t.drill}">Speed drill</button><button class="btn line" data-tq="${t.cats.join(',')}">Questions</button></div></div>`}).join('');
+}
+$('tracks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.drill){S=clone(PRESETS[b.dataset.drill]);LS.set('qf.settings',S);drawOps();location.hash='#play'}
+ if(b.dataset.tq){const c=b.dataset.tq.split(',');$('fCat').value=c.length===1?c[0]:'all';tqCats=c.map(Number);drawQs();$('fCat').scrollIntoView({block:'center'})}});
+let tqCats=null;
+$('fCat').innerHTML='<option value="all">All topics</option>'+QC.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
+function drawQs(){
+ const c=$('fCat').value,t=$('fTrack').value,l=+$('fLvl').value,d=$('fDone').value;
+ const list=Q.filter(q=>(c==='all'?(!tqCats||tqCats.includes(q.c)):q.c===+c)&&(t==='all'||q.t===t||q.t==='both')&&(!l||q.l===l)&&(d==='all'||(d==='done')===!!solved[q.id]));
+ $('qCount').textContent=`${list.length} questions · ${Object.keys(solved).filter(k=>Q.some(q=>q.id===k)).length} of ${Q.length} solved overall`;
+ $('qs').innerHTML=list.map(q=>qCard(q)).join('')||'<div class="empty">Nothing matches these filters.</div>';
+}
+['fCat','fTrack','fLvl','fDone'].forEach(id=>$(id).addEventListener('change',()=>{tqCats=null;drawQs()}));
+qHandle($('qs'));
+/* mock interview */
+let M=null;
+$('mockStart').addEventListener('click',()=>{
+ const t=$('fTrack').value;let pool=Q.filter(q=>t==='all'||q.t===t||q.t==='both');
+ pool=pool.map(q=>[Math.random()+(solved[q.id]?1:0),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,5);
+ M={qs:pool,i:0,right:0,t0:Date.now(),done:{}};drawMock();$('mockBox').scrollIntoView({block:'start'});
+});
+let mockTimer=0;
+function drawMock(){
+ const box=$('mockBox');clearInterval(mockTimer);
+ if(!M){box.innerHTML='';return}
+ if(M.i>=M.qs.length){const mins=((Date.now()-M.t0)/60000).toFixed(1);
+  box.innerHTML=`<div class="mock"><div class="top"><span>Mock interview complete</span><span>${mins} min</span></div><h3 style="font-size:26px">${M.right} of ${M.qs.length} right first time</h3><p class="small">${M.right>=4?'Strong round. Try a harder path or difficulty next.':M.right>=2?'Solid. Read the solutions you missed and redo them tomorrow.':'Work through the solutions out loud, then try another round.'}</p><div class="row"><button class="btn" id="mAgain">Another round</button><button class="btn line" id="mClose">Close</button></div></div>`;
+  $('mAgain').onclick=()=>$('mockStart').click();$('mClose').onclick=()=>{M=null;drawMock()};return}
+ const q=M.qs[M.i];
+ box.innerHTML=`<div class="mock"><div class="top"><span>Question ${M.i+1} of ${M.qs.length} · think out loud</span><span><b id="mClock">2:00</b></span></div>${qCard(q,true)}<div class="row" style="margin-top:12px"><button class="btn line" id="mNext">${M.i+1<M.qs.length?'Next question':'Finish'}</button></div></div>`;
+ const end=Date.now()+120000;mockTimer=setInterval(()=>{const l=Math.max(0,end-Date.now()),el=$('mClock');if(!el)return clearInterval(mockTimer);el.textContent=Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0');if(!l){el.textContent='Time';clearInterval(mockTimer)}},500);
+ $('mNext').onclick=()=>{M.i++;drawMock()};
+}
+qHandle($('mockBox'),(q,ok)=>{if(!M||M.done[q.id])return;M.done[q.id]=1;if(ok)M.right++});
+
+/* ---------- history ---------- */
+let runs=LS.get('qf.runs',[]);
+const saveLocal=()=>LS.set('qf.runs',runs.slice(-1500));
+function bestByKey(){const b={};runs.forEach(r=>{if(b[r.key]==null||r.score>b[r.key])b[r.key]=r.score});return b}
+function drawMini(){
+ const k=cfgKey(S),rs=runs.filter(r=>r.key===k);
+ const best=rs.length?Math.max(...rs.map(r=>r.score)):null;
+ $('mBest').textContent=best??'–';$('mLast').textContent=rs.length?rs[rs.length-1].score:'–';
+ const per=best!=null?best*120/S.dur:null;$('mTier').textContent=per!=null?tierOf(per)[1]:'–';
+ $('tierBars').innerHTML=TIERS.map(([m,n])=>`<div class="${per!=null&&per>=m?'on':''}"><b>${n}</b><span class="small">${m}+</span></div>`).join('');
+ const d=runs.find(r=>r.key==='daily:'+today());
+ $('dailyInfo').textContent=d?`You scored ${d.score} today. Reruns are practice and don't change the board.`:'Same 120 seconds of Classic problems for everyone today. Your first run counts on the board.';
+}
+
+/* ---------- audio ---------- */
+let ac=null;
+function blip(f,d){if($('snd').value!=='on')return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+
+/* ---------- keypad ---------- */
+const KEYS=['7','8','9','del','4','5','6','−','1','2','3','.','0','ent'];
+$('pad').innerHTML=KEYS.map(k=>`<button type="button" data-k="${k}" class="${k==='ent'?'k-ent wide':k==='0'?'wide':''}" aria-label="${k==='del'?'Delete':k==='ent'?'Submit':k}">${k==='del'?'⌫':k==='ent'?'Submit':k}</button>`).join('');
+const ansEl=$('ans');
+if(touch){ansEl.readOnly=true;ansEl.setAttribute('inputmode','none')}
+$('pad').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b||!G||G.over)return;e.preventDefault();const k=b.dataset.k;
+ if(k==='del')ansEl.value=ansEl.value.slice(0,-1);
+ else if(k==='ent'){submit();return}
+ else ansEl.value+=k==='−'?'-':k;
+ onType();});
+
+/* ---------- game ---------- */
+let G=null;
+const B=document.body;
+function start(o){
+ if(ac&&ac.state==='suspended')ac.resume();
+ G={...o,score:0,wrong:0,streak:0,maxStreak:0,log:[],end:performance.now()+o.dur*1000,cur:null,t0:0};
+ rnd=o.seed!=null?mulberry(o.seed):Math.random;
+ B.classList.remove('finished');B.classList.add('playing');
+ $('gLabel').textContent=o.label;$('gScore').textContent='0';$('gStreak').textContent='';
+ $('gHint').textContent=touch?(o.mode==='strict'?'Tap Submit for each answer':'Answers advance when right'):(o.mode==='strict'?'Enter to submit · Esc to quit':'Esc to quit');
+ $('pad').querySelector('.k-ent').style.visibility=o.mode==='strict'?'visible':'hidden';
+ next();ansEl.value='';if(!touch)ansEl.focus();scrollTo(0,0);
+ requestAnimationFrame(tick);
+}
+function next(){let p;do{p=G.gen()}while(G.cur&&p.t===G.cur.t);G.cur=p;G.t0=performance.now();const el=$('gProb');el.textContent=p.t+(p.u?' ('+p.u+')':'');el.classList.toggle('long',el.textContent.length>13)}
+function tick(){
+ if(!G||G.over)return;
+ const left=Math.max(0,G.end-performance.now());
+ $('gTime').textContent=Math.ceil(left/1000);$('gBar').style.width=(left/(G.dur*10))+'%';
+ if(left<=0)return finish();
+ requestAnimationFrame(tick);
+}
+const same=(v,c)=>{const x=parseFloat(v.replace(',','.').replace('−','-'));if(!isFinite(x)||/[.\-]$/.test(v))return false;return Math.abs(x-c.a)<=(c.tol||1e-6)};
+function answer(ok){
+ const ms=performance.now()-G.t0;G.log.push({op:G.cur.op,t:G.cur.t,ms,ok});
+ const el=$('gProb');el.classList.remove('flash','shake');void el.offsetWidth;
+ if(ok){G.score++;G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);blip(660,.06);el.classList.add('flash')}
+ else{G.wrong++;G.streak=0;blip(180,.15);el.classList.add('shake');if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}}
+ $('gScore').textContent=G.score;
+ $('gStreak').textContent=G.streak>=5?`${G.streak} in a row`:'';
+ ansEl.value='';next();
+}
+function onType(){if(G&&!G.over&&G.mode==='auto'&&same(ansEl.value,G.cur))answer(true)}
+function submit(){if(G&&!G.over&&G.mode==='strict'&&ansEl.value.trim()!=='')answer(same(ansEl.value,G.cur))}
+ansEl.addEventListener('input',onType);
+function quit(){if(!G)return;G.over=true;G=null;B.classList.remove('playing');drawMini()}
+ansEl.addEventListener('keydown',e=>{
+ if(!G||G.over)return;
+ if(e.key==='Escape')quit();
+ if(e.key==='Enter'){e.preventDefault();submit()}
+});
+document.addEventListener('keydown',e=>{if(B.classList.contains('finished')&&e.key==='Enter'&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();$('again').click()}});
+$('quitBtn').addEventListener('click',quit);
+
+function finish(){
+ G.over=true;ansEl.blur();
+ const g=G,okLog=g.log.filter(x=>x.ok);
+ const per={};okLog.forEach(x=>{(per[x.op]=per[x.op]||{n:0,ms:0}).n++;per[x.op].ms+=x.ms});
+ const prev=runs.filter(r=>r.key===g.key);const prevBest=prev.length?Math.max(...prev.map(r=>r.score)):null;
+ const run={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),key:g.key,label:g.label,dur:g.dur,score:g.score,wrong:g.wrong,streak:g.maxStreak,per};
+ const firstDaily=g.daily&&!runs.some(r=>r.key===g.key);
+ if(g.daily&&!firstDaily)run.key='practice:'+g.key;
+ runs.push(run);saveLocal();cloudSave(run);
+ B.classList.remove('playing');B.classList.add('finished');scrollTo(0,0);
+ const rate=g.score*60/g.dur,t=tierOf(g.score*120/g.dur),ni=TIERS.indexOf(t)+1;
+ $('dLabel').textContent=g.label+' · '+g.dur+'s'+(g.daily&&!firstDaily?' · practice rerun':'');
+ $('dScore').textContent=g.score;$('dTier').textContent=t[1];
+ $('dNext').textContent=ni<TIERS.length?`${Math.max(1,Math.ceil(TIERS[ni][0]*g.dur/120)-g.score)} more for ${TIERS[ni][1]}`:'Top tier.';
+ $('dPB').hidden=!(prevBest==null?g.score>0:g.score>prevBest);
+ $('dRate').textContent=rate.toFixed(1);
+ $('dAvg').textContent=okLog.length?(okLog.reduce((s,x)=>s+x.ms,0)/okLog.length/1000).toFixed(2):'–';
+ const strict=g.mode==='strict';
+ $('dAcc').textContent=strict&&g.log.length?Math.round(100*g.score/g.log.length)+'%':String(g.maxStreak);
+ $('dAcc').nextElementSibling.textContent=strict?'Accuracy':'Best streak';
+ drawOpBars($('dOps'),per);
+ $('dSlow').innerHTML=okLog.slice().sort((a,b)=>b.ms-a.ms).slice(0,5).map(x=>`<li><span>${esc(x.t)}</span><span>${(x.ms/1000).toFixed(1)} s</span></li>`).join('')||'<li>No correct answers this time.</li>';
+ $('copied').textContent='';
+ G.result={label:g.label,dur:g.dur,score:g.score,tier:t[1],rate};
+ drawMini();
+}
+function opName(k){return OPN[k]||(L.find(l=>l.id===k)||{}).h||k}
+function drawOpBars(el,per){
+ const rows=Object.entries(per).map(([k,v])=>[opName(k),v.ms/v.n/1000]).sort((a,b)=>b[1]-a[1]);
+ const mx=Math.max(1,...rows.map(r=>r[1]));
+ el.innerHTML=rows.map(([n,s])=>`<div><span>${esc(n)}</span><s style="width:${s/mx*100}%"></s><em>${s.toFixed(2)} s</em></div>`).join('')||'<p class="small">No data yet.</p>';
+}
+$('start').addEventListener('click',()=>{readOps();const s=clone(S);start({key:cfgKey(s),label:labelOf(s),dur:s.dur,mode:s.mode,gen:()=>genArith(s)})});
+function daily(){location.hash='#play';const s=clone(PRESETS.classic);start({key:'daily:'+today(),daily:true,label:'Daily '+today(),dur:120,mode:'auto',seed:hash(today()),gen:()=>genArith(s)})}
+$('dailyBtn').addEventListener('click',daily);$('dailyBtn2').addEventListener('click',daily);
+$('again').addEventListener('click',()=>{const g=G;if(!g)return;start({key:g.key,label:g.label,dur:g.dur,mode:g.mode,gen:g.gen,daily:g.daily,seed:g.seed})});
+$('back').addEventListener('click',()=>{B.classList.remove('finished');G=null});
+$('copy').addEventListener('click',async()=>{const r=G?.result;if(!r)return;const txt=`Quickfire · ${r.label} ${r.dur}s: ${r.score} (${r.tier}, ${r.rate.toFixed(1)}/min).`;try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied.'}catch(e){$('copied').textContent=txt}});
+
+/* ---------- stats ---------- */
+let chartRuns=[];
+function drawStats(){
+ const groups={};runs.forEach(r=>{if(r.key.startsWith('practice:'))return;const k=r.key.startsWith('daily:')?'daily':r.key;groups[k]=k==='daily'?'Daily challenges':r.label+(r.key.startsWith('lesson:')?'':' · '+r.dur+'s')});
+ const sel=$('sKey'),cur=sel.value||cfgKey(S);
+ sel.innerHTML=`<option value="all">All runs</option>`+Object.entries(groups).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');
+ sel.value=groups[cur]||cur==='all'?cur:'all';
+ const v=sel.value,rs=runs.filter(r=>v==='all'?true:v==='daily'?r.key.startsWith('daily:'):r.key===v);
+ const sc=rs.map(r=>r.score),last10=sc.slice(-10),first10=sc.slice(0,10);
+ const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const best=sc.length?Math.max(...sc):null,avg=last10.length?mean(last10):null;
+ const delta=sc.length>=12?mean(last10)-mean(first10):null;
+ $('sTiles').innerHTML=[[best??'–','Best score'],[avg!=null?avg.toFixed(1):'–','Average of last 10'],[rs.length,'Runs'],[delta!=null?(delta>=0?'+':'')+delta.toFixed(1):'–','Last 10 vs first 10']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ chartRuns=rs;drawChart();
+ const per={};runs.forEach(r=>Object.entries(r.per||{}).forEach(([k,x])=>{if(!OPN[k])return;(per[k]=per[k]||{n:0,ms:0}).n+=x.n;per[k].ms+=x.ms}));
+ drawOpBars($('sOps'),per);
+ $('sHist').innerHTML=runs.slice(-12).reverse().map(r=>{const d=new Date(r.at);return `<tr><td>${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</td><td>${esc(r.label)}</td><td><b>${r.score}</b></td><td>${(r.score*60/r.dur).toFixed(1)}</td></tr>`}).join('')||'<tr><td colspan="4">No runs yet.</td></tr>';
+}
+$('sKey').addEventListener('change',drawStats);
+function drawChart(){
+ const svg=$('chart'),W=svg.clientWidth||600,H=240,p={l:34,r:8,t:12,b:24};
+ const rs=chartRuns,ink=getComputedStyle(svg).color;
+ if(!rs.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".55" font-size="14">Your scores draw a line here after your first run.</text>`;return}
+ const mx=Math.max(10,...rs.map(r=>r.score))*1.1,n=rs.length;
+ const X=i=>p.l+(n===1?(W-p.l-p.r)/2:i*(W-p.l-p.r)/(n-1)),Y=v=>H-p.b-v/mx*(H-p.t-p.b);
+ const ticks=[0,.25,.5,.75,1].map(f=>Math.round(mx*f/1.1));
+ let best=-1;const pts=rs.map((r,i)=>[X(i),Y(r.score),r.score>best?(best=r.score,1):0]);
+ const avg=rs.map((r,i)=>{const w=rs.slice(Math.max(0,i-4),i+1);return[X(i),Y(w.reduce((s,x)=>s+x.score,0)/w.length)]});
+ svg.innerHTML=ticks.map(t=>`<line x1="${p.l}" x2="${W-p.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="currentColor" opacity=".1"/><text x="${p.l-8}" y="${Y(t)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".55">${t}</text>`).join('')
+ +`<polyline points="${pts.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="currentColor" stroke-width="1" opacity=".3"/>`
+ +(n>2?`<polyline points="${avg.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`:'')
+ +(n<=80?pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]?4:2.5}" fill="${q[2]?'var(--acc)':'var(--bg)'}" stroke="${q[2]?'var(--acc)':'currentColor'}" stroke-opacity="${q[2]?1:.5}" stroke-width="1.5"/>`).join(''):'')
+ +(n>2?`<text x="${W-p.r}" y="${Math.max(14,avg[n-1][1]-10)}" text-anchor="end" font-size="13" font-weight="600" fill="var(--acc)">5-run average</text>`:'')
+ +`<text x="${p.l}" y="${H-4}" font-size="12" fill="currentColor" opacity=".55">Run 1</text><text x="${W-p.r}" y="${H-4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".55">Run ${n} · blue dots are new bests</text>`;
+}
+const chartRO=new ResizeObserver(()=>drawChart());chartRO.observe($('chart'));
+
+/* ---------- records (local) ---------- */
+function cloudSave(){}function cloudSolved(){}
+function dayStreak(){
+ const days=new Set(runs.map(r=>{const d=new Date(r.at);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}));
+ let n=0;const d=new Date();if(!days.has(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()))d.setDate(d.getDate()-1);
+ while(days.has(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())){n++;d.setDate(d.getDate()-1)}return n}
+function records(){return Object.entries(PRESETS).map(([k,p])=>{const key=cfgKey(p),c=runs.filter(r=>r.key===key);const best=c.length?c.reduce((a,b)=>b.score>a.score?b:a):null;return{k,name:p.name,dur:p.dur,best,n:c.length}})}
+function drawBoard(){
+ const rec=records(),dailies=runs.filter(r=>r.key.startsWith('daily:'));
+ const solvedN=Object.keys(solved).filter(k=>Q.some(q=>q.id===k)).length;
+ $('recTop').innerHTML=[[dayStreak(),'Day streak'],[runs.length,'Runs'],[dailies.length?Math.max(...dailies.map(r=>r.score)):'–','Best daily'],[solvedN+'/'+Q.length,'Questions solved']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ $('board').innerHTML=rec.map(r=>`<li${r.best?'':' style="opacity:.6"'}><span class="pos">${r.dur>=60?r.dur/60+'m':r.dur+'s'}</span><span>${r.name}<br><span class="small">${r.best?tierOf(r.best.score*120/r.dur)[1]+' · '+new Date(r.best.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+r.n+' runs':'Not played yet'}</span></span><span class="sc">${r.best?r.best.score:'–'}</span></li>`).join('');
+}
+$('shareRec').addEventListener('click',async()=>{
+ const lines=records().filter(r=>r.best).map(r=>`${r.name}: ${r.best.score}`);
+ const txt=`My Quickfire records\n${lines.join('\n')||'No runs yet'}\nStreak: ${dayStreak()} days\nBeat me: ${location.origin+location.pathname}`;
+ try{await navigator.clipboard.writeText(txt);$('shareMsg').textContent='Copied. Paste it anywhere.'}catch(e){$('shareMsg').textContent=txt}});
+/* backup */
+$('exportBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({app:'quickfire',v:1,at:Date.now(),runs,solved,settings:S},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='quickfire-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ $('bakMsg').textContent='Backup saved.'});
+$('importFile').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());if(d.app!=='quickfire'||!Array.isArray(d.runs))throw 0;
+  const have=new Set(runs.map(r=>r.id));let n=0;
+  d.runs.forEach(r=>{if(r&&r.id&&typeof r.score==='number'&&typeof r.key==='string'&&!have.has(r.id)){runs.push({id:String(r.id),at:+r.at||Date.now(),key:r.key,label:String(r.label||''),dur:+r.dur||120,score:+r.score,wrong:+r.wrong||0,streak:+r.streak||0,per:r.per&&typeof r.per==='object'?r.per:{}});n++}});
+  runs.sort((a,b)=>a.at-b.at);saveLocal();
+  if(d.solved&&typeof d.solved==='object')for(const k in d.solved)if(!solved[k])solved[k]=+d.solved[k]||1;LS.set('qf.solved',solved);
+  $('bakMsg').textContent=`Restored ${n} runs.`;drawBoard();drawMini();
+ }catch(err){$('bakMsg').textContent='That file is not a Quickfire backup.'}
+ e.target.value=''});
+/* install */
+let deferredInstall=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').hidden=false});
+$('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').hidden=true});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{navigator.storage?.persist?.()}catch(e){}
+function initCloud(){}
+
+/* ---------- routing ---------- */
+const VIEWS=['play','learn','prep','stats','ranks'];
+function route(){
+ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'play';
+ VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v!=='play'){if(G&&!G.over)quit();B.classList.remove('finished')}
+ if(v==='stats')drawStats();if(v==='learn')drawLessons();if(v==='ranks')drawBoard();if(v==='prep'){drawTracks();drawQs()}
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+drawOps();route();initCloud();
+}
+</script>
+</body>
+</html>
