@@ -259,35 +259,7 @@ h2.sec{font-weight:800}
 .rkBar{height:8px;border-radius:4px;background:var(--surf);overflow:hidden;margin-bottom:8px}
 .rkBar i{display:block;height:100%;border-radius:4px;transition:width .6s}
 .board li .rk{margin-left:8px;font-size:12px}
-.rkUp{animation:rkup .8s cubic-bezier(.2,1.6,.4,1)}
-@keyframes rkup{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
 #dRank{border-color:#fff;color:#fff}
-/* --- fire and combo effects --- */
-.term.game{position:relative;overflow:hidden}
-.prob{position:relative;z-index:2}
-.ansrow{position:relative}
-#ans{position:relative;z-index:1;transition:border-color .3s,box-shadow .3s,background .3s}
-#game.lit .prob{text-shadow:0 2px 14px rgba(5,8,40,.85),0 0 2px rgba(5,8,40,.9)}
-canvas.fire{position:absolute;left:-60px;width:calc(100% + 120px);bottom:-14px;height:calc(100% + 200px);pointer-events:none;z-index:0}
-#ans.f1{border-color:#ffb347;background:rgba(40,12,0,.28);box-shadow:0 0 22px rgba(255,140,40,.6),inset 0 0 14px rgba(255,120,30,.3)}
-#ans.f2{border-color:#8fe9ff;background:rgba(0,20,60,.3);box-shadow:0 0 30px rgba(80,200,255,.8),inset 0 0 16px rgba(120,220,255,.35)}
-#ans.f3{border-color:#ffe066;background:rgba(30,0,40,.35);box-shadow:0 0 34px rgba(255,80,220,.8),inset 0 0 18px rgba(255,216,74,.4)}
-.term.game::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px rgba(255,90,200,.4),inset 0 0 0 2px rgba(255,216,74,.75);transition:opacity .4s}
-.term.game.inferno::after{will-change:opacity;animation:infglow .7s ease-in-out infinite alternate}
-@keyframes infglow{from{opacity:.35}to{opacity:1}}
-canvas.fire{will-change:transform}
-.boom{animation:boom .4s}
-@keyframes boom{15%{transform:scale(1.06)}35%{transform:translate(-5px,2px)}55%{transform:translate(5px,-2px)}75%{transform:translate(-2px,1px)}}
-.bump{display:inline-block;animation:bump .45s}
-@keyframes bump{30%{transform:scale(1.5);color:var(--lemon)}}
-.fxpop{will-change:transform,opacity;position:absolute;left:50%;top:30%;z-index:6;pointer-events:none;white-space:nowrap;font:700 clamp(30px,7vw,58px)/1 Unbounded,"Inter Tight",sans-serif;color:var(--lemon);text-shadow:0 4px 0 rgba(0,0,0,.25),0 0 28px rgba(255,170,50,.7);animation:fxpop 1.25s cubic-bezier(.2,1.4,.4,1) forwards}
-.fxpop.fire{color:#ffb347}
-.fxpop.blue{color:#aeefff;text-shadow:0 4px 0 rgba(0,0,0,.25),0 0 30px rgba(80,200,255,.9)}
-.fxpop.inf{background:linear-gradient(90deg,#ffd84a,#ff5ad1,#7fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.fxpop.small{top:auto;bottom:16%;font-size:clamp(18px,3.4vw,24px);color:#fff;text-shadow:0 0 18px rgba(255,216,74,.8)}
-@keyframes fxpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(2deg)}32%{transform:translate(-50%,-50%) scale(1) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
-canvas.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
-@media(prefers-reduced-motion:reduce){.boom,.term.game.inferno::after{animation:none}.term.game.inferno::after{opacity:.8}.fxpop{animation:fade 1.2s forwards}@keyframes fade{80%{opacity:1}to{opacity:0}}}
 /* --- account button --- */
 .acct{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;min-height:36px;padding:0 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .acct .av{width:24px;height:24px;border-radius:50%;background:var(--lemon);color:#0f1230;display:grid;place-items:center;font-size:12px;font-weight:700;margin-left:-8px}
@@ -398,7 +370,7 @@ body.authOn{overflow:hidden}
           <div class="sel">
             <label>Duration<select id="dur"><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option><option value="300">300 seconds</option><option value="480">8 minutes</option></select></label>
             <label>Answer mode<select id="mode"><option value="auto">Auto-advance when right</option><option value="strict">Submit, wrong counts</option></select></label>
-            <label>Sound<select id="snd"><option value="marimba">Marimba</option><option value="tick">Soft tick</option><option value="bubble">Bubble</option><option value="wood">Wood block</option><option value="off">Off</option></select></label>
+            
           </div>
         </form>
       </details>
@@ -418,7 +390,7 @@ body.authOn{overflow:hidden}
       <div>
         <div id="dLabel" style="color:var(--tMute)"></div>
         <div class="score" id="dScore">0</div>
-        <div class="tier"><span id="dTier"></span><span class="tag" id="dPB" hidden>Personal best</span><span class="tag rkUp" id="dRank" hidden>Rank up</span></div>
+        <div class="tier"><span id="dTier"></span><span class="tag" id="dPB" hidden>Personal best</span><span class="tag" id="dRank" hidden>Rank up</span></div>
         <p id="dNext" style="color:var(--tMute);margin:6px 0 20px"></p>
         <div class="row">
           <button class="btn big" id="again">Go again</button>
@@ -540,7 +512,6 @@ body.authOn{overflow:hidden}
   <p>Quickfire is free. Scores and solved questions are saved on this device, and to your account when you sign in. <a href="#install" style="color:inherit">Install it on your phone</a>.</p>
 </div></footer>
 
-<script src="fx.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -586,7 +557,7 @@ function drawOps(){
  $('ops').innerHTML=OPS.map(o=>{const v=S.ops[o.k];
   const rng=(p,lab)=>`<input id="${p}1-${o.k}" type="number" inputmode="numeric" value="${v[p][0]}" aria-label="${o.name} ${lab} from"><span>–</span><input id="${p}2-${o.k}" type="number" inputmode="numeric" value="${v[p][1]}" aria-label="${o.name} ${lab} to">`;
   return `<div class="op"><label class="t"><input type="checkbox" id="on-${o.k}" ${v.on?'checked':''}>${o.name}</label><div class="rng">${o.a?rng('a','first number'):''}${o.b?'<span>by</span>'+rng('b','second number'):''}${o.note?`<span>${o.note}</span>`:''}</div></div>`}).join('');
- $('dur').value=S.dur;$('mode').value=S.mode;{const v=LS.get('qf.snd2','marimba');$('snd').value=v==='on'?'marimba':v}
+ $('dur').value=S.dur;$('mode').value=S.mode;
  drawPresets();drawMini();
 }
 function drawPresets(){
@@ -597,7 +568,7 @@ function readOps(){
  const n=(id,d)=>{const x=parseInt($(id)?.value,10);return isFinite(x)?Math.max(1,Math.min(99999,x)):d};
  OPS.forEach(o=>{const v=S.ops[o.k];v.on=$('on-'+o.k).checked?1:0;
   for(const p of ['a','b'])if(o[p]){const a=n(p+'1-'+o.k,v[p][0]),b=n(p+'2-'+o.k,v[p][1]);v[p]=[Math.min(a,b),Math.max(a,b)]}});
- S.dur=+$('dur').value;S.mode=$('mode').value;LS.set('qf.settings',S);LS.set('qf.snd2',$('snd').value);
+ S.dur=+$('dur').value;S.mode=$('mode').value;LS.set('qf.settings',S);
  drawPresets();drawMini();
 }
 $('cfg').addEventListener('change',readOps);
@@ -856,10 +827,6 @@ function rankCard(){const b=officialBest(),t=tierOf(b||0),i=RANKS.indexOf(t),nx=
  const pct=nx?Math.max(3,Math.min(100,((b||0)-t[0])/(nx[0]-t[0])*100)):100;
  return `<div class="rkTop">${badge(t,true)}<span class="small">${b==null?'Play a Classic 120-second drill to get ranked.':'Best Classic score <b>'+b+'</b> · '+esc(t[2])}</span></div><div class="rkBar"><i style="width:${pct}%;background:${(nx||t)[3]}"></i></div><div class="small">${nx?`<b>${nx[0]-(b||0)}</b> more points to reach ${badge(nx)}`:'Top rank. Nothing left to prove.'}</div>`}
 
-/* ---------- audio ---------- */
-let ac=null;
-$('snd').addEventListener('change',()=>FX.preview($('snd').value));
-function blip(f,d){if($('snd').value!=='on')return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 
 /* ---------- keypad ---------- */
 const KEYS=['7','8','9','del','4','5','6','−','1','2','3','.','0','ent'];
@@ -876,14 +843,13 @@ $('pad').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]')
 let G=null;
 const B=document.body;
 function start(o){
- if(ac&&ac.state==='suspended')ac.resume();
  G={...o,score:0,wrong:0,streak:0,maxStreak:0,log:[],end:performance.now()+o.dur*1000,cur:null,t0:0};
  rnd=o.seed!=null?mulberry(o.seed):Math.random;
  B.classList.remove('finished');B.classList.add('playing');
  $('gLabel').textContent=o.label;$('gScore').textContent='0';$('gStreak').textContent='';
  $('gHint').textContent=touch?(o.mode==='strict'?'Tap Submit for each answer':'Answers advance when right'):(o.mode==='strict'?'Enter to submit · Esc to quit':'Esc to quit');
  $('pad').querySelector('.k-ent').style.visibility=o.mode==='strict'?'visible':'hidden';
- next();ansEl.value='';if(!touch)ansEl.focus();scrollTo(0,0);FX.start(o.dur);
+ next();ansEl.value='';if(!touch)ansEl.focus();scrollTo(0,0);
  requestAnimationFrame(tick);
 }
 function next(){let p;do{p=G.gen()}while(G.cur&&p.t===G.cur.t);G.cur=p;G.t0=performance.now();const el=$('gProb');el.textContent=p.t+(p.u?' ('+p.u+')':'');el.classList.toggle('long',el.textContent.length>13)}
@@ -900,14 +866,14 @@ function answer(ok){
  const el=$('gProb');el.classList.remove('flash','shake');void el.offsetWidth;
  if(ok){G.score++;G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);el.classList.add('flash')}
  else{G.wrong++;G.streak=0;el.classList.add('shake');if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}}
- $('gScore').textContent=G.score;FX.hit(ok,G.score,G.streak);
+ $('gScore').textContent=G.score;
  $('gStreak').textContent=G.streak>=5?`${G.streak} in a row`:'';
  ansEl.value='';next();
 }
 function onType(){if(G&&!G.over&&G.mode==='auto'&&same(ansEl.value,G.cur))answer(true)}
 function submit(){if(G&&!G.over&&G.mode==='strict'&&ansEl.value.trim()!=='')answer(same(ansEl.value,G.cur))}
 ansEl.addEventListener('input',onType);
-function quit(){if(!G)return;G.over=true;G=null;FX.stop();B.classList.remove('playing');drawMini()}
+function quit(){if(!G)return;G.over=true;G=null;B.classList.remove('playing');drawMini()}
 ansEl.addEventListener('keydown',e=>{
  if(!G||G.over)return;
  if(e.key==='Escape')quit();
@@ -932,7 +898,7 @@ function finish(){
  $('dLabel').textContent=g.label+' · '+g.dur+'s'+(g.daily&&!firstDaily?' · practice rerun':'');
  $('dScore').textContent=g.score;$('dTier').innerHTML=badge(t);
  $('dNext').textContent=ni<TIERS.length?`${Math.max(1,Math.ceil(TIERS[ni][0]*g.dur/120)-g.score)} more for ${TIERS[ni][1]}`:'Top tier.';
- const isPB=prevBest==null?g.score>0:g.score>prevBest;$('dPB').hidden=!isPB;FX.end(isPB&&prev.length>0,rUp);$('dRank').hidden=!rUp;if(rUp){const nr=tierOf(newOB);$('dRank').textContent='New rank: '+nr[1];const el=$('dRank');el.classList.remove('rkUp');void el.offsetWidth;el.classList.add('rkUp')}
+ const isPB=prevBest==null?g.score>0:g.score>prevBest;$('dPB').hidden=!isPB;$('dRank').hidden=!rUp;if(rUp)$('dRank').textContent='New rank: '+tierOf(newOB)[1];
  $('dRate').textContent=rate.toFixed(1);
  $('dAvg').textContent=okLog.length?(okLog.reduce((s,x)=>s+x.ms,0)/okLog.length/1000).toFixed(2):'–';
  const strict=g.mode==='strict';
@@ -1108,7 +1074,7 @@ function route(){
  if(v==='stats')drawStats();if(v==='learn')drawLessons();if(v==='ranks'){drawBoard();drawLB()}if(v==='prep'){drawTracks();drawQs()}
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-drawOps();route();initCloud();setTimeout(()=>FX.warm(),1200);
+drawOps();route();initCloud();
 }
 </script>
 <script type="module" src="cloud.js"></script>
