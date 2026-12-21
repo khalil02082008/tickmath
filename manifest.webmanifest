@@ -1,6 +1,6 @@
 {
-  "name": "Quickfire: mental math for finance interviews",
-  "short_name": "Quickfire",
+  "name": "Tickmath: mental math for finance interviews",
+  "short_name": "Tickmath",
   "description": "Timed mental math drills, shortcuts and quant and banking interview questions.",
   "start_url": "./",
   "scope": "./",

@@ -1,8 +1,8 @@
-# Quickfire
+# Tickmath
 
 Free mental math drills and interview prep for students breaking into quant trading, investment banking and markets.
 
-**Open it:** https://khalil02082008.github.io/quickfire/
+**Open it:** https://khalil02082008.github.io/tickmath/
 
 - Timed drills: Classic, Quant trading, Banking, 8-minute test and more, with a daily challenge
 - Shortcut lessons, each with a 60-second drill
