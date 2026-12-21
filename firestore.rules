@@ -1,0 +1,36 @@
+rules_version = '2';
+// Paste into Firebase console -> Firestore Database -> Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isMe(uid) { return request.auth != null && request.auth.uid == uid; }
+    function okName() {
+      let n = request.resource.data.name;
+      return n is string && n.size() > 0 && n.size() <= 24;
+    }
+    function okScore(f) {
+      return !(f in request.resource.data)
+        || (request.resource.data[f] is int && request.resource.data[f] >= 0 && request.resource.data[f] <= 1000);
+    }
+
+    // Each player's own runs, solved questions and settings: private.
+    match /users/{uid} {
+      allow read, write: if isMe(uid);
+    }
+
+    // Best score per mode, shown on the leaderboard: anyone can read, only you can write yours.
+    match /board/{uid} {
+      allow read: if true;
+      allow create, update: if isMe(uid) && okName()
+        && okScore('classic') && okScore('quant') && okScore('ib')
+        && okScore('warm') && okScore('test') && okScore('hard');
+    }
+
+    // Daily challenge: your first run of the day counts and can't be overwritten.
+    match /daily/{day}/scores/{uid} {
+      allow read: if true;
+      allow create: if isMe(uid) && okName()
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0 && request.resource.data.score <= 300;
+    }
+  }
+}
