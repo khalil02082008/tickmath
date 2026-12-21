@@ -178,6 +178,8 @@ nav a{position:relative}
 .vsRes{font:800 clamp(40px,10vw,54px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:4px 0 12px}
 .vsRes.w{color:#2f9e5f}.vsRes.l{color:var(--bad)}
 .vsScore{font:600 24px/1.2 "Inter Tight",sans-serif;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.vsPick{display:grid;gap:14px;margin:6px 0 4px}.vsPick .seg button{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+.vsPush{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}.vsPush p{margin:0;flex:1 1 220px}
 .recent{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
 .recent li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
 .recent .W{color:#2f9e5f;font-weight:700}.recent .L{color:var(--bad);font-weight:700}.recent .D{color:var(--mute);font-weight:700}
@@ -516,7 +518,7 @@ body.authOn{overflow:hidden}
 <section class="view" id="v-vs">
   <div class="band"><div class="wrap">
     <h2 class="sec">1v1</h2>
-    <p class="lede">Same problems, 60 seconds, highest score wins. Play anyone online, or challenge a friend.</p>
+    <p class="lede">Same problems, highest score wins. Find a ranked match (Classic, 1 minute), or challenge a friend in any mode and length.</p>
     <div id="vsGate"></div>
     <div id="vsMain" hidden>
       <div class="vsCard">
@@ -531,6 +533,7 @@ body.authOn{overflow:hidden}
     <h2 class="sec" style="font-size:28px">Friends</h2>
     <form class="vsAdd" id="vsAdd" autocomplete="off"><input id="vsAddIn" placeholder="Add a friend by username" aria-label="Friend's username" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">Add</button></form>
     <p class="small" id="vsAddMsg" aria-live="polite"></p>
+    <div class="vsPush" id="vsPush" hidden></div>
     <ul class="flist" id="vsReq"></ul>
     <ul class="flist" id="vsFriends"></ul>
   </div></div>
@@ -1165,11 +1168,33 @@ async function vsUser(u){
  if(u&&C&&C.vs){try{VS.p=await C.vs.me()}catch(e){VS.p=null}if(ME&&ME.uid===u.uid&&VS.p)vsLive()}
  drawVs();vsBadge();
 }
+// Notification switch in the Versus tab.
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+async function drawPush(msg){
+ const el=$('vsPush');if(!el)return;
+ if(!ME||!C||!C.push||!VS.p){el.hidden=true;return}
+ const ok=await C.push.supported();let h='';
+ if(!ok){if(isIOS&&!standalone)h='<p class="small">To get a notification when a friend challenges you, add Tickmath to your Home Screen (Share, then Add to Home Screen) and open it from there.</p>';}
+ else if(Notification.permission==='denied')h='<p class="small">Notifications are blocked for this site. Allow them in your browser or phone settings to hear about challenges.</p>';
+ else if(C.push.on())h=`<p class="small"><b>Notifications on.</b> You'll hear about challenges and friend requests even when Tickmath is closed.${msg?' '+esc(msg):''}</p><button type="button" class="btn sm line" data-act="ptest">Test</button><button type="button" class="btn sm line" data-act="poff">Turn off</button>`;
+ else h=`<p class="small">Get a notification when a friend challenges you, even with Tickmath closed.${msg?' '+esc(msg):''}</p><button type="button" class="btn sm" data-act="pon">Turn on notifications</button>`;
+ el.innerHTML=h;el.hidden=!h;
+}
+async function vsPushAct(a,b){
+ b.disabled=true;
+ try{
+  if(a==='pon'){const p=await Notification.requestPermission();if(p!=='granted')return drawPush(p==='denied'?'':'Not turned on.');await C.push.enable();return drawPush()}
+  if(a==='poff'){await C.push.off();return drawPush()}
+  if(a==='ptest'){await C.push.test();return drawPush('Test sent: it should arrive in a few seconds.')}
+ }catch(e){drawPush('That didn\'t work. Check your connection and try again.')}
+}
 function vsLive(){
  const b=officialBest();
  C.vs.touch({name:ME.name,...(b!=null?{best:b}:{})}).catch(()=>{});
  clearInterval(VS.beat);VS.beat=setInterval(()=>{if(document.visibilityState==='visible'&&VS.p)C.vs.touch({}).catch(()=>{})},120000);
  if(VS.unF)VS.unF();if(VS.unI)VS.unI();
+ drawPush();C.push&&C.push.refresh().catch(()=>{});
  VS.unF=C.vs.watchFriends(async list=>{VS.fr=list;await vsFriendProfiles();drawFriends();vsBadge()},()=>{});
  VS.unI=C.vs.watchInvites(list=>{VS.inv=list;if(VS.invShown&&!list.some(i=>i.id===VS.invShown)){VS.onClose=null;closeSheet()}vsBadge();vsShowInvite()},()=>{});
 }
@@ -1233,7 +1258,8 @@ $('v-vs').addEventListener('click',async e=>{
  if(b.id==='vsMeBtn')return vsProfile(ME.uid);
  const a=b.dataset.act,id=b.dataset.id;if(!a)return;
  if(a==='prof')return vsProfile(id);
- if(a==='ch')return vsChallenge(id);
+ if(a==='ch')return vsPick(id);
+ if(a==='pon'||a==='poff'||a==='ptest')return vsPushAct(a,b);
  b.disabled=true;
  try{if(a==='acc')await C.vs.acceptFriend(id);if(a==='rm')await C.vs.removeFriend(id)}catch(err){$('vsAddMsg').textContent='Something went wrong. Try again.';b.disabled=false}
 });
@@ -1252,13 +1278,15 @@ async function vsProfile(id){
  <div class="row" style="margin-top:14px">${p.best!=null?badge(tierOf(p.best),true)+`<span class="small">Best Classic score ${p.best}</span>`:'<span class="small">No Classic score yet</span>'}</div>
  <div class="tiles vsTiles"><div><b>${p.trophies??1000}</b><span>Trophies</span></div><div><b>${p.w||0}</b><span>Wins</span></div><div><b>${p.l||0}</b><span>Losses</span></div><div><b>${p.d||0}</b><span>Draws</span></div></div>
  <h4>Recent matches</h4>
- <ul class="recent">${rec.length?rec.map(r=>`<li><span><span class="${esc(r.r)}">${r.r==='W'?'Win':r.r==='L'?'Loss':'Draw'}</span> vs ${esc(atU(r.o))}</span><span>${+r.a||0} – ${+r.b||0}</span></li>`).join(''):'<li><span class="small">No matches yet.</span></li>'}</ul>
+ <ul class="recent">${rec.length?rec.map(r=>`<li><span><span class="${esc(r.r)}">${r.r==='W'?'Win':r.r==='L'?'Loss':'Draw'}</span> vs ${esc(atU(r.o))}<span class="small"> · ${r.k==='r'?'Ranked':esc(vsMatchText({mode:r.m,dur:r.t}))}</span></span><span>${+r.a||0} – ${+r.b||0}</span></li>`).join(''):'<li><span class="small">No matches yet.</span></li>'}</ul>
  ${acts?`<div class="acts">${acts}</div>`:''}`);
 }
 $('sheetBody').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
  if(a==='close')return closeSheet();
- if(a==='ch'){VS.onClose=null;closeSheet();return vsChallenge(id)}
+ if(a==='ch'){VS.onClose=null;closeSheet();return vsPick(id)}
+ if(a==='pm'||a==='pd'){const o=VS.pick;if(a==='pm')o.mode=b.dataset.v;else o.dur=+b.dataset.v;LS.set('qf.vsPick',o);return VS.pickDraw()}
+ if(a==='send'){const o={...VS.pick};VS.onClose=null;closeSheet();return vsChallenge(id,o)}
  if(a==='again')return vsAgain();
  if(a==='accInv')return vsAnswer(id,true);
  if(a==='decInv')return vsAnswer(id,false);
@@ -1266,22 +1294,39 @@ $('sheetBody').addEventListener('click',async e=>{
  if(a==='add'){b.disabled=true;try{await C.vs.addFriend(b.dataset.u,VS.p.username);b.outerHTML='<span class="small">Request sent</span>'}catch(err){b.outerHTML=`<span class="small">${esc(err.message)}</span>`}}
 });
 
-// Direct challenge: send an invite and wait up to 60 s for an answer.
-async function vsChallenge(id){
+// Challenge settings: drill mode and length, remembered between challenges.
+const VS_MODES=[['classic','Classic'],['warm','Warm-up'],['quant','Quant'],['ib','Banking'],['hard','Hardcore']],VS_DURS=[[30,'30 s'],[60,'1 min'],[120,'2 min']];
+const vsModeName=k=>(VS_MODES.find(x=>x[0]===k)||VS_MODES[0])[1];
+const vsDurName=d=>(VS_DURS.find(x=>x[0]===d)||[0,d+' s'])[1];
+const vsMatchText=d=>vsModeName(d?.mode||'classic')+' · '+vsDurName(d?.dur||60);
+function vsPick(id){
+ if(!VS.p||VS.m||VS.stopSearch)return;
+ const o=LS.get('qf.vsPick',{mode:'classic',dur:60}),name=VS.fp[id]?.username;
+ const draw=()=>{$('vpMode').innerHTML=VS_MODES.map(([k,n])=>`<button type="button" data-act="pm" data-v="${k}" aria-pressed="${o.mode===k}">${n}</button>`).join('');
+  $('vpDur').innerHTML=VS_DURS.map(([d,n])=>`<button type="button" data-act="pd" data-v="${d}" aria-pressed="${o.dur===d}">${n}</button>`).join('');
+  $('vpDesc').textContent=PRESETS[o.mode].desc.replace(/, 60 seconds$/,'')+(PRESETS[o.mode].mode==='strict'?'. Submit each answer.':'.')};
+ VS.pick=o;
+ sheet(`<h3>Challenge ${esc(atU(name||'friend'))}</h3><div class="vsPick"><div><p class="small">Mode</p><div class="seg" id="vpMode" role="group" aria-label="Mode"></div><p class="small" id="vpDesc"></p></div><div><p class="small">Length</p><div class="seg" id="vpDur" role="group" aria-label="Length"></div></div></div><div class="acts"><button type="button" class="btn" data-act="send" data-id="${id}">Send challenge</button><button type="button" class="btn line" data-act="close">Cancel</button></div>`);
+ VS.pickDraw=draw;draw();
+}
+// Direct challenge: send an invite and wait up to 90 s for an answer.
+async function vsChallenge(id,opt){
+ opt={mode:'classic',dur:60,...opt};
  if(!VS.p||VS.m||VS.stopSearch)return;
  const p=VS.fp[id]||await C.vs.profile(id).catch(()=>null),name=p?.username||'player';
  let mid;
- try{mid=await C.vs.invite(id,{[ME.uid]:VS.p.username,[id]:name})}catch(e){return sheet('<h3>Couldn\'t send</h3><p class="small">Check your connection and try again.</p>')}
- let left=60,over=false,un=()=>{};
+ try{mid=await C.vs.invite(id,{[ME.uid]:VS.p.username,[id]:name},opt)}catch(e){return sheet('<h3>Couldn\'t send</h3><p class="small">Check your connection and try again.</p>')}
+ if(C.push)C.push.notify('match',mid);
+ let left=90,over=false,un=()=>{};
  const tmr=setInterval(()=>{left--;const el=$('invLeft');if(el)el.textContent=left+' s';if(left<=0)done('none')},1000);
  function done(why){
   if(over)return;over=true;clearInterval(tmr);un();
   if(why==='live'){VS.onClose=null;$('sheet').hidden=true;return vsPlay(mid)}
   C.vs.cancelInvite(mid);
   if(why==='cancel')return;
-  sheet(`<h3>${why==='declined'?esc(atU(name))+' declined':'No answer'}</h3><p class="small">${why==='declined'?'Maybe next time.':esc(atU(name))+' didn\'t answer in time. They need Tickmath open to see your challenge.'}</p><div class="acts"><button type="button" class="btn" data-act="close">OK</button></div>`);
+  sheet(`<h3>${why==='declined'?esc(atU(name))+' declined':'No answer'}</h3><p class="small">${why==='declined'?'Maybe next time.':esc(atU(name))+' didn\'t answer in time. They may not have notifications on. Try again when they\'re online.'}</p><div class="acts"><button type="button" class="btn" data-act="close">OK</button></div>`);
  }
- sheet(`<h3>Challenge sent</h3><p>Waiting for ${esc(atU(name))} to accept… <b id="invLeft">60 s</b></p><p class="small">They need Tickmath open to see it.</p><div class="acts"><button type="button" class="btn line" data-act="close">Cancel</button></div>`,()=>done('cancel'));
+ sheet(`<h3>Challenge sent</h3><p>${vsMatchText(opt)}. Waiting for ${esc(atU(name))} to accept… <b id="invLeft">90 s</b></p><p class="small">They see it if Tickmath is open, or as a notification if they turned those on.</p><div class="acts"><button type="button" class="btn line" data-act="close">Cancel</button></div>`,()=>done('cancel'));
  un=C.vs.watchMatch(mid,d=>{if(!d)return;if(d.status==='live')done('live');else if(d.status==='declined')done('declined')},()=>{});
 }
 // Incoming challenge pop-up (never interrupts a drill; shown when it ends).
@@ -1291,7 +1336,7 @@ function vsShowInvite(){
  if(!inv)return;
  VS.seenInv.add(inv.id);VS.invShown=inv.id;
  const from=inv.names?.[inv.from];
- sheet(`<h3>${esc(atU(from))} challenges you</h3><p>60-second 1v1 on the same problems. Highest score wins.</p><div class="acts"><button type="button" class="btn" data-act="accInv" data-id="${inv.id}">Accept</button><button type="button" class="btn line" data-act="decInv" data-id="${inv.id}">Decline</button></div>`,()=>{C.vs.answer(inv.id,false).catch(()=>{})});
+ sheet(`<h3>${esc(atU(from))} challenges you</h3><p><b>${vsMatchText(inv)}</b>. Same problems for both of you, highest score wins.</p><div class="acts"><button type="button" class="btn" data-act="accInv" data-id="${inv.id}">Accept</button><button type="button" class="btn line" data-act="decInv" data-id="${inv.id}">Decline</button></div>`,()=>{C.vs.answer(inv.id,false).catch(()=>{})});
 }
 async function vsAnswer(id,yes){
  VS.onClose=null;VS.invShown=null;$('sheet').hidden=true;
@@ -1337,12 +1382,12 @@ function vsCountdown(){
  if(location.hash!=='#play')location.hash='#play';
  B.classList.add('playing');scrollTo(0,0);
  $('vsBar').hidden=false;$('vbOpp').textContent=atU(m.oppName);$('vbMeS').textContent='0';vsBars();
- $('gLabel').textContent='vs '+atU(m.oppName);$('gScore').textContent='0';$('gTime').textContent=m.d.dur;$('gBar').style.width='100%';$('gStreak').textContent='';$('gHint').textContent='Get ready';
+ $('gLabel').textContent='vs '+atU(m.oppName);$('gScore').textContent='0';$('gTime').textContent=m.d.dur;$('gBar').style.width='100%';$('gStreak').textContent='';$('gHint').textContent=vsMatchText(m.d);
  const el=$('gProb');let n=3;el.classList.remove('long');el.textContent=n;ansEl.value='';
  clearInterval(VS.cd);
  VS.cd=setInterval(()=>{n--;if(n>0){el.textContent=n;return}clearInterval(VS.cd);VS.cd=null;
-  const s=clone(PRESETS.classic);
-  start({key:'vs',label:'vs '+atU(m.oppName),dur:m.d.dur,mode:'auto',seed:m.d.seed,gen:()=>genArith(s),vs:true})},1000);
+  const s=clone(PRESETS[PRESETS[m.d.mode]?m.d.mode:'classic']);
+  start({key:'vs',label:'vs '+atU(m.oppName),dur:m.d.dur,mode:s.mode,seed:m.d.seed,gen:()=>genArith(s),vs:true})},1000);
 }
 function vsBars(){const m=VS.m;if(!m)return;const a=m.mine,b=m.d?.s?.[m.opp]||0,mx=Math.max(10,a,b);$('vbMeBar').style.width=a/mx*100+'%';$('vbOppBar').style.width=b/mx*100+'%'}
 function vsPush(){
@@ -1370,7 +1415,7 @@ function vsOutcome(m){
 function vsApply(m,o,prev){
  const p=VS.p||{},n=k=>(p[k]||0)+(o.r===k.toUpperCase()?1:0)-(prev&&prev.r===k.toUpperCase()?1:0);
  const recent=[...(p.recent||[])];if(prev)recent.pop();
- recent.push({o:m.oppName,a:o.a,b:o.b,r:o.r,k:o.ranked?'r':'f',at:Date.now()});
+ recent.push({o:m.oppName,a:o.a,b:o.b,r:o.r,k:o.ranked?'r':'f',m:m.d?.mode||'classic',t:m.d?.dur||60,at:Date.now()});
  const upd={trophies:Math.max(0,(p.trophies??1000)+o.delta-(prev?prev.delta:0)),w:n('w'),l:n('l'),d:n('d'),recent:recent.slice(-10)};
  const ob=officialBest();if(ob!=null)upd.best=ob;
  VS.p={...p,...upd};C.vs.saveResult(upd).catch(()=>{});
@@ -1387,7 +1432,7 @@ function vsMaybeResult(force){
  const m=VS.m;if(!m||!m.ended||m.done)return;
  const o=vsOutcome(m);
  if(!o.of&&!force)return;
- m.done=true;clearTimeout(m.wait);VS.m=null;VS.last={kind:m.d?.kind,opp:m.opp};
+ m.done=true;clearTimeout(m.wait);VS.m=null;VS.last={kind:m.d?.kind,opp:m.opp,mode:m.d?.mode||'classic',dur:m.d?.dur||60};
  vsApply(m,o,null);m.o=o;
  if(o.of||m.forfeit){if(m.un)m.un()}
  else m.late=setTimeout(()=>{if(m.un)m.un()},60000);
@@ -1401,7 +1446,7 @@ function vsLate(m){
  vsApply(m,o,m.o);m.o=o;
  if(VS.resId===m.id&&!$('sheet').hidden)vsShowResult(m,o);else drawVs();
 }
-function vsAgain(){const l=VS.last;VS.onClose=null;closeSheet();if(!l)return;if(l.kind==='ranked')vsFind();else vsChallenge(l.opp)}
+function vsAgain(){const l=VS.last;VS.onClose=null;closeSheet();if(!l)return;if(l.kind==='ranked')vsFind();else vsChallenge(l.opp,{mode:l.mode,dur:l.dur})}
 
 window.QF={ready(api){if(!api.configured)return;C=api;drawAcct();api.onUser(onUser)}};
 function dayStreak(){

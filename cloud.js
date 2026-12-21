@@ -72,13 +72,14 @@ async function boot() {
       catch (e) { fail(e); }
     },
     async reset(email) { try { await A.sendPasswordResetEmail(auth, email); } catch (e) { fail(e); } },
-    async out() { await A.signOut(auth); },
+    async out() { await push.off().catch(() => { }); await A.signOut(auth); },
     // Erase the account: private data, leaderboard entries, then the login itself.
     async deleteAccount(dailyDays) {
       const id = uid();
       try {
         await Promise.all([F.deleteDoc(userDoc()), F.deleteDoc(boardDoc()), ...dailyDays.map(d => F.deleteDoc(F.doc(db, 'daily', d, 'scores', id)).catch(() => { }))]);
         await vs.wipe().catch(() => { });
+        await push.off().catch(() => { });
         await A.deleteUser(auth.currentUser);
       } catch (e) {
         if (e.code === 'auth/requires-recent-login') { const x = new Error('For security, sign out, sign back in, then delete your account straight away.'); x.code = e.code; throw x; }
@@ -121,8 +122,8 @@ async function boot() {
   const ts = v => (v && v.toMillis) ? v.toMillis() : null;
   const prof = s => s.exists() ? { uid: s.id, ...s.data(), seen: ts(s.get('seen')) } : null;
   const seed = () => Math.floor(Math.random() * 2 ** 31);
-  const newMatch = (from, to, names, kind, status) => ({
-    players: [from, to], names, from, to, kind, status, seed: seed(), dur: 60,
+  const newMatch = (from, to, names, kind, status, opt = {}) => ({
+    players: [from, to], names, from, to, kind, status, seed: seed(), dur: opt.dur || 60, mode: opt.mode || 'classic',
     created: F.serverTimestamp(), ...(status === 'live' ? { startAt: F.serverTimestamp() } : {}),
     s: { [from]: 0, [to]: 0 }, fin: { [from]: false, [to]: false }
   });
@@ -181,12 +182,13 @@ async function boot() {
       }
       const op = await F.getDoc(PROF(other));
       await F.setDoc(ref, { users: [id, other].sort(), from: id, to: other, status: 'pending', names: { [id]: myName, [other]: op.exists() ? op.get('username') : low }, at: F.serverTimestamp() });
+      push.notify('friend', ref.id);
       return 'sent';
     },
     async acceptFriend(pid) { await F.updateDoc(F.doc(db, 'friends', pid), { status: 'accepted', at: F.serverTimestamp() }); },
     async removeFriend(pid) { await F.deleteDoc(F.doc(db, 'friends', pid)); },
     // Direct challenges.
-    async invite(to, names) { const ref = F.doc(F.collection(db, 'matches')); await F.setDoc(ref, newMatch(uid(), to, names, 'friend', 'invite')); return ref.id; },
+    async invite(to, names, opt) { const ref = F.doc(F.collection(db, 'matches')); await F.setDoc(ref, newMatch(uid(), to, names, 'friend', 'invite', opt)); return ref.id; },
     watchInvites(cb, err) {
       return F.onSnapshot(F.query(F.collection(db, 'matches'), F.where('to', '==', uid()), F.where('status', '==', 'invite')),
         s => cb(s.docs.map(d => ({ id: d.id, ...d.data(), created: ts(d.get('created')) }))), err);
@@ -246,6 +248,41 @@ async function boot() {
       await F.deleteDoc(PROF(id));
     }
   };
+  // ---------- Notifications: Firebase Cloud Messaging delivers them; a small Google Apps Script (tools/push-sender.gs)
+  // checks each request against the database and sends it, since the free Firebase plan has no server code.
+  const PKEY = 'qf.push';
+  let M = null;
+  const send = async body => {
+    const r = await fetch(cfg.pushUrl, { method: 'POST', body: JSON.stringify({ ...body, idToken: await auth.currentUser.getIdToken() }) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.err || 'failed'); return j;
+  };
+  const push = {
+    async supported() {
+      if (emu || !cfg.pushUrl || !cfg.vapidKey || !('serviceWorker' in navigator) || !('Notification' in window) || !('PushManager' in window)) return false;
+      try { M = M || await import(U('messaging')); return await M.isSupported(); } catch (e) { return false; }
+    },
+    on() { return Notification.permission === 'granted' && localStorage.getItem(PKEY) === uid(); },
+    // Call after Notification.requestPermission() came back 'granted'.
+    async enable() {
+      if (!await push.supported()) throw new Error('unsupported');
+      const reg = await navigator.serviceWorker.ready;
+      const token = await M.getToken(M.getMessaging(fb), { vapidKey: cfg.vapidKey, serviceWorkerRegistration: reg });
+      await send({ op: 'reg', token });
+      localStorage.setItem(PKEY, uid()); localStorage.setItem(PKEY + '.t', token);
+    },
+    // Quietly refresh the device token after sign-in (tokens change now and then).
+    async refresh() { if (push.on() && await push.supported()) { const t = localStorage.getItem(PKEY + '.t'); await push.enable(); if (t && t !== localStorage.getItem(PKEY + '.t')) send({ op: 'unreg', token: t }).catch(() => { }); } },
+    async off() {
+      const t = localStorage.getItem(PKEY + '.t');
+      localStorage.removeItem(PKEY); localStorage.removeItem(PKEY + '.t');
+      if (!t || !auth.currentUser) return;
+      await send({ op: 'unreg', token: t });
+      if (await push.supported()) await M.deleteToken(M.getMessaging(fb)).catch(() => { });
+    },
+    test() { return send({ op: 'test' }); },
+    notify(kind, id) { if (cfg.pushUrl && !emu) send({ op: kind, id }).catch(() => { }); }
+  };
+  api.push = push;
   api.vs = vs;
   QF.ready(api);
   A.getRedirectResult(auth).then(r => r && newGoogleUser(r)).catch(() => { });

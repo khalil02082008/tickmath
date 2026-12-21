@@ -44,8 +44,9 @@ a{color:var(--acc)}
 <ul>
 <li><b>Your username</b>, which friends use to find you, and your 1v1 profile: trophies, wins, losses, draws, your last 10 match results and when you were last online.</li>
 <li><b>Your friends list</b> and pending friend requests.</li>
-<li><b>Each match</b>: the two players, the live and final scores.</li>
+<li><b>Each match</b>: the two players, the mode and length, the live and final scores.</li>
 </ul>
+<p>If you turn on notifications, Tickmath stores a <b>device code</b> from your browser's push service so it can alert you about challenges and friend requests. It is kept by Tickmath's notification sender (a Google Apps Script) and delivered through Firebase Cloud Messaging. Turning notifications off, signing out or deleting your account removes it.</p>
 <p>This data is stored with Google Firebase (Authentication and Cloud Firestore), with the database hosted in the European Union. Passwords are handled by Firebase and are never visible to Tickmath.</p>
 
 <h2>Who can see what</h2>

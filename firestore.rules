@@ -103,14 +103,16 @@ service cloud.firestore {
         && request.resource.data.to != request.resource.data.from
         && request.resource.data.status in ['invite', 'live']
         && request.resource.data.kind in ['friend', 'ranked']
-        && request.resource.data.dur == 60;
+        && request.resource.data.dur in [30, 60, 120]
+        && request.resource.data.get('mode', 'classic') in ['classic', 'warm', 'quant', 'ib', 'hard']
+        && (request.resource.data.kind == 'friend' || (request.resource.data.dur == 60 && request.resource.data.get('mode', 'classic') == 'classic'));
       allow update: if signedIn() && request.auth.uid in resource.data.players && (
         (resource.data.status == 'live'
           && changed().hasOnly(['s', 'fin'])
           && request.resource.data.s.diff(resource.data.s).affectedKeys().hasOnly([request.auth.uid])
           && request.resource.data.fin.diff(resource.data.fin).affectedKeys().hasOnly([request.auth.uid])
           && request.resource.data.s[request.auth.uid] is int
-          && request.resource.data.s[request.auth.uid] >= 0 && request.resource.data.s[request.auth.uid] <= 200)
+          && request.resource.data.s[request.auth.uid] >= 0 && request.resource.data.s[request.auth.uid] <= 400)
         || (request.auth.uid == resource.data.to && resource.data.status == 'invite'
           && changed().hasOnly(['status', 'startAt'])
           && request.resource.data.status in ['live', 'declined']));

@@ -7,5 +7,9 @@ export default {
   projectId: "quickfire-d3b93",
   storageBucket: "quickfire-d3b93.firebasestorage.app",
   messagingSenderId: "788690349581",
-  appId: "1:788690349581:web:ab613ceef9d66457c52f44"
+  appId: "1:788690349581:web:ab613ceef9d66457c52f44",
+  // Notifications: the public web-push key (Project settings -> Cloud Messaging -> Web Push certificates)
+  // and the sender web app (Google Apps Script "Tickmath notifications", code in tools/push-sender.gs).
+  vapidKey: "BO-S7T188jjhch04IXBry-5Fb26Mk3B117pceB5-csk6X4GlF2uNhFsrTq9nw7_b02cNVNF3EQpZWYGJP4uZxwY",
+  pushUrl: "https://script.google.com/macros/s/AKfycbwoJp2na3S23lUuqZJ96RwIZ8R1-iYpgWxh4yfwjdL7MXMm8063NiN8B7FTSBQ3qsdRXQ/exec"
 };
