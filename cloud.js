@@ -17,6 +17,7 @@ const ERR = {
   'auth/popup-closed-by-user': 'Google sign-in was closed before it finished.',
   'auth/cancelled-popup-request': 'Google sign-in was closed before it finished.',
   'auth/unauthorized-domain': 'This website isn\'t allowed to sign in yet (add it under Authorized domains in Firebase).',
+  'auth/configuration-not-found': 'Sign-in isn\'t switched on yet. Continue without an account for now.',
   'auth/operation-not-allowed': 'This sign-in method isn\'t switched on yet in Firebase.'
 };
 const say = e => ERR[e && e.code] || 'Something went wrong. Check your connection and try again.';
@@ -92,7 +93,7 @@ async function boot() {
       const q = field === 'daily'
         ? F.query(F.collection(db, 'daily', day, 'scores'), F.orderBy('score', 'desc'), F.limit(50))
         : F.query(F.collection(db, 'board'), F.orderBy(field, 'desc'), F.limit(50));
-      const s = await F.getDocs(q);
+      const s = await Promise.race([F.getDocs(q), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 9000))]);
       return s.docs.map(d => ({ uid: d.id, name: d.get('name') || 'Player', score: field === 'daily' ? d.get('score') : d.get(field) }));
     }
   };

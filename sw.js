@@ -1,6 +1,6 @@
 // Offline support: the app shell is cached on install; fonts are cached the first time they load.
 // Bump VERSION whenever index.html changes so phones pick up the new version.
-const VERSION = 'qf-v2';
+const VERSION = 'qf-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fx.js', 'cloud.js', 'firebase-config.js'];
 
 self.addEventListener('install', e => {
