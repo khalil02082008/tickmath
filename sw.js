@@ -1,6 +1,6 @@
 // Offline support: the app shell is cached on install; fonts are cached the first time they load.
 // Own files are fetched network-first, so updates show up on the next open; bump VERSION to refresh the offline copy.
-const VERSION = 'qf-v6';
+const VERSION = 'qf-v7';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fx.js', 'cloud.js', 'firebase-config.js'];
 
 self.addEventListener('install', e => {

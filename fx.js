@@ -8,7 +8,8 @@ window.FX = (() => {
 
   /* ---------- sound ---------- */
   let ac = null, out = null, nbuf = null;
-  const sndOn = () => { const s = document.getElementById('snd'); return !s || s.value === 'on'; };
+  const sndVal = () => { const s = document.getElementById('snd'); return s ? s.value : 'marimba'; };
+  const sndOn = () => sndVal() !== 'off';
   function A() {
     try {
       if (!ac) {
@@ -42,12 +43,16 @@ window.FX = (() => {
   const nf = i => 523.25 * 2 ** ((Math.floor(i / 5) * 12 + PENTA[i % 5]) / 12);
   const chord = (base, steps, gap, d, type, v, at = 0) => steps.forEach((s, k) => tone(base * 2 ** (s / 12), at + k * gap, d, { type, v }));
   const SND = {
-    // One soft, steady pop for every right answer: same pitch every time, nothing piercing.
-    correct() {
-      tone(440, 0, .09, { type: 'sine', v: .11, to: 330, attack: .003 });
-      tone(220, 0, .06, { type: 'triangle', v: .05, attack: .003 });
+    // Right-answer sounds. Each is the same every time (no rising pitch); the player picks one in Custom settings.
+    correct(force) {
+      const s = force || sndVal();
+      if (s === 'tick') { noise(0, .028, { v: .22, f: 1800, q: 2 }); tone(900, 0, .035, { v: .04, to: 700, attack: .001 }); return; }
+      if (s === 'bubble') { tone(380, 0, .09, { v: .14, to: 760, attack: .003 }); return; }
+      if (s === 'wood') { tone(820, 0, .07, { v: .12, to: 780, attack: .001 }); noise(0, .03, { v: .1, f: 1100, q: 4 }); return; }
+      // marimba (default): a warm wooden note with a soft mallet strike
+      tone(587.33, 0, .32, { v: .15, attack: .002 }); tone(293.66, 0, .2, { v: .05, attack: .002 }); tone(2349, 0, .035, { v: .025, attack: .001 });
     },
-    wrong() { tone(150, 0, .22, { type: 'sawtooth', v: .07, to: 80 }); noise(0, .12, { v: .08, f: 400 }); },
+    wrong() { tone(196, 0, .18, { v: .12, to: 140, attack: .004 }); tone(98, 0, .15, { type: 'triangle', v: .05, attack: .004 }); },
     chime() { chord(392, [0, 4, 7], .07, .3, 'triangle', .08); },
     ignite() { noise(0, .7, { v: .35, f: 300, to: 3000, q: .7 }); chord(392, [0, 7, 12, 16], .07, .45, 'triangle', .1, .15); },
     pop() { noise(0, .25, { v: .5, f: 2500, to: 200, q: .5 }); tone(120, 0, .35, { v: .35, to: 40 }); chord(659, [0, 4, 7, 11, 14, 19], .05, .35, 'triangle', .09, .12); },
@@ -181,6 +186,7 @@ window.FX = (() => {
   return {
     sound: SND,
     unlock() { A(); },
+    preview(style) { if (style !== 'off') { SND.correct(style); setTimeout(() => SND.correct(style), 260); setTimeout(() => SND.correct(style), 520); } },
     warm() { warm(); },
     start(dur) {
       ensure(); A();

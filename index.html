@@ -398,7 +398,7 @@ body.authOn{overflow:hidden}
           <div class="sel">
             <label>Duration<select id="dur"><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="120">120 seconds</option><option value="180">180 seconds</option><option value="300">300 seconds</option><option value="480">8 minutes</option></select></label>
             <label>Answer mode<select id="mode"><option value="auto">Auto-advance when right</option><option value="strict">Submit, wrong counts</option></select></label>
-            <label>Sound<select id="snd"><option value="off">Off</option><option value="on">On</option></select></label>
+            <label>Sound<select id="snd"><option value="marimba">Marimba</option><option value="tick">Soft tick</option><option value="bubble">Bubble</option><option value="wood">Wood block</option><option value="off">Off</option></select></label>
           </div>
         </form>
       </details>
@@ -586,7 +586,7 @@ function drawOps(){
  $('ops').innerHTML=OPS.map(o=>{const v=S.ops[o.k];
   const rng=(p,lab)=>`<input id="${p}1-${o.k}" type="number" inputmode="numeric" value="${v[p][0]}" aria-label="${o.name} ${lab} from"><span>–</span><input id="${p}2-${o.k}" type="number" inputmode="numeric" value="${v[p][1]}" aria-label="${o.name} ${lab} to">`;
   return `<div class="op"><label class="t"><input type="checkbox" id="on-${o.k}" ${v.on?'checked':''}>${o.name}</label><div class="rng">${o.a?rng('a','first number'):''}${o.b?'<span>by</span>'+rng('b','second number'):''}${o.note?`<span>${o.note}</span>`:''}</div></div>`}).join('');
- $('dur').value=S.dur;$('mode').value=S.mode;$('snd').value=LS.get('qf.snd2','on');
+ $('dur').value=S.dur;$('mode').value=S.mode;{const v=LS.get('qf.snd2','marimba');$('snd').value=v==='on'?'marimba':v}
  drawPresets();drawMini();
 }
 function drawPresets(){
@@ -858,6 +858,7 @@ function rankCard(){const b=officialBest(),t=tierOf(b||0),i=RANKS.indexOf(t),nx=
 
 /* ---------- audio ---------- */
 let ac=null;
+$('snd').addEventListener('change',()=>FX.preview($('snd').value));
 function blip(f,d){if($('snd').value!=='on')return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 
 /* ---------- keypad ---------- */
