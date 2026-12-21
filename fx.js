@@ -42,14 +42,13 @@ window.FX = (() => {
   const nf = i => 523.25 * 2 ** ((Math.floor(i / 5) * 12 + PENTA[i % 5]) / 12);
   const chord = (base, steps, gap, d, type, v, at = 0) => steps.forEach((s, k) => tone(base * 2 ** (s / 12), at + k * gap, d, { type, v }));
   const SND = {
-    correct(streak, stage) {
-      const f = nf(Math.min(Math.max(streak - 1, 0), 14));
-      tone(f, 0, .13, { type: stage >= 2 ? 'triangle' : 'sine', v: .14 });
-      if (stage >= 1) tone(f * 2, 0, .09, { v: .04 });
-      if (stage >= 3) { tone(f * 1.5, .03, .1, { type: 'square', v: .025 }); tone(95, 0, .16, { v: .22, to: 45 }); }
+    // One soft, steady pop for every right answer: same pitch every time, nothing piercing.
+    correct() {
+      tone(440, 0, .09, { type: 'sine', v: .11, to: 330, attack: .003 });
+      tone(220, 0, .06, { type: 'triangle', v: .05, attack: .003 });
     },
     wrong() { tone(150, 0, .22, { type: 'sawtooth', v: .07, to: 80 }); noise(0, .12, { v: .08, f: 400 }); },
-    chime() { chord(784, [0, 4, 7, 12], .06, .3, 'triangle', .09); },
+    chime() { chord(392, [0, 4, 7], .07, .3, 'triangle', .08); },
     ignite() { noise(0, .7, { v: .35, f: 300, to: 3000, q: .7 }); chord(392, [0, 7, 12, 16], .07, .45, 'triangle', .1, .15); },
     pop() { noise(0, .25, { v: .5, f: 2500, to: 200, q: .5 }); tone(120, 0, .35, { v: .35, to: 40 }); chord(659, [0, 4, 7, 11, 14, 19], .05, .35, 'triangle', .09, .12); },
     inferno() {
