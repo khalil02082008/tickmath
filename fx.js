@@ -58,24 +58,29 @@ window.FX = (() => {
     },
     crackle(h) { noise(0, .025 + Math.random() * .03, { v: .03 + .09 * h * Math.random(), f: 2000 + Math.random() * 3000, q: 3 }); },
     end(pb) { pb ? chord(523, [0, 4, 7, 12, 16, 19, 24], .09, .45, 'triangle', .11) : chord(523, [7, 4, 0], .1, .4, 'triangle', .1); },
+    rankup() { noise(0, .6, { v: .25, f: 400, to: 4000, q: .7 }); chord(392, [0, 4, 7, 12], .08, .5, 'square', .05); chord(784, [0, 4, 7, 12, 16, 19, 24], .07, .6, 'triangle', .1, .35); tone(1568, 1, 1.2, { type: 'triangle', v: .1 }); },
     tap() { tone(1400, 0, .03, { type: 'square', v: .015 }); }
   };
 
-  /* ---------- fire canvas ---------- */
-  let cv = null, cx = null, host = null, box = null, game = null, P = [], raf = 0, dpr = 1;
+  /* ---------- fire canvas ----------
+     Performance notes: the canvas renders at 1x (fire is soft, so it looks the same on retina screens at a
+     fraction of the cost), the box position is measured only on start and resize, colours are pre-rendered
+     before the run starts, and motion is scaled by elapsed time so 60 Hz and 120 Hz screens look the same. */
+  let cv = null, cx = null, host = null, box = null, game = null, P = [], raf = 0, R = null, W = 0, H = 0, last = 0;
   let active = false, stage = 0, heat = 0, dim = 1, hue = 0, T = [25, 45, 60], lastCrackle = 0;
+  const MAXP = 320;
   function ensure() {
     host = document.querySelector('#game .ansrow'); box = document.getElementById('ans'); game = document.getElementById('game');
-    if (!cv) { cv = document.createElement('canvas'); cv.className = 'fire'; cv.setAttribute('aria-hidden', 'true'); host.prepend(cv); cx = cv.getContext('2d'); }
+    if (!cv) {
+      cv = document.createElement('canvas'); cv.className = 'fire'; cv.setAttribute('aria-hidden', 'true'); host.prepend(cv); cx = cv.getContext('2d');
+      addEventListener('resize', () => { R = null; });
+    }
   }
-  function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    const w = cv.clientWidth, h = cv.clientHeight;
-    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-  }
-  function boxRect() {
+  function measure() {
+    W = cv.clientWidth; H = cv.clientHeight;
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const c = cv.getBoundingClientRect(), b = box.getBoundingClientRect();
-    return { x: b.left - c.left, y: b.top - c.top, w: b.width, h: b.height };
+    R = { x: b.left - c.left, y: b.top - c.top, w: b.width, h: b.height };
   }
   function spawn(r) {
     const top = Math.random() < .8, side = Math.random() < .5 ? 0 : 1;
@@ -85,23 +90,33 @@ window.FX = (() => {
     const g = (.3 + heat * .7) * dim;
     P.push({
       x, y, vx: (Math.random() - .5) * .5 + (top ? 0 : (side ? .25 : -.25)), vy: -(.7 + g * 1.5 + Math.random() * .8) * boost,
-      life: 0, max: 18 + Math.random() * 16 * (.7 + g), r: (6 + g * 9) * (.6 + Math.random() * .5) * boost, seed: Math.random() * 99, kind: 0
+      life: 0, max: 18 + Math.random() * 16 * (.7 + g), r: (7 + g * 10) * (.6 + Math.random() * .5) * boost, seed: Math.random() * 99, kind: 0
     });
   }
   function spark(x, y, speed, n, kind = 1) {
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < n && P.length < MAXP + 120; i++) {
       const a = Math.random() * Math.PI * 2, s = speed * (.4 + Math.random() * .8);
       P.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1.5, life: 0, max: 40 + Math.random() * 30, r: 2 + Math.random() * 3, seed: Math.random() * 99, kind });
     }
   }
   // Soft glowing dots, pre-rendered per colour so hundreds can be drawn every frame.
-  const SPR = new Map();
+  const SPR = new Map(), HS = 12, LS_ = 8;
+  const qh = h => ((Math.round(h / HS) * HS) % 360 + 360) % 360, ql = l => Math.round(l / LS_) * LS_;
   function sprite(h, l) {
-    h = ((Math.round(h / 8) * 8) % 360 + 360) % 360; l = Math.round(l / 6) * 6;
-    const k = h + '|' + l; let c = SPR.get(k); if (c) return c;
-    c = document.createElement('canvas'); c.width = c.height = 48; const x = c.getContext('2d'), g = x.createRadialGradient(24, 24, 0, 24, 24, 24);
+    h = qh(h); l = ql(l);
+    const k = h * 1000 + l; let c = SPR.get(k); if (c) return c;
+    c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
     g.addColorStop(0, `hsla(${h},100%,${Math.min(96, l + 18)}%,1)`); g.addColorStop(.35, `hsla(${h},100%,${l}%,.6)`); g.addColorStop(1, `hsla(${h},100%,${l}%,0)`);
-    x.fillStyle = g; x.fillRect(0, 0, 48, 48); SPR.set(k, c); return c;
+    x.fillStyle = g; x.fillRect(0, 0, 32, 32); SPR.set(k, c); return c;
+  }
+  // Build every colour the fire can use ahead of time, a few per idle moment, so nothing is created mid-run.
+  let warmed = false;
+  function warm() {
+    if (warmed) return; warmed = true;
+    const jobs = [];
+    for (let h = 0; h < 360; h += HS) for (let l = 40; l <= 80; l += LS_) jobs.push([h, l]);
+    const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 30));
+    (function chunk(d) { let n = 0; while (jobs.length && (n++ < 6 || d.timeRemaining() > 2)) sprite(...jobs.pop()); if (jobs.length) idle(chunk); })({ timeRemaining: () => 0 });
   }
   // [hue, lightness, alpha] for a particle at age t (0 new, 1 gone)
   function color(p, t) {
@@ -114,36 +129,39 @@ window.FX = (() => {
   }
   function frame(now) {
     raf = 0; if (!cv) return;
-    size(); const r = boxRect();
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
+    const k = last ? Math.min(3, (now - last) / 16.67) : 1; last = now;
+    if (!R) measure();
+    const r = R;
+    cx.clearRect(0, 0, W, H);
     if (active && stage > 0) {
-      const n = (3 + heat * 6) * (stage === 3 ? 1.6 : stage === 2 ? 1.3 : 1) * dim;
-      const cnt = Math.min(18, Math.floor(n) + (Math.random() < n % 1 ? 1 : 0));
-      for (let i = 0; i < cnt; i++) spawn(r);
-      if (stage === 3 && Math.random() < .35) spark(r.x + Math.random() * r.w, r.y, 2.2, 1, 2);
-      if (now - lastCrackle > 90 + Math.random() * 260) { lastCrackle = now; SND.crackle(heat * .6 + stage * .15); }
+      const n = (2.2 + heat * 4) * (stage === 3 ? 1.5 : stage === 2 ? 1.25 : 1) * dim * k;
+      const cnt = Math.min(14, Math.floor(n) + (Math.random() < n % 1 ? 1 : 0));
+      for (let i = 0; i < cnt && P.length < MAXP; i++) spawn(r);
+      if (stage === 3 && Math.random() < .3 * k) spark(r.x + Math.random() * r.w, r.y, 2.2, 1, 2);
+      if (now - lastCrackle > 180 + Math.random() * 320) { lastCrackle = now; SND.crackle(heat * .6 + stage * .15); }
     }
-    dim += (1 - dim) * .04; hue = (hue + 2.2) % 360;
+    dim += (1 - dim) * .04 * k; hue = (hue + 2.2 * k) % 360;
     cx.globalCompositeOperation = 'lighter';
+    const cxm = r.x + r.w / 2;
     for (let i = P.length - 1; i >= 0; i--) {
-      const p = P[i]; p.life++;
+      const p = P[i]; p.life += k;
       const t = p.life / p.max;
-      if (t >= 1) { P.splice(i, 1); continue; }
-      if (p.kind) { p.vy += .12; p.vx *= .98; }
-      else { p.vx += Math.sin((p.life + p.seed) * .25) * .08; p.vx += ((r.x + r.w / 2) - p.x) * .0006; p.vy *= .985; }
-      p.x += p.vx; p.y += p.vy;
+      if (t >= 1) { P[i] = P[P.length - 1]; P.pop(); continue; }
+      if (p.kind) { p.vy += .12 * k; p.vx *= 1 - .02 * k; }
+      else { p.vx += (Math.sin((p.life + p.seed) * .25) * .08 + (cxm - p.x) * .0006) * k; p.vy *= 1 - .015 * k; }
+      p.x += p.vx * k; p.y += p.vy * k;
       const rad = p.kind ? p.r * (1 - t * .5) : p.r * (1 - t * .75);
-      const [h, l, al] = color(p, t), d = Math.max(2, rad * 2.6);
-      cx.globalAlpha = Math.max(0, Math.min(1, al)); cx.drawImage(sprite(h, l), p.x - d / 2, p.y - d / 2, d, d);
+      const [h, l, al] = color(p, t), d = rad * 2.6;
+      if (d < 1.5 || al <= .01) continue;
+      cx.globalAlpha = al > 1 ? 1 : al; cx.drawImage(sprite(h, l), p.x - d / 2, p.y - d / 2, d, d);
     }
-    if (P.length > 600) P.splice(0, P.length - 600);
     cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
-    if (active || P.length) raf = requestAnimationFrame(frame);
+    if (active || P.length) raf = requestAnimationFrame(frame); else last = 0;
   }
   const loop = () => { if (!raf) raf = requestAnimationFrame(frame); };
   function burst(n, speed) {
-    if (RM || !cv) return; size(); const r = boxRect();
-    spark(r.x + r.w / 2, r.y + r.h / 2, speed, n, stage === 3 ? 2 : 1); loop();
+    if (RM || !cv) return; if (!R) measure();
+    spark(R.x + R.w / 2, R.y + R.h / 2, speed, n, stage === 3 ? 2 : 1); loop();
   }
 
   /* ---------- popups and classes ---------- */
@@ -164,11 +182,12 @@ window.FX = (() => {
   return {
     sound: SND,
     unlock() { A(); },
+    warm() { warm(); },
     start(dur) {
       ensure(); A();
       const k = Math.min(1, dur / 120);
       T = [Math.max(5, Math.round(25 * k)), Math.max(9, Math.round(45 * k)), Math.max(12, Math.round(60 * k))];
-      active = true; stage = 0; heat = 0; dim = 1; P = []; setStageClasses(); loop();
+      active = true; stage = 0; heat = 0; dim = 1; P = []; R = null; last = 0; setStageClasses(); warm(); loop();
     },
     hit(ok, score, streak) {
       if (!box) return;
@@ -187,7 +206,7 @@ window.FX = (() => {
       loop();
     },
     stop() { active = false; stage = 0; heat = 0; if (box) setStageClasses(); },
-    end(pb) { this.stop(); P = []; SND.end(pb); if (pb) confetti(); },
+    end(pb, up) { this.stop(); P = []; if (up) SND.rankup(); else SND.end(pb); if (pb || up) confetti(); },
     get stage() { return stage; }
   };
 

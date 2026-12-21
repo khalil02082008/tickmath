@@ -94,7 +94,7 @@ async function boot() {
         ? F.query(F.collection(db, 'daily', day, 'scores'), F.orderBy('score', 'desc'), F.limit(50))
         : F.query(F.collection(db, 'board'), F.orderBy(field, 'desc'), F.limit(50));
       const s = await Promise.race([F.getDocs(q), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 9000))]);
-      return s.docs.map(d => ({ uid: d.id, name: d.get('name') || 'Player', score: field === 'daily' ? d.get('score') : d.get(field) }));
+      return s.docs.map(d => ({ uid: d.id, name: d.get('name') || 'Player', score: field === 'daily' ? d.get('score') : d.get(field), classic: field === 'daily' ? undefined : d.get('classic') }));
     }
   };
   QF.ready(api);

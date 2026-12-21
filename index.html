@@ -146,8 +146,9 @@ body.finished .term.done{display:grid}
 /* daily strip */
 .strip{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .strip h3{font-size:19px}
-.tiers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}
-@media(max-width:700px){.tiers{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tiers{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:14px}
+@media(max-width:900px){.tiers{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:12px}}
+@media(max-width:560px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tiers div{border-top:3px solid var(--line);padding-top:8px;font-size:14px}
 .tiers div.on{border-color:var(--acc)}
 .tiers b{display:block;font-weight:600}
@@ -245,6 +246,22 @@ details.cfg{color:var(--ink);border:0;box-shadow:0 12px 0 var(--blue2)}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 .tiers div.on{border-color:var(--acc)}
 h2.sec{font-weight:800}
+/* --- ranks --- */
+.tiers div.on{border-color:var(--rk,var(--acc))}
+.tiers div.cur b{color:color-mix(in srgb,var(--rk) 80%,var(--ink))}
+.rk{display:inline-flex;align-items:center;gap:7px;padding:1px 11px 1px 9px;border-radius:999px;background:color-mix(in srgb,var(--rk) 15%,transparent);color:color-mix(in srgb,var(--rk) 78%,var(--ink));font:600 13px/1.7 Inter,sans-serif;letter-spacing:0;white-space:nowrap;vertical-align:middle}
+.rk i{width:8px;height:8px;border-radius:2px;background:var(--rk);transform:rotate(45deg);flex:none}
+.rk.big{font-size:18px;padding:3px 16px 3px 13px}.rk.big i{width:11px;height:11px}
+.stagewrap .rk,.term .rk{background:var(--rk);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}.stagewrap .rk i,.term .rk i{background:#fff}
+.mini b .rk{font-size:15px}
+.rankCard{border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:640px;margin-top:14px}
+.rkTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.rkBar{height:8px;border-radius:4px;background:var(--surf);overflow:hidden;margin-bottom:8px}
+.rkBar i{display:block;height:100%;border-radius:4px;transition:width .6s}
+.board li .rk{margin-left:8px;font-size:12px}
+.rkUp{animation:rkup .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rkup{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+#dRank{border-color:#fff;color:#fff}
 /* --- fire and combo effects --- */
 .term.game{position:relative;overflow:hidden}
 .prob{position:relative;z-index:2}
@@ -252,27 +269,25 @@ h2.sec{font-weight:800}
 #ans{position:relative;z-index:1;transition:border-color .3s,box-shadow .3s,background .3s}
 #game.lit .prob{text-shadow:0 2px 14px rgba(5,8,40,.85),0 0 2px rgba(5,8,40,.9)}
 canvas.fire{position:absolute;left:-60px;width:calc(100% + 120px);bottom:-14px;height:calc(100% + 200px);pointer-events:none;z-index:0}
-#ans.f1{border-color:#ffb347;background:rgba(40,12,0,.28);box-shadow:0 0 18px rgba(255,140,40,.55),inset 0 0 14px rgba(255,120,30,.3);animation:glow1 .9s ease-in-out infinite alternate}
-#ans.f2{border-color:#8fe9ff;background:rgba(0,20,60,.3);box-shadow:0 0 26px rgba(80,200,255,.75),inset 0 0 16px rgba(120,220,255,.35);animation:glow2 .7s ease-in-out infinite alternate}
-#ans.f3{border-color:#ffe066;background:rgba(30,0,40,.35);box-shadow:0 0 34px rgba(255,80,220,.8),inset 0 0 18px rgba(255,216,74,.4);animation:hue 1.6s linear infinite}
-@keyframes glow1{to{box-shadow:0 0 30px rgba(255,150,40,.8),inset 0 0 20px rgba(255,120,30,.45)}}
-@keyframes glow2{to{box-shadow:0 0 40px rgba(90,210,255,1),inset 0 0 22px rgba(120,220,255,.5)}}
-@keyframes hue{to{filter:hue-rotate(360deg)}}
-.term.game.inferno{animation:infglow 1.4s ease-in-out infinite}
-@keyframes infglow{50%{box-shadow:inset 0 0 90px rgba(255,90,200,.35),inset 0 0 0 2px rgba(255,216,74,.7)}}
+#ans.f1{border-color:#ffb347;background:rgba(40,12,0,.28);box-shadow:0 0 22px rgba(255,140,40,.6),inset 0 0 14px rgba(255,120,30,.3)}
+#ans.f2{border-color:#8fe9ff;background:rgba(0,20,60,.3);box-shadow:0 0 30px rgba(80,200,255,.8),inset 0 0 16px rgba(120,220,255,.35)}
+#ans.f3{border-color:#ffe066;background:rgba(30,0,40,.35);box-shadow:0 0 34px rgba(255,80,220,.8),inset 0 0 18px rgba(255,216,74,.4)}
+.term.game::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px rgba(255,90,200,.4),inset 0 0 0 2px rgba(255,216,74,.75);transition:opacity .4s}
+.term.game.inferno::after{will-change:opacity;animation:infglow .7s ease-in-out infinite alternate}
+@keyframes infglow{from{opacity:.35}to{opacity:1}}
+canvas.fire{will-change:transform}
 .boom{animation:boom .4s}
 @keyframes boom{15%{transform:scale(1.06)}35%{transform:translate(-5px,2px)}55%{transform:translate(5px,-2px)}75%{transform:translate(-2px,1px)}}
 .bump{display:inline-block;animation:bump .45s}
 @keyframes bump{30%{transform:scale(1.5);color:var(--lemon)}}
-.fxpop{position:absolute;left:50%;top:30%;z-index:6;pointer-events:none;white-space:nowrap;font:700 clamp(30px,7vw,58px)/1 Unbounded,"Inter Tight",sans-serif;color:var(--lemon);text-shadow:0 4px 0 rgba(0,0,0,.25),0 0 28px rgba(255,170,50,.7);animation:fxpop 1.25s cubic-bezier(.2,1.4,.4,1) forwards}
+.fxpop{will-change:transform,opacity;position:absolute;left:50%;top:30%;z-index:6;pointer-events:none;white-space:nowrap;font:700 clamp(30px,7vw,58px)/1 Unbounded,"Inter Tight",sans-serif;color:var(--lemon);text-shadow:0 4px 0 rgba(0,0,0,.25),0 0 28px rgba(255,170,50,.7);animation:fxpop 1.25s cubic-bezier(.2,1.4,.4,1) forwards}
 .fxpop.fire{color:#ffb347}
 .fxpop.blue{color:#aeefff;text-shadow:0 4px 0 rgba(0,0,0,.25),0 0 30px rgba(80,200,255,.9)}
-.fxpop.inf{background:linear-gradient(90deg,#ffd84a,#ff5ad1,#7fe3ff,#ffd84a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(255,90,210,.8));animation:fxpop 1.25s cubic-bezier(.2,1.4,.4,1) forwards,shine 1s linear infinite}
+.fxpop.inf{background:linear-gradient(90deg,#ffd84a,#ff5ad1,#7fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .fxpop.small{top:auto;bottom:16%;font-size:clamp(18px,3.4vw,24px);color:#fff;text-shadow:0 0 18px rgba(255,216,74,.8)}
 @keyframes fxpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-8deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(2deg)}32%{transform:translate(-50%,-50%) scale(1) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
-@keyframes shine{to{background-position:300% 0}}
 canvas.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
-@media(prefers-reduced-motion:reduce){.boom{animation:none}.fxpop{animation:fade 1.2s forwards}@keyframes fade{80%{opacity:1}to{opacity:0}}}
+@media(prefers-reduced-motion:reduce){.boom,.term.game.inferno::after{animation:none}.term.game.inferno::after{opacity:.8}.fxpop{animation:fade 1.2s forwards}@keyframes fade{80%{opacity:1}to{opacity:0}}}
 /* --- account button --- */
 .acct{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;min-height:36px;padding:0 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .acct .av{width:24px;height:24px;border-radius:50%;background:var(--lemon);color:#0f1230;display:grid;place-items:center;font-size:12px;font-weight:700;margin-left:-8px}
@@ -373,7 +388,7 @@ body.authOn{overflow:hidden}
         <div class="mini">
           <div><b id="mBest">–</b><span>Best in this mode</span></div>
           <div><b id="mLast">–</b><span>Last score</span></div>
-          <div><b id="mTier">–</b><span>Tier</span></div>
+          <div><b id="mTier">–</b><span>Your rank</span></div>
         </div>
       </div>
       <details class="cfg" id="cfgBox" open>
@@ -403,7 +418,7 @@ body.authOn{overflow:hidden}
       <div>
         <div id="dLabel" style="color:var(--tMute)"></div>
         <div class="score" id="dScore">0</div>
-        <div class="tier"><span id="dTier"></span><span class="tag" id="dPB" hidden>Personal best</span></div>
+        <div class="tier"><span id="dTier"></span><span class="tag" id="dPB" hidden>Personal best</span><span class="tag rkUp" id="dRank" hidden>Rank up</span></div>
         <p id="dNext" style="color:var(--tMute);margin:6px 0 20px"></p>
         <div class="row">
           <button class="btn big" id="again">Go again</button>
@@ -430,8 +445,9 @@ body.authOn{overflow:hidden}
       <div><h3>Daily challenge</h3><div class="small" id="dailyInfo">Same 120 seconds of Classic problems for everyone today. Your first run counts on the board.</div></div>
       <button class="btn" id="dailyBtn2">Play today's</button>
     </div>
-    <h3 style="margin-top:28px;font-size:19px">Tiers</h3>
-    <p class="small" style="margin:4px 0 0">Score per 120 seconds of Classic. Other lengths are scaled.</p>
+    <h3 style="margin-top:28px;font-size:19px">Ranks</h3>
+    <p class="small" style="margin:4px 0 0">Your rank comes from your best Classic 120-second score, daily challenges included. Other modes show the rank that run would equal.</p>
+    <div class="rankCard" id="rankNow"></div>
     <div class="tiers" id="tierBars"></div>
   </div></div>
 </section>
@@ -490,6 +506,10 @@ body.authOn{overflow:hidden}
 
 <!-- RANKS -->
 <section class="view" id="v-ranks">
+  <div class="band"><div class="wrap">
+    <h2 class="sec">Your rank</h2>
+    <div class="rankCard" id="rankNow2"></div>
+  </div></div>
   <div class="band" id="lbBand" hidden><div class="wrap">
     <h2 class="sec">Leaderboard</h2>
     <p class="lede" id="lbLede">Top 50 players in each mode. Your best score counts.</p>
@@ -528,6 +548,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const r6=x=>Math.round(x*1e6)/1e6;
+// Answers that never end (2/3 = 0.6666…) accept a sensible rounding: 2 decimals, or 2 significant digits below 1.
+function roundTol(a){a=Math.abs(a);if(!a||Math.abs(a*1e4-Math.round(a*1e4))<1e-6)return 0;return a>=1?.005+1e-9:.5*10**(Math.floor(Math.log10(a))-1)+1e-12}
 const touch=matchMedia('(pointer:coarse)').matches;
 if(touch)document.body.classList.add('touch');
 
@@ -584,7 +606,9 @@ $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');i
 if(matchMedia('(max-width:860px)').matches)$('cfgBox').open=false;
 
 /* ---------- tiers ---------- */
-const TIERS=[[0,'Rookie'],[20,'Abacus'],[35,'Analyst'],[50,'Trader'],[65,'Quant'],[80,'Market maker'],[100,'Legend']];
+// Ranks by Classic score per 120 seconds: [minimum, name, description, colour]
+const RANKS=[[0,'Beginner','Everyone starts here','#8a8fa3'],[20,'Rookie','A typical first score','#2f9e5f'],[30,'Solid','Above average','#159a93'],[40,'Sharp','Ready for most banking interviews','#2f7cf6'],[50,'Elite','Strong for trading interviews','#5b5ff0'],[60,'Quant','Quant-firm speed','#9446ec'],[70,'Market maker','Top players only','#e0702a'],[80,'Genius','Very rare','#e0365f'],[90,'Legend','Hall of fame','#d9a400']];
+const TIERS=RANKS;
 const tierOf=per120=>{let t=TIERS[0];for(const x of TIERS)if(per120>=x[0])t=x;return t};
 
 /* ---------- problem generation ---------- */
@@ -740,12 +764,12 @@ const TRACKS=[
  {k:'ib',n:'Banking and PE',d:'Investment banking, PE, corporate finance.',items:['Accounting: walking the three statements','EV vs equity value, multiples, DCF basics','LBO returns and IRR rules of thumb','Fast percentages and growth math'],cats:[5,6],drill:'ib'},
  {k:'st',n:'Sales and trading',d:'Desk roles in banks.',items:['Quick mental math and percentages','Estimation and market sense','Brain teasers','Pitching a trade idea (practise out loud)'],cats:[1,2,4],drill:'classic'}];
 let solved=LS.get('qf.solved',{});
-const parseNum=s=>{s=String(s).trim().toLowerCase().replace(/[, $]/g,'');if(!s)return NaN;let pct=false;if(s.endsWith('%')){pct=true;s=s.slice(0,-1)}
+const parseNum=s=>{s=String(s).trim().toLowerCase().replace(/[ $]/g,'');if(/^-?\d*,\d+%?$/.test(s)&&!/^-?\d{1,3},\d{3}%?$/.test(s))s=s.replace(',','.');s=s.replace(/,/g,'');if(!s)return NaN;let pct=false;if(s.endsWith('%')){pct=true;s=s.slice(0,-1)}
  let mul=1;const m=s.match(/(k|m|mn|b|bn|x)$/);if(m){mul={k:1e3,m:1e6,mn:1e6,b:1e9,bn:1e9,x:1}[m[1]];s=s.slice(0,-m[1].length)}
  let v;if(s.includes('/')){const[a,b]=s.split('/').map(Number);v=a/b}else v=Number(s.replace('−','-'));return pct?v/100:v*mul};
 function checkQ(q,raw){
  let v=parseNum(raw);if(!isFinite(v))return null;
- const tol=Math.abs(q.a)<1?Math.max(.0005,Math.abs(q.a)*.01):Math.max(.006,Math.abs(q.a)*.005);
+ const tol=Math.max(roundTol(q.a),Math.abs(q.a)<1?Math.max(.0005,Math.abs(q.a)*.01):Math.max(.006,Math.abs(q.a)*.005));
  const ok=x=>q.range?x>=q.range[0]&&x<=q.range[1]:Math.abs(x-q.a)<=tol;
  if(ok(v))return true;
  if(/%/.test(raw)&&ok(v*100))return true; // answered "15%" where 15 expected
@@ -818,11 +842,19 @@ function drawMini(){
  const k=cfgKey(S),rs=runs.filter(r=>r.key===k);
  const best=rs.length?Math.max(...rs.map(r=>r.score)):null;
  $('mBest').textContent=best??'–';$('mLast').textContent=rs.length?rs[rs.length-1].score:'–';
- const per=best!=null?best*120/S.dur:null;$('mTier').textContent=per!=null?tierOf(per)[1]:'–';
- $('tierBars').innerHTML=TIERS.map(([m,n])=>`<div class="${per!=null&&per>=m?'on':''}"><b>${n}</b><span class="small">${m}+</span></div>`).join('');
+ const ob=officialBest(),ot=ob==null?null:tierOf(ob);$('mTier').innerHTML=ot?badge(ot):'–';
+ $('rankNow').innerHTML=rankCard();
+ $('tierBars').innerHTML=RANKS.map((r,i)=>`<div class="${ob!=null&&ob>=r[0]?'on':''}${ot===r?' cur':''}" style="--rk:${r[3]}"><b>${r[1]}</b><span class="small">${RANKS[i+1]?r[0]+'–'+(RANKS[i+1][0]-1):r[0]+'+'}</span></div>`).join('');
  const d=runs.find(r=>r.key==='daily:'+today());
  $('dailyInfo').textContent=d?`You scored ${d.score} today. Reruns are practice and don't change the board.`:'Same 120 seconds of Classic problems for everyone today. Your first run counts on the board.';
 }
+
+/* ---------- ranks ---------- */
+function officialBest(){const ck=cfgKey(PRESETS.classic);let m=null;runs.forEach(r=>{if((r.key===ck||r.key.startsWith('daily:')||r.key.startsWith('practice:daily:'))&&(m==null||r.score>m))m=r.score});return m}
+const badge=(t,big)=>`<span class="rk${big?' big':''}" style="--rk:${t[3]}"><i></i>${esc(t[1])}</span>`;
+function rankCard(){const b=officialBest(),t=tierOf(b||0),i=RANKS.indexOf(t),nx=RANKS[i+1];
+ const pct=nx?Math.max(3,Math.min(100,((b||0)-t[0])/(nx[0]-t[0])*100)):100;
+ return `<div class="rkTop">${badge(t,true)}<span class="small">${b==null?'Play a Classic 120-second drill to get ranked.':'Best Classic score <b>'+b+'</b> · '+esc(t[2])}</span></div><div class="rkBar"><i style="width:${pct}%;background:${(nx||t)[3]}"></i></div><div class="small">${nx?`<b>${nx[0]-(b||0)}</b> more points to reach ${badge(nx)}`:'Top rank. Nothing left to prove.'}</div>`}
 
 /* ---------- audio ---------- */
 let ac=null;
@@ -861,7 +893,7 @@ function tick(){
  if(left<=0)return finish();
  requestAnimationFrame(tick);
 }
-const same=(v,c)=>{const x=parseFloat(v.replace(',','.').replace('−','-'));if(!isFinite(x)||/[.\-]$/.test(v))return false;return Math.abs(x-c.a)<=(c.tol||1e-6)};
+const same=(v,c)=>{const x=parseFloat(v.replace(',','.').replace('−','-'));if(!isFinite(x)||/[.\-]$/.test(v))return false;return Math.abs(x-c.a)<=Math.max(c.tol||1e-6,roundTol(c.a))};
 function answer(ok){
  const ms=performance.now()-G.t0;G.log.push({op:G.cur.op,t:G.cur.t,ms,ok});
  const el=$('gProb');el.classList.remove('flash','shake');void el.offsetWidth;
@@ -891,13 +923,15 @@ function finish(){
  const run={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),key:g.key,label:g.label,dur:g.dur,score:g.score,wrong:g.wrong,streak:g.maxStreak,per};
  const firstDaily=g.daily&&!runs.some(r=>r.key===g.key);
  if(g.daily&&!firstDaily)run.key='practice:'+g.key;
+ const prevOB=officialBest();
  runs.push(run);saveLocal();cloudSave(run);
+ const newOB=officialBest(),rUp=newOB!=null&&RANKS.indexOf(tierOf(newOB))>(prevOB==null?0:RANKS.indexOf(tierOf(prevOB)));
  B.classList.remove('playing');B.classList.add('finished');scrollTo(0,0);
  const rate=g.score*60/g.dur,t=tierOf(g.score*120/g.dur),ni=TIERS.indexOf(t)+1;
  $('dLabel').textContent=g.label+' · '+g.dur+'s'+(g.daily&&!firstDaily?' · practice rerun':'');
- $('dScore').textContent=g.score;$('dTier').textContent=t[1];
+ $('dScore').textContent=g.score;$('dTier').innerHTML=badge(t);
  $('dNext').textContent=ni<TIERS.length?`${Math.max(1,Math.ceil(TIERS[ni][0]*g.dur/120)-g.score)} more for ${TIERS[ni][1]}`:'Top tier.';
- const isPB=prevBest==null?g.score>0:g.score>prevBest;$('dPB').hidden=!isPB;FX.end(isPB&&prev.length>0);
+ const isPB=prevBest==null?g.score>0:g.score>prevBest;$('dPB').hidden=!isPB;FX.end(isPB&&prev.length>0,rUp);$('dRank').hidden=!rUp;if(rUp){const nr=tierOf(newOB);$('dRank').textContent='New rank: '+nr[1];const el=$('dRank');el.classList.remove('rkUp');void el.offsetWidth;el.classList.add('rkUp')}
  $('dRate').textContent=rate.toFixed(1);
  $('dAvg').textContent=okLog.length?(okLog.reduce((s,x)=>s+x.ms,0)/okLog.length/1000).toFixed(2):'–';
  const strict=g.mode==='strict';
@@ -962,7 +996,7 @@ const chartRO=new ResizeObserver(()=>drawChart());chartRO.observe($('chart'));
 /* ---------- records (local) ---------- */
 /* ---------- accounts, sync and leaderboard (cloud.js) ---------- */
 let C=null,ME=null,lbTab=LS.get('qf.lbTab','daily');
-function bests(){const b={};for(const k in PRESETS){const key=cfgKey(PRESETS[k]);let m=null;runs.forEach(r=>{if(r.key===key&&(m==null||r.score>m))m=r.score});if(m!=null)b[k]=m}return b}
+function bests(){const b={};for(const k in PRESETS){const key=cfgKey(PRESETS[k]);let m=null;runs.forEach(r=>{if(r.key===key&&(m==null||r.score>m))m=r.score});if(m!=null)b[k]=m}const ob=officialBest();if(ob!=null)b.classic=Math.max(b.classic||0,ob);return b}
 function cloudSave(run){if(C&&ME)C.saveRun(run,bests(),run.key.startsWith('daily:')?run.key.slice(6):null).then(()=>{if(location.hash==='#ranks')drawLB()}).catch(()=>{})}
 function cloudSolved(id){if(C&&ME)C.saveSolved(id,solved[id]).catch(()=>{})}
 function mergeCloud(d){
@@ -1000,13 +1034,14 @@ $('meForm').addEventListener('submit',async e=>{e.preventDefault();try{await C.s
 $('meOut').addEventListener('click',async()=>{await C.out();hideAuth()});
 $('lbSign').addEventListener('click',()=>showAuth(false));
 const LBT=[['daily',"Today's daily"],['classic','Classic'],['quant','Quant trading'],['ib','Banking'],['test','8-minute test'],['hard','Hardcore']];
+const lbRank=r=>{const v=lbTab==='daily'||lbTab==='classic'?r.score:r.classic;return typeof v==='number'?badge(tierOf(v)):''};
 async function drawLB(){
  if(!C)return;$('lbBand').hidden=false;$('lbJoin').hidden=!!ME;
  $('lbTabs').innerHTML=LBT.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===lbTab}">${n}</button>`).join('');
  $('lbLede').textContent=lbTab==='daily'?'Same problems for everyone today. Only your first run counts.':'Top 50 players in this mode. Your best score counts.';
  const el=$('lb');el.innerHTML='<li class="lbEmpty">Loading…</li>';
  try{const rows=await C.top(lbTab,today());
-  el.innerHTML=rows.length?rows.map((r,i)=>`<li class="${ME&&r.uid===ME.uid?'me ':''}${i<3?'top'+(i+1):''}"><span class="pos">${i+1}</span><span>${esc(r.name)}${ME&&r.uid===ME.uid?'<span class="you">You</span>':''}</span><span class="sc">${+r.score||0}</span></li>`).join(''):'<li class="lbEmpty">No scores yet. Be the first.</li>';
+  el.innerHTML=rows.length?rows.map((r,i)=>`<li class="${ME&&r.uid===ME.uid?'me ':''}${i<3?'top'+(i+1):''}"><span class="pos">${i+1}</span><span>${esc(r.name)}${ME&&r.uid===ME.uid?'<span class="you">You</span>':''}${lbRank(r)}</span><span class="sc">${+r.score||0}</span></li>`).join(''):'<li class="lbEmpty">No scores yet. Be the first.</li>';
  }catch(e){el.innerHTML='<li class="lbEmpty">Couldn\'t load the leaderboard. Check your connection.</li>'}
 }
 $('lbTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;lbTab=b.dataset.k;LS.set('qf.lbTab',lbTab);drawLB()});
@@ -1024,6 +1059,7 @@ function dayStreak(){
  while(days.has(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())){n++;d.setDate(d.getDate()-1)}return n}
 function records(){return Object.entries(PRESETS).map(([k,p])=>{const key=cfgKey(p),c=runs.filter(r=>r.key===key);const best=c.length?c.reduce((a,b)=>b.score>a.score?b:a):null;return{k,name:p.name,dur:p.dur,best,n:c.length}})}
 function drawBoard(){
+ $('rankNow2').innerHTML=rankCard();
  const rec=records(),dailies=runs.filter(r=>r.key.startsWith('daily:'));
  const solvedN=Object.keys(solved).filter(k=>Q.some(q=>q.id===k)).length;
  $('recTop').innerHTML=[[dayStreak(),'Day streak'],[runs.length,'Runs'],[dailies.length?Math.max(...dailies.map(r=>r.score)):'–','Best daily'],[solvedN+'/'+Q.length,'Questions solved']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
@@ -1031,7 +1067,7 @@ function drawBoard(){
 }
 $('shareRec').addEventListener('click',async()=>{
  const lines=records().filter(r=>r.best).map(r=>`${r.name}: ${r.best.score}`);
- const txt=`My Quickfire records\n${lines.join('\n')||'No runs yet'}\nStreak: ${dayStreak()} days\nBeat me: ${location.origin+location.pathname}`;
+ const txt=`My Quickfire records\n${lines.join('\n')||'No runs yet'}\nRank: ${officialBest()==null?'unranked':tierOf(officialBest())[1]}\nStreak: ${dayStreak()} days\nBeat me: ${location.origin+location.pathname}`;
  try{await navigator.clipboard.writeText(txt);$('shareMsg').textContent='Copied. Paste it anywhere.'}catch(e){$('shareMsg').textContent=txt}});
 /* backup */
 $('exportBtn').addEventListener('click',()=>{
@@ -1066,7 +1102,7 @@ function route(){
  if(v==='stats')drawStats();if(v==='learn')drawLessons();if(v==='ranks'){drawBoard();drawLB()}if(v==='prep'){drawTracks();drawQs()}
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-drawOps();route();initCloud();
+drawOps();route();initCloud();setTimeout(()=>FX.warm(),1200);
 }
 </script>
 <script type="module" src="cloud.js"></script>
