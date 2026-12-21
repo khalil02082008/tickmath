@@ -34,5 +34,87 @@ service cloud.firestore {
         && request.resource.data.score >= 0 && request.resource.data.score <= 300;
       allow delete: if isMe(uid);
     }
+
+    // ---------- 1v1 ----------
+    function signedIn() { return request.auth != null; }
+    function okInt(f, lo, hi) {
+      return !(f in request.resource.data)
+        || (request.resource.data[f] is int && request.resource.data[f] >= lo && request.resource.data[f] <= hi);
+    }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // Usernames are unique: the document id is the lowercase name, and only its owner can release it.
+    match /usernames/{name} {
+      allow read: if true;
+      allow create: if signedIn() && name.matches('^[a-z0-9_]{3,16}$')
+        && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Public profile: username, trophies, win/loss record, recent matches.
+    match /profiles/{uid} {
+      allow read: if true;
+      allow create, update: if isMe(uid)
+        && request.resource.data.username is string
+        && request.resource.data.uname == request.resource.data.username.lower()
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.uname)).data.uid == uid
+        && okInt('trophies', 0, 100000) && okInt('w', 0, 1000000) && okInt('l', 0, 1000000) && okInt('d', 0, 1000000)
+        && okInt('best', 0, 1000)
+        && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 24))
+        && (!('recent' in request.resource.data) || (request.resource.data.recent is list && request.resource.data.recent.size() <= 10));
+      allow delete: if isMe(uid);
+    }
+
+    // Friendships: one document per pair ("uidA_uidB", sorted). Pending until the other player accepts.
+    match /friends/{pair} {
+      allow get: if signedIn() && request.auth.uid in pair.split('_');
+      allow list: if signedIn() && request.auth.uid in resource.data.users;
+      allow create: if signedIn()
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.users is list && request.resource.data.users.size() == 2
+        && request.resource.data.users[0] < request.resource.data.users[1]
+        && pair == request.resource.data.users[0] + '_' + request.resource.data.users[1]
+        && request.resource.data.from in request.resource.data.users
+        && request.resource.data.to in request.resource.data.users
+        && request.resource.data.to != request.resource.data.from;
+      allow update: if signedIn() && request.auth.uid == resource.data.to && resource.data.status == 'pending'
+        && request.resource.data.status == 'accepted' && changed().hasOnly(['status', 'at']);
+      allow delete: if signedIn() && request.auth.uid in resource.data.users;
+    }
+
+    // Matchmaking queue: your own entry, which another player may only stamp with a match id.
+    match /queue/{uid} {
+      allow read: if signedIn();
+      allow create: if isMe(uid) && request.resource.data.match == null;
+      allow update: if isMe(uid)
+        || (signedIn() && resource.data.match == null && changed().hasOnly(['match']) && request.resource.data.match is string);
+      allow delete: if isMe(uid);
+    }
+
+    // 1v1 matches. Each player can only write their own score; the invited player accepts or declines.
+    match /matches/{id} {
+      allow read: if signedIn() && (request.auth.uid in resource.data.players || resource.data.to == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.from == request.auth.uid
+        && request.resource.data.players is list && request.resource.data.players.size() == 2
+        && request.resource.data.from in request.resource.data.players
+        && request.resource.data.to in request.resource.data.players
+        && request.resource.data.to != request.resource.data.from
+        && request.resource.data.status in ['invite', 'live']
+        && request.resource.data.kind in ['friend', 'ranked']
+        && request.resource.data.dur == 60;
+      allow update: if signedIn() && request.auth.uid in resource.data.players && (
+        (resource.data.status == 'live'
+          && changed().hasOnly(['s', 'fin'])
+          && request.resource.data.s.diff(resource.data.s).affectedKeys().hasOnly([request.auth.uid])
+          && request.resource.data.fin.diff(resource.data.fin).affectedKeys().hasOnly([request.auth.uid])
+          && request.resource.data.s[request.auth.uid] is int
+          && request.resource.data.s[request.auth.uid] >= 0 && request.resource.data.s[request.auth.uid] <= 200)
+        || (request.auth.uid == resource.data.to && resource.data.status == 'invite'
+          && changed().hasOnly(['status', 'startAt'])
+          && request.resource.data.status in ['live', 'declined']));
+      allow delete: if signedIn() && request.auth.uid == resource.data.from && resource.data.status in ['invite', 'declined'];
+    }
   }
 }

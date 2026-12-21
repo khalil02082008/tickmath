@@ -137,6 +137,57 @@ body.playing .term.game{display:block}
  body.playing .prob{margin:auto 0 14px}
  .touch #ans{font-size:34px;padding:8px}
 }
+/* versus */
+nav a{position:relative}
+.nb{position:absolute;top:14px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+@media(max-width:700px){.nb{top:8px;right:calc(50% - 17px)}}
+.vsCard{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px);max-width:720px}
+.vsWho{display:flex;align-items:center;gap:12px}
+.vsWho b{display:block;font:700 22px/1.2 "Inter Tight",sans-serif}
+.vsWho span{font-size:14px;color:var(--mute)}
+.vsWho>.btn{margin-left:auto}
+.av{width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font-weight:700;flex:none;font-size:15px}
+.av.big{width:52px;height:52px;font-size:19px}
+.vsWho .av,.who .av{color:var(--accInk);font-size:15px}.vsWho .av.big{font-size:19px}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.vsTiles{margin:16px 0}
+.vsSearch{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vsSearch b{display:block}
+.vsSearch .btn{margin-left:auto}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--surf);border-top-color:var(--acc);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vsAdd{display:flex;gap:8px;max-width:520px;margin-top:12px}
+.vsAdd input{flex:1;font-size:16px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.flist{list-style:none;margin:0;padding:0;max-width:720px}
+.flist li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.flist li.head{font-size:13px;color:var(--mute);font-weight:600;padding:20px 0 6px}
+.who{flex:1;text-align:left;background:none;border:0;padding:0;display:flex;align-items:center;gap:12px;min-height:44px;color:inherit}
+.who b{display:block;font-weight:600}
+.who span{font-size:13px;color:var(--mute)}
+.flist .acts{display:flex;gap:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:1px}
+.dot.on{background:#2f9e5f}
+.board .who{gap:8px;min-height:0}
+.sheet{position:fixed;inset:0;z-index:45;background:rgba(6,9,40,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.sheetIn{background:var(--bg);color:var(--ink);border-radius:20px;padding:24px 22px 22px;width:100%;max-width:440px;max-height:calc(100dvh - 36px);overflow:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheetX{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--surf);color:var(--ink)}
+.sheetIn h3{font-size:24px;margin:0 40px 8px 0}
+.sheetIn .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sheetIn .acts .btn{flex:1}
+.sheetIn h4{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 0}
+.vsRes{font:800 clamp(40px,10vw,54px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:4px 0 12px}
+.vsRes.w{color:#2f9e5f}.vsRes.l{color:var(--bad)}
+.vsScore{font:600 24px/1.2 "Inter Tight",sans-serif;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.recent{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+.recent li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.recent .W{color:#2f9e5f;font-weight:700}.recent .L{color:var(--bad);font-weight:700}.recent .D{color:var(--mute);font-weight:700}
+.vsBar{display:grid;gap:6px;margin-top:12px}
+.vsBar div{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px;color:var(--tMute)}
+.vsBar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vsBar s{height:8px;border-radius:4px;background:var(--tLine);overflow:hidden;text-decoration:none;display:block}
+.vsBar i{display:block;height:100%;width:0;background:var(--tAcc);transition:width .25s}
+.vsBar div+div i{background:#ff7a7a}
+.vsBar b{font:600 20px/1 "Inter Tight",sans-serif;color:var(--tInk);text-align:right}
 /* done */
 body.finished .term.done{display:grid}
 .done{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
@@ -327,6 +378,7 @@ body.authOn{overflow:hidden}
   <a class="logo" href="#play"><i></i>Tickmath</a>
   <nav aria-label="Sections">
     <a href="#play" data-v="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Drill</a>
+    <a href="#vs" data-v="vs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M5 13l6 6M8 16l-4 4M3 19l2 2"/></svg>Versus<i class="nb" id="vsDot" hidden></i></a>
     <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>Learn</a>
     <a href="#prep" data-v="prep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2"/></svg>Interview</a>
     <a href="#stats" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>Progress</a>
@@ -403,6 +455,7 @@ body.authOn{overflow:hidden}
     <div class="term game" id="game">
       <div class="hud"><span><button type="button" id="quitBtn" class="qbtn" aria-label="Quit drill">✕</button> <span id="gLabel">Classic</span></span><span><b id="gTime">120</b> s</span><span>Score <b id="gScore">0</b></span></div>
       <div class="bar"><i id="gBar"></i></div>
+      <div class="vsBar" id="vsBar" hidden><div><span id="vbMe">You</span><s><i id="vbMeBar"></i></s><b id="vbMeS">0</b></div><div><span id="vbOpp">Opponent</span><s><i id="vbOppBar"></i></s><b id="vbOppS">0</b></div></div>
       <div class="prob" id="gProb">–</div>
       <div class="ansrow"><input id="ans" inputmode="decimal" autocomplete="off" aria-label="Your answer"></div>
       <div class="streak" id="gStreak"></div>
@@ -460,6 +513,34 @@ body.authOn{overflow:hidden}
 </section>
 
 <!-- LEARN -->
+<section class="view" id="v-vs">
+  <div class="band"><div class="wrap">
+    <h2 class="sec">1v1</h2>
+    <p class="lede">Same problems, 60 seconds, highest score wins. Play anyone online, or challenge a friend.</p>
+    <div id="vsGate"></div>
+    <div id="vsMain" hidden>
+      <div class="vsCard">
+        <div class="vsWho"><span class="av big" id="vsAv"></span><div><b id="vsUser"></b><span id="vsSub"></span></div><button type="button" class="btn line sm" id="vsMeBtn">Profile</button></div>
+        <div class="tiles vsTiles"><div><b id="vsTro">–</b><span>Trophies</span></div><div><b id="vsW">–</b><span>Wins</span></div><div><b id="vsL">–</b><span>Losses</span></div><div><b id="vsD">–</b><span>Draws</span></div></div>
+        <div class="row" id="vsFindRow"><button type="button" class="btn big" id="vsFind">Find a match</button><span class="small" id="vsFindMsg" aria-live="polite"></span></div>
+        <div class="vsSearch" id="vsSearch" hidden><span class="spin"></span><div><b>Searching for an opponent…</b><span class="small" id="vsSearchT">0 s</span></div><button type="button" class="btn line" id="vsCancel">Cancel</button></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="band" id="vsFriendsBand" hidden><div class="wrap">
+    <h2 class="sec" style="font-size:28px">Friends</h2>
+    <form class="vsAdd" id="vsAdd" autocomplete="off"><input id="vsAddIn" placeholder="Add a friend by username" aria-label="Friend's username" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">Add</button></form>
+    <p class="small" id="vsAddMsg" aria-live="polite"></p>
+    <ul class="flist" id="vsReq"></ul>
+    <ul class="flist" id="vsFriends"></ul>
+  </div></div>
+  <div class="band" id="vsTopBand" hidden><div class="wrap">
+    <h2 class="sec" style="font-size:28px">Top players</h2>
+    <p class="lede">Ranked by trophies from online matches: win +30, lose −20. Friend challenges don't change trophies.</p>
+    <ol class="board" id="vsTop"></ol>
+  </div></div>
+</section>
+
 <section class="view" id="v-learn">
   <div class="band"><div class="wrap">
     <h2 class="sec">Shortcuts that buy you seconds</h2>
@@ -543,6 +624,7 @@ body.authOn{overflow:hidden}
   </div></div>
 </section>
 </main>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"><div class="sheetIn"><button type="button" class="sheetX" id="sheetX" aria-label="Close">✕</button><div id="sheetBody"></div></div></div>
 <footer><div class="wrap">
   <p>Tickmath is free. Scores and solved questions are saved on this device, and to your account when you sign in. <a href="#install" style="color:inherit">Install it on your phone</a>.</p>
   <p><a href="privacy.html" style="color:inherit">Privacy</a> · Tickmath is an independent student project, not affiliated with Zetamac.</p>
@@ -881,12 +963,14 @@ const B=document.body;
 function start(o){
  G={...o,score:0,wrong:0,streak:0,maxStreak:0,log:[],end:performance.now()+o.dur*1000,cur:null,t0:0};
  rnd=o.seed!=null?mulberry(o.seed):Math.random;
+ $('vsBar').hidden=!o.vs;if(!o.vs&&VS.stopSearch)vsStopSearch();
  B.classList.remove('finished');B.classList.add('playing');
  $('gLabel').textContent=o.label;$('gScore').textContent='0';$('gStreak').textContent='';
  $('gHint').textContent=touch?(o.mode==='strict'?'Tap Submit for each answer':'Answers advance when right'):(o.mode==='strict'?'Enter to submit · Esc to quit':'Esc to quit');
  $('pad').querySelector('.k-ent').style.visibility=o.mode==='strict'?'visible':'hidden';
  next();ansEl.value='';if(!touch)ansEl.focus();scrollTo(0,0);
  requestAnimationFrame(tick);
+ const g=G;clearTimeout(start.to);start.to=setTimeout(()=>{if(G===g&&!g.over)finish()},o.dur*1000+40);
 }
 function next(){let p;do{p=G.gen()}while(G.cur&&p.t===G.cur.t);G.cur=p;G.t0=performance.now();const el=$('gProb');el.textContent=p.t+(p.u?' ('+p.u+')':'');el.classList.toggle('long',el.textContent.length>13)}
 function tick(){
@@ -902,14 +986,17 @@ function answer(ok){
  const el=$('gProb');el.classList.remove('flash','shake');void el.offsetWidth;
  if(ok){G.score++;G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);el.classList.add('flash')}
  else{G.wrong++;G.streak=0;el.classList.add('shake');if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}}
- $('gScore').textContent=G.score;
+ $('gScore').textContent=G.score;if(G.vs)vsPush();
  $('gStreak').textContent=G.streak>=5?`${G.streak} in a row`:'';
  ansEl.value='';next();
 }
 function onType(){if(G&&!G.over&&G.mode==='auto'&&same(ansEl.value,G.cur))answer(true)}
 function submit(){if(G&&!G.over&&G.mode==='strict'&&ansEl.value.trim()!=='')answer(same(ansEl.value,G.cur))}
 ansEl.addEventListener('input',onType);
-function quit(){if(!G)return;G.over=true;G=null;B.classList.remove('playing');drawMini()}
+function quit(){
+ if(!G){if(VS.cd){clearInterval(VS.cd);VS.cd=null;vsEnd(null,true)}return}
+ if(G.vs&&!G.over){const g=G;g.over=true;return vsEnd(g,true)}
+ G.over=true;G=null;B.classList.remove('playing');drawMini();vsShowInvite()}
 ansEl.addEventListener('keydown',e=>{
  if(!G||G.over)return;
  if(e.key==='Escape')quit();
@@ -920,6 +1007,7 @@ $('quitBtn').addEventListener('click',quit);
 
 function finish(){
  G.over=true;ansEl.blur();
+ if(G.vs)return vsEnd(G,false);
  const g=G,okLog=g.log.filter(x=>x.ok);
  const per={};okLog.forEach(x=>{(per[x.op]=per[x.op]||{n:0,ms:0}).n++;per[x.op].ms+=x.ms});
  const prev=runs.filter(r=>r.key===g.key);const prevBest=prev.length?Math.max(...prev.map(r=>r.score)):null;
@@ -944,7 +1032,7 @@ function finish(){
  $('dSlow').innerHTML=okLog.slice().sort((a,b)=>b.ms-a.ms).slice(0,5).map(x=>`<li><span>${esc(x.t)}</span><span>${(x.ms/1000).toFixed(1)} s</span></li>`).join('')||'<li>No correct answers this time.</li>';
  $('copied').textContent='';
  G.result={label:g.label,dur:g.dur,score:g.score,tier:t[1],rate};
- drawMini();
+ drawMini();vsShowInvite();
 }
 function opName(k){return OPN[k]||(L.find(l=>l.id===k)||{}).h||k}
 function drawOpBars(el,per){
@@ -1058,7 +1146,263 @@ async function onUser(u){
   if(was!==u.uid){try{mergeCloud(await C.load());await C.push({runs:runs.slice(-1500),solved},bests())}catch(e){}drawMini();if(location.hash==='#ranks')drawBoard()}}
  else if(!LS.get('qf.entered',null))showAuth(true);
  if(location.hash==='#ranks')drawLB();
+ vsUser(u);
 }
+/* ---------- 1v1 ---------- */
+const VS={p:undefined,fr:[],fp:{},inv:[],seenInv:new Set(),invShown:null,unF:null,unI:null,beat:null,stopSearch:null,searchT:null,m:null,cd:null,last:null,onClose:null};
+const atU=u=>'@'+(u||'player');
+const online=p=>!!(p&&p.seen&&Date.now()-p.seen<180000);
+function sheet(html,onClose){$('sheetBody').innerHTML=html;$('sheet').hidden=false;VS.onClose=onClose||null}
+function closeSheet(){$('sheet').hidden=true;VS.invShown=null;const f=VS.onClose;VS.onClose=null;if(f)f();setTimeout(vsShowInvite,300)}
+$('sheetX').addEventListener('click',closeSheet);
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+const suggestName=()=>((ME&&ME.name||'player').split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,10)||'player')+Math.floor(10+Math.random()*90);
+
+async function vsUser(u){
+ if(VS.unF){VS.unF();VS.unF=null}if(VS.unI){VS.unI();VS.unI=null}clearInterval(VS.beat);
+ if(VS.stopSearch)vsStopSearch();
+ VS.fr=[];VS.fp={};VS.inv=[];VS.p=u?undefined:null;drawVs();
+ if(u&&C&&C.vs){try{VS.p=await C.vs.me()}catch(e){VS.p=null}if(ME&&ME.uid===u.uid&&VS.p)vsLive()}
+ drawVs();vsBadge();
+}
+function vsLive(){
+ const b=officialBest();
+ C.vs.touch({name:ME.name,...(b!=null?{best:b}:{})}).catch(()=>{});
+ clearInterval(VS.beat);VS.beat=setInterval(()=>{if(document.visibilityState==='visible'&&VS.p)C.vs.touch({}).catch(()=>{})},120000);
+ if(VS.unF)VS.unF();if(VS.unI)VS.unI();
+ VS.unF=C.vs.watchFriends(async list=>{VS.fr=list;await vsFriendProfiles();drawFriends();vsBadge()},()=>{});
+ VS.unI=C.vs.watchInvites(list=>{VS.inv=list;if(VS.invShown&&!list.some(i=>i.id===VS.invShown)){VS.onClose=null;closeSheet()}vsBadge();vsShowInvite()},()=>{});
+}
+async function vsFriendProfiles(force){
+ const ids=VS.fr.filter(f=>f.status==='accepted').map(f=>f.users.find(x=>x!==ME.uid)).filter(id=>force||!VS.fp[id]||Date.now()-VS.fp[id]._t>60000);
+ if(!ids.length)return;
+ try{(await C.vs.profiles(ids)).forEach(p=>{if(p){p._t=Date.now();VS.fp[p.uid]=p}})}catch(e){}
+}
+function vsBadge(){$('vsDot').hidden=!(ME&&(VS.inv.length||VS.fr.some(f=>f.status==='pending'&&f.to===ME.uid)))}
+
+function drawVs(fresh){
+ const gate=$('vsGate');let g='';
+ if(!C)g='<div class="empty">1v1 needs an internet connection. Check your connection, then reload.</div>';
+ else if(!ME)g='<div class="row"><button type="button" class="btn big" id="vsSignIn">Sign in to play</button><span class="small">You need an account so friends can find you.</span></div>';
+ else if(VS.p===undefined)g='<p class="small">Loading…</p>';
+ else if(!VS.p)g=`<form class="vsAdd" id="vsName" autocomplete="off" style="flex-wrap:wrap"><label class="small" style="width:100%" for="vsNameIn">Pick a username. Friends use it to add you.</label><input id="vsNameIn" placeholder="e.g. ${esc(suggestName())}" maxlength="16" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">Save</button></form><p class="small" id="vsNameMsg" aria-live="polite">3 to 16 letters, numbers or underscores.</p>`;
+ if(gate.dataset.g!==g){gate.innerHTML=g;gate.dataset.g=g}
+ gate.hidden=!g;$('vsMain').hidden=!!g;$('vsFriendsBand').hidden=!!g;$('vsTopBand').hidden=!C;
+ if(!g){
+  const p=VS.p,ob=officialBest();
+  $('vsAv').textContent=initials(p.username);$('vsUser').textContent=atU(p.username);
+  $('vsSub').innerHTML=ob!=null?badge(tierOf(ob)):esc(ME.name);
+  $('vsTro').textContent=p.trophies??1000;$('vsW').textContent=p.w||0;$('vsL').textContent=p.l||0;$('vsD').textContent=p.d||0;
+  $('vsFindRow').hidden=!!VS.stopSearch;$('vsSearch').hidden=!VS.stopSearch;
+  drawFriends();
+  if(fresh)vsFriendProfiles(true).then(drawFriends);
+ }
+ if(fresh&&C)drawTop();
+}
+function drawFriends(){
+ if(!VS.p||!ME)return;
+ const me=ME.uid,other=f=>f.users.find(x=>x!==me);
+ const nm=(f,id)=>esc(atU(VS.fp[id]?.username||f.names?.[id]));
+ const inc=VS.fr.filter(f=>f.status==='pending'&&f.to===me),out=VS.fr.filter(f=>f.status==='pending'&&f.from===me);
+ const acc=VS.fr.filter(f=>f.status==='accepted').map(f=>({f,id:other(f),p:VS.fp[other(f)]}))
+  .sort((a,b)=>(online(b.p)-online(a.p))||((b.p?.trophies||0)-(a.p?.trophies||0)));
+ let h='';
+ if(inc.length)h+='<li class="head">Friend requests</li>'+inc.map(f=>{const id=other(f);return `<li><button type="button" class="who" data-act="prof" data-id="${id}"><span class="av">${esc(initials(f.names?.[id]))}</span><div><b>${nm(f,id)}</b><span>Wants to be friends</span></div></button><div class="acts"><button type="button" class="btn sm" data-act="acc" data-id="${f.id}">Accept</button><button type="button" class="btn line sm" data-act="rm" data-id="${f.id}">Decline</button></div></li>`}).join('');
+ if(out.length)h+='<li class="head">Sent</li>'+out.map(f=>{const id=other(f);return `<li><div class="who"><span class="av">${esc(initials(f.names?.[id]))}</span><div><b>${nm(f,id)}</b><span>Waiting for them to accept</span></div></div><div class="acts"><button type="button" class="btn line sm" data-act="rm" data-id="${f.id}">Cancel</button></div></li>`}).join('');
+ $('vsReq').innerHTML=h;
+ $('vsFriends').innerHTML='<li class="head">Your friends</li>'+(acc.length?acc.map(({f,id,p})=>`<li><button type="button" class="who" data-act="prof" data-id="${id}"><span class="av">${esc(initials(p?.username||f.names?.[id]))}</span><div><b>${nm(f,id)}</b><span><i class="dot${online(p)?' on':''}"></i>${online(p)?'Online':'Offline'}${p?' · '+(p.trophies??1000)+' trophies':''}</span></div></button><div class="acts"><button type="button" class="btn sm" data-act="ch" data-id="${id}">Challenge</button></div></li>`).join(''):`<li><span class="small">No friends yet. Add one by username above, or tell them yours: <b>${esc(atU(VS.p.username))}</b></span></li>`);
+}
+async function drawTop(){
+ const el=$('vsTop');if(!el.innerHTML)el.innerHTML='<li><span class="small">Loading…</span></li>';
+ try{const t=await C.vs.top();
+  el.innerHTML=t.length?t.map((p,i)=>`<li class="${ME&&p.uid===ME.uid?'me':''}"><span class="pos">${i+1}</span><button type="button" class="who" data-act="prof" data-id="${p.uid}"><b>${esc(atU(p.username))}</b>${p.best!=null?badge(tierOf(p.best)):''}</button><span class="sc">${p.trophies??1000}</span></li>`).join(''):'<li><span class="small">No players yet. Be the first.</span></li>';
+ }catch(e){el.innerHTML='<li><span class="small">Couldn\'t load. Check your connection.</span></li>'}
+}
+
+$('v-vs').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,btn=f.querySelector('button');
+ if(f.id==='vsName'){btn.disabled=true;try{const b=officialBest();await C.vs.claim($('vsNameIn').value,{name:ME.name,...(b!=null?{best:b}:{})});VS.p=await C.vs.me();vsLive();drawVs(true)}catch(err){$('vsNameMsg').textContent=err.message}finally{btn.disabled=false}}
+ if(f.id==='vsAdd'){const msg=$('vsAddMsg'),inp=$('vsAddIn');btn.disabled=true;msg.textContent='';
+  try{const r=await C.vs.addFriend(inp.value,VS.p.username);msg.textContent=r==='accepted'?'You\'re now friends.':'Request sent. They\'ll see it in their Versus tab.';inp.value=''}catch(err){msg.textContent=err.message}finally{btn.disabled=false}}
+});
+$('v-vs').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='vsSignIn')return showAuth(false);
+ if(b.id==='vsFind')return vsFind();
+ if(b.id==='vsCancel')return vsStopSearch();
+ if(b.id==='vsMeBtn')return vsProfile(ME.uid);
+ const a=b.dataset.act,id=b.dataset.id;if(!a)return;
+ if(a==='prof')return vsProfile(id);
+ if(a==='ch')return vsChallenge(id);
+ b.disabled=true;
+ try{if(a==='acc')await C.vs.acceptFriend(id);if(a==='rm')await C.vs.removeFriend(id)}catch(err){$('vsAddMsg').textContent='Something went wrong. Try again.';b.disabled=false}
+});
+
+async function vsProfile(id){
+ sheet('<p class="small">Loading…</p>');
+ let p=null;try{p=ME&&id===ME.uid?await C.vs.me():await C.vs.profile(id)}catch(e){}
+ if(!p)return sheet('<h3>Profile unavailable</h3><p class="small">Couldn\'t load this profile.</p>');
+ if(ME&&id===ME.uid)VS.p=p;
+ const mine=!!(ME&&id===ME.uid),fr=VS.fr.find(f=>f.users.includes(id)),friend=fr&&fr.status==='accepted';
+ const rec=(p.recent||[]).slice().reverse();
+ let acts='';
+ if(!mine&&VS.p)acts=friend?`<button type="button" class="btn" data-act="ch" data-id="${id}">Challenge</button><button type="button" class="btn line" data-act="rm" data-id="${fr.id}">Remove friend</button>`
+  :fr?'<span class="small">Friend request pending</span>':`<button type="button" class="btn" data-act="add" data-u="${esc(p.username)}">Add friend</button>`;
+ sheet(`<div class="vsWho"><span class="av big">${esc(initials(p.username))}</span><div><b>${esc(atU(p.username))}</b><span>${!mine&&online(p)?'<i class="dot on"></i>Online':!mine?'<i class="dot"></i>Offline':'This is you'}</span></div></div>
+ <div class="row" style="margin-top:14px">${p.best!=null?badge(tierOf(p.best),true)+`<span class="small">Best Classic score ${p.best}</span>`:'<span class="small">No Classic score yet</span>'}</div>
+ <div class="tiles vsTiles"><div><b>${p.trophies??1000}</b><span>Trophies</span></div><div><b>${p.w||0}</b><span>Wins</span></div><div><b>${p.l||0}</b><span>Losses</span></div><div><b>${p.d||0}</b><span>Draws</span></div></div>
+ <h4>Recent matches</h4>
+ <ul class="recent">${rec.length?rec.map(r=>`<li><span><span class="${esc(r.r)}">${r.r==='W'?'Win':r.r==='L'?'Loss':'Draw'}</span> vs ${esc(atU(r.o))}</span><span>${+r.a||0} – ${+r.b||0}</span></li>`).join(''):'<li><span class="small">No matches yet.</span></li>'}</ul>
+ ${acts?`<div class="acts">${acts}</div>`:''}`);
+}
+$('sheetBody').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==='close')return closeSheet();
+ if(a==='ch'){VS.onClose=null;closeSheet();return vsChallenge(id)}
+ if(a==='again')return vsAgain();
+ if(a==='accInv')return vsAnswer(id,true);
+ if(a==='decInv')return vsAnswer(id,false);
+ if(a==='rm'){b.disabled=true;try{await C.vs.removeFriend(id);closeSheet()}catch(err){b.disabled=false}}
+ if(a==='add'){b.disabled=true;try{await C.vs.addFriend(b.dataset.u,VS.p.username);b.outerHTML='<span class="small">Request sent</span>'}catch(err){b.outerHTML=`<span class="small">${esc(err.message)}</span>`}}
+});
+
+// Direct challenge: send an invite and wait up to 60 s for an answer.
+async function vsChallenge(id){
+ if(!VS.p||VS.m||VS.stopSearch)return;
+ const p=VS.fp[id]||await C.vs.profile(id).catch(()=>null),name=p?.username||'player';
+ let mid;
+ try{mid=await C.vs.invite(id,{[ME.uid]:VS.p.username,[id]:name})}catch(e){return sheet('<h3>Couldn\'t send</h3><p class="small">Check your connection and try again.</p>')}
+ let left=60,over=false,un=()=>{};
+ const tmr=setInterval(()=>{left--;const el=$('invLeft');if(el)el.textContent=left+' s';if(left<=0)done('none')},1000);
+ function done(why){
+  if(over)return;over=true;clearInterval(tmr);un();
+  if(why==='live'){VS.onClose=null;$('sheet').hidden=true;return vsPlay(mid)}
+  C.vs.cancelInvite(mid);
+  if(why==='cancel')return;
+  sheet(`<h3>${why==='declined'?esc(atU(name))+' declined':'No answer'}</h3><p class="small">${why==='declined'?'Maybe next time.':esc(atU(name))+' didn\'t answer in time. They need Tickmath open to see your challenge.'}</p><div class="acts"><button type="button" class="btn" data-act="close">OK</button></div>`);
+ }
+ sheet(`<h3>Challenge sent</h3><p>Waiting for ${esc(atU(name))} to accept… <b id="invLeft">60 s</b></p><p class="small">They need Tickmath open to see it.</p><div class="acts"><button type="button" class="btn line" data-act="close">Cancel</button></div>`,()=>done('cancel'));
+ un=C.vs.watchMatch(mid,d=>{if(!d)return;if(d.status==='live')done('live');else if(d.status==='declined')done('declined')},()=>{});
+}
+// Incoming challenge pop-up (never interrupts a drill; shown when it ends).
+function vsShowInvite(){
+ if(!ME||VS.m||VS.cd||B.classList.contains('playing')||!$('sheet').hidden)return;
+ const now=Date.now(),inv=VS.inv.find(i=>!VS.seenInv.has(i.id)&&(i.created&&now-i.created<120000));
+ if(!inv)return;
+ VS.seenInv.add(inv.id);VS.invShown=inv.id;
+ const from=inv.names?.[inv.from];
+ sheet(`<h3>${esc(atU(from))} challenges you</h3><p>60-second 1v1 on the same problems. Highest score wins.</p><div class="acts"><button type="button" class="btn" data-act="accInv" data-id="${inv.id}">Accept</button><button type="button" class="btn line" data-act="decInv" data-id="${inv.id}">Decline</button></div>`,()=>{C.vs.answer(inv.id,false).catch(()=>{})});
+}
+async function vsAnswer(id,yes){
+ VS.onClose=null;VS.invShown=null;$('sheet').hidden=true;
+ try{await C.vs.answer(id,yes)}catch(e){return sheet('<h3>Challenge expired</h3><p class="small">It was cancelled before you answered.</p><div class="acts"><button type="button" class="btn" data-act="close">OK</button></div>')}
+ if(yes)vsPlay(id);else vsShowInvite();
+}
+
+// Matchmaking.
+function vsFind(){
+ if(!VS.p||VS.stopSearch||VS.m)return;
+ const t0=Date.now();$('vsFindMsg').textContent='';
+ VS.stopSearch=C.vs.search({username:VS.p.username,trophies:VS.p.trophies??1000},
+  mid=>{VS.stopSearch=null;vsStopSearch();vsPlay(mid)},
+  ()=>{vsStopSearch();$('vsFindMsg').textContent='Couldn\'t search. Check your connection.'});
+ clearInterval(VS.searchT);
+ VS.searchT=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);$('vsSearchT').textContent=s+' s'+(s>=40?' · Few players are searching right now. Try challenging a friend.':'')},1000);
+ $('vsSearchT').textContent='0 s';drawVs();
+}
+function vsStopSearch(){if(VS.stopSearch){VS.stopSearch();VS.stopSearch=null}clearInterval(VS.searchT);drawVs()}
+
+// The match itself: same seed for both players, live scores through the match document.
+function vsPlay(mid){
+ if(VS.m)return;
+ const m=VS.m={id:mid,opp:null,oppName:'',d:null,started:false,ended:false,done:false,mine:0,last:0,pending:null};
+ sheet('<h3>Get ready</h3><p class="small">Connecting to the match…</p>',vsLeave);
+ m.un=C.vs.watchMatch(mid,d=>{
+  if(!d)return;
+  if(m.done){m.d=d;if(d.fin?.[m.opp])vsLate(m);return}
+  if(VS.m!==m)return;
+  m.d=d;if(!m.opp){m.opp=d.players.find(x=>x!==ME.uid);m.oppName=d.names?.[m.opp]||'player'}
+  $('vbOppS').textContent=d.s?.[m.opp]||0;vsBars();
+  if(!m.started&&d.status==='live'){m.started=true;vsCountdown()}
+  // Opponent left: you win straight away.
+  if(m.started&&!m.ended&&d.fin?.[m.opp]==='quit'){if(VS.cd){clearInterval(VS.cd);VS.cd=null;return vsEnd(null,false)}if(G&&G.vs){G.over=true;return vsEnd(G,false)}}
+  if(m.ended)vsMaybeResult();
+ },()=>{});
+}
+function vsLeave(){const m=VS.m;if(!m||m.started)return;m.un&&m.un();VS.m=null}
+function vsCountdown(){
+ const m=VS.m;VS.onClose=null;$('sheet').hidden=true;
+ if(G&&!G.over){G.over=true;G=null}
+ B.classList.remove('finished');
+ if(location.hash!=='#play')location.hash='#play';
+ B.classList.add('playing');scrollTo(0,0);
+ $('vsBar').hidden=false;$('vbOpp').textContent=atU(m.oppName);$('vbMeS').textContent='0';vsBars();
+ $('gLabel').textContent='vs '+atU(m.oppName);$('gScore').textContent='0';$('gTime').textContent=m.d.dur;$('gBar').style.width='100%';$('gStreak').textContent='';$('gHint').textContent='Get ready';
+ const el=$('gProb');let n=3;el.classList.remove('long');el.textContent=n;ansEl.value='';
+ clearInterval(VS.cd);
+ VS.cd=setInterval(()=>{n--;if(n>0){el.textContent=n;return}clearInterval(VS.cd);VS.cd=null;
+  const s=clone(PRESETS.classic);
+  start({key:'vs',label:'vs '+atU(m.oppName),dur:m.d.dur,mode:'auto',seed:m.d.seed,gen:()=>genArith(s),vs:true})},1000);
+}
+function vsBars(){const m=VS.m;if(!m)return;const a=m.mine,b=m.d?.s?.[m.opp]||0,mx=Math.max(10,a,b);$('vbMeBar').style.width=a/mx*100+'%';$('vbOppBar').style.width=b/mx*100+'%'}
+function vsPush(){
+ const m=VS.m;if(!m||!G)return;m.mine=G.score;$('vbMeS').textContent=m.mine;vsBars();
+ if(m.pending)return;
+ m.pending=setTimeout(()=>{m.pending=null;m.last=Date.now();C.vs.score(m.id,m.mine).catch(()=>{})},Math.max(0,700-(Date.now()-m.last)));
+}
+function vsEnd(g,forfeit){
+ const m=VS.m;G=null;B.classList.remove('playing');$('vsBar').hidden=true;
+ if(!m||m.ended)return;
+ m.ended=true;m.forfeit=forfeit;if(g)m.mine=g.score;clearTimeout(m.pending);
+ C.vs.score(m.id,m.mine,forfeit?'quit':true).catch(()=>{});
+ location.hash='#vs';
+ sheet(`<h3>${forfeit?'You left the match':'Time!'}</h3><p>You scored <b>${m.mine}</b>. Waiting for ${esc(atU(m.oppName))} to finish…</p>`);
+ m.wait=setTimeout(()=>vsMaybeResult(true),9000);
+ vsMaybeResult(forfeit);
+}
+function vsOutcome(m){
+ const d=m.d,of=d?.fin?.[m.opp],a=m.mine,b=d?.s?.[m.opp]||0;
+ const r=m.forfeit?'L':of==='quit'?'W':a>b?'W':a<b?'L':'D';
+ const ranked=d?.kind==='ranked';
+ return {a,b,r,of,ranked,delta:ranked?(r==='W'?30:r==='L'?-20:0):0};
+}
+// Records a result on the profile; when a late final score changes it, undoes the earlier one first.
+function vsApply(m,o,prev){
+ const p=VS.p||{},n=k=>(p[k]||0)+(o.r===k.toUpperCase()?1:0)-(prev&&prev.r===k.toUpperCase()?1:0);
+ const recent=[...(p.recent||[])];if(prev)recent.pop();
+ recent.push({o:m.oppName,a:o.a,b:o.b,r:o.r,k:o.ranked?'r':'f',at:Date.now()});
+ const upd={trophies:Math.max(0,(p.trophies??1000)+o.delta-(prev?prev.delta:0)),w:n('w'),l:n('l'),d:n('d'),recent:recent.slice(-10)};
+ const ob=officialBest();if(ob!=null)upd.best=ob;
+ VS.p={...p,...upd};C.vs.saveResult(upd).catch(()=>{});
+}
+function vsShowResult(m,o){
+ VS.resId=m.id;
+ sheet(`<div class="vsRes ${o.r.toLowerCase()}">${o.r==='W'?'You win':o.r==='L'?'You lose':'Draw'}</div>
+ <div class="vsScore"><span>You ${o.a}</span><span class="small">vs</span><span>${esc(atU(m.oppName))} ${o.b}</span></div>
+ <p class="small">${m.forfeit?'Leaving counts as a loss. ':o.of==='quit'?esc(atU(m.oppName))+' left the match. ':!o.of?esc(atU(m.oppName))+' hasn\'t finished yet; this updates if their final score comes in. ':''}${o.ranked?(o.delta>0?'+':'')+o.delta+' trophies, now '+(VS.p.trophies)+'.':'Friend match: trophies unchanged.'}</p>
+ <div class="acts"><button type="button" class="btn" data-act="again">${o.ranked?'Play again':'Rematch'}</button><button type="button" class="btn line" data-act="close">Done</button></div>`,()=>{VS.resId=null});
+ drawVs();
+}
+function vsMaybeResult(force){
+ const m=VS.m;if(!m||!m.ended||m.done)return;
+ const o=vsOutcome(m);
+ if(!o.of&&!force)return;
+ m.done=true;clearTimeout(m.wait);VS.m=null;VS.last={kind:m.d?.kind,opp:m.opp};
+ vsApply(m,o,null);m.o=o;
+ if(o.of||m.forfeit){if(m.un)m.un()}
+ else m.late=setTimeout(()=>{if(m.un)m.un()},60000);
+ vsShowResult(m,o);
+}
+// Opponent's final score arrived after we already showed a result.
+function vsLate(m){
+ if(m.fixed)return;m.fixed=true;clearTimeout(m.late);if(m.un)m.un();
+ const o=vsOutcome(m);
+ if(o.r===m.o.r&&o.b===m.o.b)return;
+ vsApply(m,o,m.o);m.o=o;
+ if(VS.resId===m.id&&!$('sheet').hidden)vsShowResult(m,o);else drawVs();
+}
+function vsAgain(){const l=VS.last;VS.onClose=null;closeSheet();if(!l)return;if(l.kind==='ranked')vsFind();else vsChallenge(l.opp)}
+
 window.QF={ready(api){if(!api.configured)return;C=api;drawAcct();api.onUser(onUser)}};
 function dayStreak(){
  const days=new Set(runs.map(r=>{const d=new Date(r.at);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}));
@@ -1105,13 +1449,13 @@ try{navigator.storage?.persist?.()}catch(e){}
 function initCloud(){}
 
 /* ---------- routing ---------- */
-const VIEWS=['play','learn','prep','stats','ranks'];
+const VIEWS=['play','vs','learn','prep','stats','ranks'];
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'play';
  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v!=='play'){if(G&&!G.over)quit();B.classList.remove('finished')}
- if(v==='stats')drawStats();if(v==='learn')drawLessons();if(v==='ranks'){drawBoard();drawLB()}if(v==='prep'){drawTracks();drawQs()}
+ if(v==='vs')drawVs(true);if(v==='stats')drawStats();if(v==='learn')drawLessons();if(v==='ranks'){drawBoard();drawLB()}if(v==='prep'){drawTracks();drawQs()}
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 drawOps();route();initCloud();
