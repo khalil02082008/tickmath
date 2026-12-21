@@ -1,10 +1,10 @@
 // Offline support: the app shell is cached on install; fonts are cached the first time they load.
-// Bump VERSION whenever index.html changes so phones pick up the new version.
-const VERSION = 'qf-v5';
+// Own files are fetched network-first, so updates show up on the next open; bump VERSION to refresh the offline copy.
+const VERSION = 'qf-v6';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fx.js', 'cloud.js', 'firebase-config.js'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -17,15 +17,23 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // Pages: try the network first so updates arrive, fall back to the cache offline.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(res => {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => {
       const copy = res.clone();
       caches.open(VERSION).then(c => c.put('index.html', copy));
       return res;
     }).catch(() => caches.match('index.html')));
     return;
   }
-  // Own files, Google Fonts and the versioned Firebase library: cache first. (Database calls are never cached.)
-  if (url.origin === location.origin || url.host.endsWith('fonts.googleapis.com') || url.host.endsWith('fonts.gstatic.com') || url.href.startsWith('https://www.gstatic.com/firebasejs/')) {
+  // The app's own files: always ask the server first (so updates show up straight away), use the saved copy offline.
+  if (url.origin === location.origin) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
+  // Google Fonts and the versioned Firebase library never change: cache first.
+  if (url.host.endsWith('fonts.googleapis.com') || url.host.endsWith('fonts.gstatic.com') || url.href.startsWith('https://www.gstatic.com/firebasejs/')) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
       if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
       return res;
