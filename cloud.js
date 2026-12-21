@@ -70,6 +70,17 @@ async function boot() {
     },
     async reset(email) { try { await A.sendPasswordResetEmail(auth, email); } catch (e) { fail(e); } },
     async out() { await A.signOut(auth); },
+    // Erase the account: private data, leaderboard entries, then the login itself.
+    async deleteAccount(dailyDays) {
+      const id = uid();
+      try {
+        await Promise.all([F.deleteDoc(userDoc()), F.deleteDoc(boardDoc()), ...dailyDays.map(d => F.deleteDoc(F.doc(db, 'daily', d, 'scores', id)).catch(() => { }))]);
+        await A.deleteUser(auth.currentUser);
+      } catch (e) {
+        if (e.code === 'auth/requires-recent-login') { const x = new Error('For security, sign out, sign back in, then delete your account straight away.'); x.code = e.code; throw x; }
+        fail(e);
+      }
+    },
     async setName(name) {
       const n = String(name).trim().slice(0, 24); if (!n) throw new Error('Enter a name.');
       await A.updateProfile(auth.currentUser, { displayName: n });

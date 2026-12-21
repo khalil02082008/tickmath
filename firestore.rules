@@ -23,6 +23,7 @@ service cloud.firestore {
       allow create, update: if isMe(uid) && okName()
         && okScore('classic') && okScore('quant') && okScore('ib')
         && okScore('warm') && okScore('test') && okScore('hard');
+      allow delete: if isMe(uid);
     }
 
     // Daily challenge: your first run of the day counts and can't be overwritten.
@@ -31,6 +32,7 @@ service cloud.firestore {
       allow create: if isMe(uid) && okName()
         && request.resource.data.score is int
         && request.resource.data.score >= 0 && request.resource.data.score <= 300;
+      allow delete: if isMe(uid);
     }
   }
 }
