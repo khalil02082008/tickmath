@@ -233,6 +233,8 @@ body.finished .term.done{display:grid}
 /* daily strip */
 .strip{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .strip h3{font-size:19px}
+.dSave{border:1px solid var(--tLine);border-radius:12px;padding:12px 14px;margin:-6px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.dSave p{margin:0;color:var(--tMute);font-size:14px;flex:1 1 220px}
 .dCard{margin:0 0 18px}
 .dSq{display:grid;grid-template-columns:repeat(6,auto);justify-content:start;gap:5px;font-size:28px;line-height:1.05;margin:4px 0 8px}
 .dSq i{font-style:normal}
@@ -476,8 +478,8 @@ body.authOn{overflow:hidden}
   <div class="band stagewrap"><div class="wrap">
     <div class="setup">
       <div class="hero">
-        <h1>Mental math, at interview speed.</h1>
-        <p>Answer as many problems as you can before time runs out. One point per correct answer, nothing for a wrong one. The next problem appears the moment you get it right.</p>
+        <h1>Fast enough for a trading floor?</h1>
+        <p>Take the 2-minute mental math test, the kind banks and trading firms use to screen candidates. See where you stand, then train your weak spots. No sign-up needed.</p>
         <div class="row"><button class="btn big" id="start">Start drill</button><button class="btn line" id="dailyBtn">Daily challenge</button><button class="btn line" id="weakBtn" hidden>Weak spots</button></div>
         <div class="modes" id="presets" role="group" aria-label="Mode"></div>
         <div class="mini">
@@ -516,6 +518,7 @@ body.authOn{overflow:hidden}
         <div class="score" id="dScore">0</div>
         <div class="tier"><span id="dTier"></span><span class="tag" id="dPB" hidden>Personal best</span><span class="tag" id="dRank" hidden>Rank up</span></div>
         <p id="dNext" style="color:var(--tMute);margin:6px 0 20px"></p>
+        <div class="dSave" id="dSave" hidden><p>Create a free account to keep this score and get on the leaderboard.</p><button type="button" class="btn line" id="dSaveBtn">Save this score</button></div>
         <div class="row">
           <button class="btn big" id="again">Go again</button>
           <button class="btn line" id="copy">Copy score</button>
@@ -1261,6 +1264,7 @@ function drawMini(){
  $('tierBars').innerHTML=RANKS.map((r,i)=>`<div class="${ob!=null&&ob>=r[0]?'on':''}${ot===r?' cur':''}" style="--rk:${r[3]}"><b>${r[1]}</b><span class="small">${RANKS[i+1]?r[0]+'–'+(RANKS[i+1][0]-1):r[0]+'+'}</span></div>`).join('');
  const d=runs.find(r=>r.key==='daily:'+today());
  $('weakBtn').hidden=wkStats().length<3;
+ $('start').textContent=!runs.length&&presetOf(S)==='classic'?tx('Take the 2-minute test'):tx('Start drill');
  const ds=DS[today()];$('dailyShare').hidden=!ds;$('dailyBtn2').className=ds?'btn line':'btn';$('dailySq').hidden=!ds;if(ds)$('dailySq').innerHTML=ds.b.map(SQ).slice(0,6).join('')+'<br>'+ds.b.map(SQ).slice(6).join('');
  $('dailyInfo').textContent=d?tx("You scored {n} today. Reruns are practice and don't change the board.",{n:d.score})+' '+nextDaily():'Same 120 seconds of Classic problems for everyone today. Your first run counts on the board.';
 }
@@ -1349,7 +1353,8 @@ function finish(){
  const rate=g.score*60/g.dur,t=tierOf(g.score*120/g.dur),ni=TIERS.indexOf(t)+1;
  $('dLabel').textContent=tl(g.label)+' · '+g.dur+'s'+(g.daily&&!firstDaily?' · '+tx('practice rerun'):'');
  $('dScore').textContent=g.score;$('dTier').innerHTML=badge(t);
- $('dNext').textContent=ni<TIERS.length?tx('{n} more for {r}',{n:Math.max(1,Math.ceil(TIERS[ni][0]*g.dur/120)-g.score),r:tx(TIERS[ni][1])}):'Top tier.';
+ $('dNext').textContent=tx(t[2])+' · '+(ni<TIERS.length?tx('{n} more for {r}',{n:Math.max(1,Math.ceil(TIERS[ni][0]*g.dur/120)-g.score),r:tx(TIERS[ni][1])}):tx('Top tier.'));
+ $('dSave').hidden=!(C&&!ME);
  const isPB=prevBest==null?g.score>0:g.score>prevBest;$('dPB').hidden=!isPB;$('dRank').hidden=!rUp;if(rUp)$('dRank').textContent=tx('New rank: {r}',{r:tx(tierOf(newOB)[1])});
  $('dRate').textContent=rate.toFixed(1);
  $('dAvg').textContent=okLog.length?(okLog.reduce((s,x)=>s+x.ms,0)/okLog.length/1000).toFixed(2):'–';
@@ -1503,7 +1508,8 @@ function weakDrill(){
  const gen=()=>{let k;if(rnd()<.75){let x=rnd()*tot;k=pool[pool.length-1].k;for(const r of pool){x-=r.w;if(x<=0){k=r.k;break}}}else k=pick(rows).k;return{op:skOp(k),k,...skGen(k)}};
  location.hash='#play';start({key:'weak',label:'Weak spots',dur:60,mode:'auto',gen});
 }
-$('wkGo').addEventListener('click',weakDrill);$('weakBtn').addEventListener('click',weakDrill);
+$('wkGo').addEventListener('click',weakDrill);
+$('dSaveBtn').addEventListener('click',()=>showAuth(true));$('weakBtn').addEventListener('click',weakDrill);
 $('dWeak').addEventListener('click',e=>{if(e.target.id==='dWeakGo')weakDrill()});
 
 /* ---------- records (local) ---------- */
@@ -1566,7 +1572,6 @@ async function onUser(u){
  const was=ME&&ME.uid;ME=u;drawAcct();
  if(u){LS.set('qf.entered','account');if(!$('auth').hidden&&!$('authMain').hidden)hideAuth();
   if(was!==u.uid){try{mergeCloud(await C.load());await C.push({runs:runs.slice(-1500),solved},bests())}catch(e){}drawMini();if(location.hash==='#ranks')drawBoard()}}
- else if(!LS.get('qf.entered',null))showAuth(true);
  if(location.hash==='#ranks')drawLB();
  vsUser(u);
 }

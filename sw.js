@@ -1,6 +1,6 @@
 // Offline support: the app shell is cached on install; fonts are cached the first time they load.
 // Own files are fetched network-first, so updates show up on the next open; bump VERSION to refresh the offline copy.
-const VERSION = 'tm-v17';
+const VERSION = 'tm-v18';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'cloud.js', 'firebase-config.js', 'privacy.html'];
 
 self.addEventListener('install', e => {
