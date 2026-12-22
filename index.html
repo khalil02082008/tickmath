@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Tickmath">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="Free mental math drill for trading, quant and finance interviews. Timed arithmetic practice like Zetamac, with ranks, a daily challenge, a global leaderboard, speed shortcuts and 74 interview questions.">
+<meta name="description" content="Free mental math drill for trading, quant and finance interviews. Timed arithmetic practice like Zetamac, with ranks, a daily challenge, a global leaderboard, speed shortcuts and 170 interview questions.">
 <link rel="canonical" href="https://khalil02082008.github.io/tickmath/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -266,40 +266,40 @@ body.finished .term.done{display:grid}
 .board .sc{font:600 20px/1 "Inter Tight",sans-serif}
 .empty{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--mute)}
 /* interview */
-.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
-@media(max-width:1000px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.tracks{grid-template-columns:minmax(0,1fr)}}
-.track{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.track h3{font-size:18px}
-.track ul{margin:0;padding-left:18px;font-size:15px}
-.track .meter{height:6px;background:var(--surf);border-radius:3px;overflow:hidden}
-.track .meter i{display:block;height:100%;background:var(--acc)}
-.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:14px}
-@media(max-width:700px){.plan{grid-template-columns:minmax(0,1fr)}}
-.plan div{padding:14px 16px 14px 0}
-.plan b{display:block;font-weight:600}
-.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:6px 0 16px}
-.filters label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
-.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
-.q .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute)}
-.q .meta span{background:var(--surf);border-radius:99px;padding:2px 10px}
-.q .meta .ok{background:var(--acc);color:var(--accInk)}
-.q p.text{margin:0;font-weight:500}
-.q form{display:flex;gap:8px}
-.q input{flex:1;font-size:16px;padding:0 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.q .fb{font-size:14px;min-height:1.3em;margin:0}
-.q .fb.good{color:var(--acc);font-weight:600}.q .fb.bad{color:var(--bad)}
-.q .choices{display:grid;gap:6px}
-.q .choices button{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;color:var(--ink)}
-.q .choices button.right{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.q .choices button.wrong{border-color:var(--bad)}
-.q details{font-size:15px}
-.q details summary{cursor:pointer;color:var(--acc);font-weight:500;min-height:32px;display:flex;align-items:center}
-.q .sol{background:var(--surf);border-radius:10px;padding:12px 14px;margin-top:6px}
-.mock{border:1px solid var(--ink);border-radius:16px;padding:clamp(16px,3vw,28px);margin-bottom:28px}
-.mock .q{border:0;padding:0}
-.mock .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:var(--mute);font-size:14px}
-.mock .top b{color:var(--ink);font:600 22px/1 "Inter Tight",sans-serif}
+/* interview */
+#v-prep .term{display:none}
+#v-prep[data-st=play] .ivPlay,#v-prep[data-st=done] .ivDone{display:block}
+#v-prep:not([data-st=setup]) .ivSetup{display:none}
+.ivSetup h1{font-size:clamp(34px,5.4vw,52px)}
+.ivLede{max-width:36em;color:rgba(255,255,255,.78);margin:14px 0 4px}
+.ivModes{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.ivLen{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 22px;color:rgba(255,255,255,.78);font-size:14px}
+.ivLen .seg button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.18);min-width:52px}
+.ivLen .seg button[aria-pressed=true]{background:var(--lemon);color:#0f1230}
+.ivMeta{display:flex;justify-content:space-between;gap:10px;color:var(--tMute);font-size:14px;margin-top:22px}
+.ivQ{font:600 clamp(21px,3.2vw,30px)/1.35 "Inter Tight",sans-serif;margin:14px 0 22px;max-width:38em;color:var(--tInk)}
+.ivForm{display:flex;flex-wrap:wrap;gap:10px}
+.ivForm input{flex:1 1 220px;min-width:0;font:600 26px/1 "Inter Tight",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--tInk);caret-color:var(--lemon)}
+.ivForm input:disabled{opacity:.6}
+.ivCh{display:grid;gap:8px;max-width:38em}
+.ivCh button{text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;min-height:52px;color:#fff;font-size:16px}
+.ivCh button.right{border-color:var(--lemon);box-shadow:inset 0 0 0 1px var(--lemon)}
+.ivCh button.wrong{border-color:#ff8f8f;box-shadow:inset 0 0 0 1px #ff8f8f}
+.ivCh button:disabled{cursor:default}
+.ivOpen{color:var(--tMute);margin:0}
+.ivFb{min-height:1.4em;font-weight:600;margin:16px 0 0;font-size:17px}
+.ivFb.good{color:var(--lemon)}.ivFb.bad{color:#ff9a9a}
+.ivSol{background:rgba(255,255,255,.07);border-radius:12px;padding:14px 16px;margin-top:10px;max-width:46em;line-height:1.55}
+.ivSol b{display:block;margin-bottom:4px}
+.ivBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ivDone .score{margin:8px 0}
+.ivRev{margin-top:32px;border-top:1px solid rgba(255,255,255,.18)}
+.ivRev h3{font-size:18px;margin:18px 0 6px}
+.ivRev details{border-bottom:1px solid rgba(255,255,255,.12)}
+.ivRev summary::-webkit-details-marker{display:none}
+.ivRev summary{list-style:none;line-height:1.4;cursor:pointer;padding:12px 0;min-height:48px;display:flex;align-items:center;gap:10px}
+.ivRev summary i{font-style:normal;color:#ff9a9a;flex:none}
+.ivRev .ivSol{margin:0 0 14px}
 footer{padding-block:24px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer p{margin:0 0 6px;max-width:60em}
 .faq{max-width:760px;border-top:1px solid var(--line)}
@@ -391,7 +391,7 @@ body.authOn{overflow:hidden}
 .board li.top1 .pos{color:#c99a00}.board li.top2 .pos{color:#8a8fa3}.board li.top3 .pos{color:#b06a35}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Tickmath","url":"https://khalil02082008.github.io/tickmath/","description":"Free mental math drill for trading, quant and finance interviews. Timed arithmetic practice like Zetamac, with ranks, a daily challenge, a global leaderboard, speed shortcuts and 74 interview questions.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser, iPhone, Android)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://khalil02082008.github.io/tickmath/og-image.png","keywords":"mental math, mental math drill, math drill, arithmetic game, Zetamac alternative, trading interview, quant interview, finance interview"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Tickmath?","acceptedAnswer":{"@type":"Answer","text":"Tickmath is a free mental math drill. You get a stream of arithmetic problems and answer as many as you can before the timer runs out, with one point for each correct answer. It works in any browser and installs on your phone like an app."}},{"@type":"Question","name":"Is Tickmath a Zetamac alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes. The classic 120-second mode uses the same kind of addition, subtraction, multiplication and division problems as the Zetamac arithmetic game, and adds ranks, a daily challenge, a global leaderboard, progress charts and finance-specific modes. Tickmath is independent and not affiliated with Zetamac."}},{"@type":"Question","name":"What is a good score on a mental math test?","acceptedAnswer":{"@type":"Answer","text":"On the classic 120-second drill, around 20 to 30 is a typical first score, 40 or more is strong for banking interviews, and 60 or more is the level many trading and quant firms look for. Tickmath shows your rank from Beginner to Legend."}},{"@type":"Question","name":"Which interviews use mental math tests?","acceptedAnswer":{"@type":"Answer","text":"Trading firms, market makers, quant funds and many investment banks use timed arithmetic tests and quick mental math questions in their interviews. Tickmath also has quant trading and banking modes, an 8-minute test mode and interview questions on probability, estimation and accounting."}},{"@type":"Question","name":"Is Tickmath free?","acceptedAnswer":{"@type":"Answer","text":"Yes, completely free. You can play without an account, or sign in with Google or email to save your scores on every device and appear on the leaderboard."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Tickmath","url":"https://khalil02082008.github.io/tickmath/","description":"Free mental math drill for trading, quant and finance interviews. Timed arithmetic practice like Zetamac, with ranks, a daily challenge, a global leaderboard, speed shortcuts and 170 interview questions.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser, iPhone, Android)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://khalil02082008.github.io/tickmath/og-image.png","keywords":"mental math, mental math drill, math drill, arithmetic game, Zetamac alternative, trading interview, quant interview, finance interview"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Tickmath?","acceptedAnswer":{"@type":"Answer","text":"Tickmath is a free mental math drill. You get a stream of arithmetic problems and answer as many as you can before the timer runs out, with one point for each correct answer. It works in any browser and installs on your phone like an app."}},{"@type":"Question","name":"Is Tickmath a Zetamac alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes. The classic 120-second mode uses the same kind of addition, subtraction, multiplication and division problems as the Zetamac arithmetic game, and adds ranks, a daily challenge, a global leaderboard, progress charts and finance-specific modes. Tickmath is independent and not affiliated with Zetamac."}},{"@type":"Question","name":"What is a good score on a mental math test?","acceptedAnswer":{"@type":"Answer","text":"On the classic 120-second drill, around 20 to 30 is a typical first score, 40 or more is strong for banking interviews, and 60 or more is the level many trading and quant firms look for. Tickmath shows your rank from Beginner to Legend."}},{"@type":"Question","name":"Which interviews use mental math tests?","acceptedAnswer":{"@type":"Answer","text":"Trading firms, market makers, quant funds and many investment banks use timed arithmetic tests and quick mental math questions in their interviews. Tickmath also has quant trading and banking modes, an 8-minute test mode and interview questions on probability, estimation and accounting."}},{"@type":"Question","name":"Is Tickmath free?","acceptedAnswer":{"@type":"Answer","text":"Yes, completely free. You can play without an account, or sign in with Google or email to save your scores on every device and appear on the leaderboard."}}]}]}
 </script>
 </head>
 <body>
@@ -415,7 +415,7 @@ body.authOn{overflow:hidden}
   <div id="authMain">
    <h2 id="authH">Get interview-fast at mental math.</h2>
    <p class="authSub" id="authSub">Free for every student breaking into quant and finance.</p>
-   <ul class="authPerks" id="authPerks"><li>Your scores saved on every device</li><li>Global and daily leaderboards</li><li>74 real interview questions with solutions</li></ul>
+   <ul class="authPerks" id="authPerks"><li>Your scores saved on every device</li><li>Global and daily leaderboards</li><li>170 real interview questions with solutions</li></ul>
    <div class="authCard">
     <button type="button" class="gbtn" id="gSign"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
     <div class="or">or with email</div>
@@ -581,30 +581,37 @@ body.authOn{overflow:hidden}
 </section>
 
 <!-- INTERVIEW -->
-<section class="view" id="v-prep">
-  <div class="band"><div class="wrap">
-    <h2 class="sec">Interview prep</h2>
-    <p class="lede">What each path actually tests, and the questions to practise. Solve questions to fill the readiness bars.</p>
-    <div class="tracks" id="tracks"></div>
-    <h3 style="margin-top:32px;font-size:19px">A daily routine that works</h3>
-    <div class="plan">
-      <div><b>10 minutes of speed</b><span class="small">Daily challenge, then one run in your target mode. Speed compounds; consistency beats long sessions.</span></div>
-      <div><b>One shortcut</b><span class="small">Drill the lesson that matches your slowest type on the Progress page until its score stops rising.</span></div>
-      <div><b>Three questions, out loud</b><span class="small">Interviewers grade your reasoning. Say each step before you check the solution.</span></div>
+<section class="view" id="v-prep" data-st="setup">
+  <div class="band stagewrap"><div class="wrap">
+    <div class="ivSetup">
+      <h1>Real interview questions.</h1>
+      <p class="ivLede">The questions trading firms, quant funds and banks actually ask. Pick a topic, answer one question at a time, and see the full solution straight after.</p>
+      <div class="modes ivModes" id="ivModes" role="group" aria-label="Topic"></div>
+      <div class="ivLen"><span>Questions per round</span><div class="seg" id="ivLen" role="group" aria-label="Questions per round"></div></div>
+      <div class="row"><button class="btn big" id="ivStart">Start</button></div>
+      <div class="mini">
+        <div><b id="ivBest">–</b><span>Best in this topic</span></div>
+        <div><b id="ivLast">–</b><span>Last round</span></div>
+        <div><b id="ivSolved">–</b><span>Questions solved</span></div>
+      </div>
     </div>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <div id="mockBox"></div>
-    <h2 class="sec" style="font-size:28px">Question bank</h2>
-    <div class="filters">
-      <label>Topic<select id="fCat"></select></label>
-      <label>Path<select id="fTrack"><option value="all">All paths</option><option value="quant">Quant and trading</option><option value="ib">Banking and PE</option></select></label>
-      <label>Difficulty<select id="fLvl"><option value="0">Any</option><option value="1">Warm-up</option><option value="2">Standard</option><option value="3">Hard</option></select></label>
-      <label>Show<select id="fDone"><option value="all">All</option><option value="todo">Unsolved</option><option value="done">Solved</option></select></label>
-      <button class="btn" id="mockStart">Start mock interview</button>
+    <div class="term ivPlay" id="ivPlay">
+      <div class="hud"><span><button type="button" id="ivQuit" class="qbtn" aria-label="End round">✕</button> <span id="ivLabel"></span></span><span><b id="ivNum">1</b> / <span id="ivOf">10</span></span><span>Score <b id="ivScore">0</b></span></div>
+      <div class="bar"><i id="ivBar"></i></div>
+      <div class="ivMeta"><span id="ivTopic"></span><span id="ivClock">0:00</span></div>
+      <p class="ivQ" id="ivQ"></p>
+      <div id="ivA"></div>
+      <p class="ivFb" id="ivFb" aria-live="polite"></p>
+      <div class="ivSol" id="ivSol" hidden></div>
+      <div class="ivBtns" id="ivBtns"></div>
     </div>
-    <p class="small" id="qCount"></p>
-    <div class="qs" id="qs"></div>
+    <div class="term ivDone" id="ivDone">
+      <div id="ivDLabel" style="color:var(--tMute)"></div>
+      <div class="score" id="ivDScore">0</div>
+      <p id="ivDMsg" style="color:var(--tMute);margin:6px 0 20px"></p>
+      <div class="row"><button class="btn big" id="ivAgain">Go again</button><button class="btn line" id="ivBack">Change topic</button></div>
+      <div id="ivRev"></div>
+    </div>
   </div></div>
 </section>
 
@@ -801,7 +808,7 @@ $('lessons').addEventListener('click',e=>{const b=e.target.closest('[data-l]');i
 
 /* ---------- interview question bank ---------- */
 // type: num (answer a, optional range [lo,hi] or tol), mc (choices, a = index), open (self-check)
-const QC=['Probability and EV','Brain teasers','Estimation','Market making','Sequences','Accounting and valuation','LBO and returns'];
+const QC=['Probability and EV','Brain teasers','Estimation','Market making','Sequences','Accounting and valuation','LBO and returns','Markets and options','Quick math'];
 const Q=[
  {id:'p1',c:0,t:'quant',l:1,q:'What is the expected value of one roll of a fair six-sided die?',a:3.5,s:'(1+2+3+4+5+6) ÷ 6 = 21 ÷ 6 = 3.5.'},
  {id:'p2',c:0,t:'quant',l:2,q:'You roll a die and are paid its face value in dollars. After seeing the first roll you may roll once more, but then must take the second result. What is the game worth?',a:4.25,h:'Reroll only when the first roll is below the value of a fresh roll.',s:'A reroll is worth 3.5, so keep 4, 5 or 6 and reroll 1, 2 or 3. Value = (4+5+6)/6 + (3/6) × 3.5 = 2.5 + 1.75 = 4.25.'},
@@ -876,12 +883,103 @@ const Q=[
  {id:'l5',c:6,t:'ib',l:3,q:'Buy at 8x EBITDA of 50 with 50% debt. In year 5 EBITDA is 75, exit at 8x, and debt has been paid down to 100. Equity multiple?',a:2.5,s:'Entry EV 400, debt 200, equity 200. Exit EV 600, less 100 debt = 500. 500 ÷ 200 = 2.5x.'},
  {id:'l6',c:6,t:'ib',l:3,q:'In the deal above (2.5x over 5 years), what is the approximate IRR, in %?',a:20,range:[19,21.5],s:'2.5^(1/5) ≈ 1.20 → about 20%. Memorise: 2x/5y ≈ 15%, 2.5x/5y ≈ 20%, 3x/5y ≈ 25%.'},
  {id:'l7',c:6,t:'ib',l:1,q:'Net debt 300, EBITDA 100. Leverage, in turns of EBITDA?',a:3,s:'300 ÷ 100 = 3.0x.'},
- {id:'l8',c:6,t:'ib',l:2,type:'mc',q:'Holding everything else equal, which raises an LBO\'s IRR?',ch:['Lower purchase multiple','Less debt','Longer holding period with the same exit equity','Lower EBITDA growth'],a:0,s:'Paying less raises returns. More leverage, faster growth, a higher exit multiple and earlier exits also tend to raise IRR.'}];
-const TRACKS=[
- {k:'qt',n:'Quant trading',d:'Market makers and prop shops.',items:['Arithmetic speed under a clock (long timed tests are common)','Probability and expected value','Market making and betting games','Number sequences'],cats:[0,3,4],drill:'quant'},
- {k:'qr',n:'Quant research',d:'Researcher and quant developer roles.',items:['Probability, conditional probability, expectations','Brain teasers and proofs out loud','Estimation and order of magnitude','Coding and statistics (practise elsewhere)'],cats:[0,1,2],drill:'quant'},
- {k:'ib',n:'Banking and PE',d:'Investment banking, PE, corporate finance.',items:['Accounting: walking the three statements','EV vs equity value, multiples, DCF basics','LBO returns and IRR rules of thumb','Fast percentages and growth math'],cats:[5,6],drill:'ib'},
- {k:'st',n:'Sales and trading',d:'Desk roles in banks.',items:['Quick mental math and percentages','Estimation and market sense','Brain teasers','Pitching a trade idea (practise out loud)'],cats:[1,2,4],drill:'classic'}];
+ {id:'l8',c:6,t:'ib',l:2,type:'mc',q:'Holding everything else equal, which raises an LBO\'s IRR?',ch:['Lower purchase multiple','Less debt','Longer holding period with the same exit equity','Lower EBITDA growth'],a:0,s:'Paying less raises returns. More leverage, faster growth, a higher exit multiple and earlier exits also tend to raise IRR.'},
+ {id:"p17",c:0,t:"quant",l:1,q:"You flip a fair coin until the first heads. What is the expected number of flips?",a:2,s:"Geometric with p = 1/2, so the mean is 1/p = 2."},
+ {id:"p18",c:0,t:"quant",l:2,q:"Expected number of fair coin flips until you see heads followed immediately by tails (HT)?",a:4,h:"First wait for an H, then wait for a T.",s:"Waiting for the first H takes 2 flips on average. After that, any H keeps you in place and the first T finishes, so 2 more. Total 4. (HH takes 6, because a T sends you back to the start.)"},
+ {id:"p19",c:0,t:"both",l:1,q:"You roll two fair dice. What is the probability the sum is 7?",a:1/6,s:"Six of the 36 outcomes sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). 6/36 = 1/6."},
+ {id:"p20",c:0,t:"quant",l:1,q:"What is the probability of exactly 2 heads in 4 fair coin flips?",a:3/8,s:"C(4,2) ÷ 2⁴ = 6 ÷ 16 = 3/8."},
+ {id:"p21",c:0,t:"both",l:1,q:"You draw one card from a standard deck. What is the probability it is a heart or a king?",a:4/13,s:"13 hearts + 4 kings − 1 king of hearts counted twice = 16. 16/52 = 4/13."},
+ {id:"p22",c:0,t:"quant",l:1,q:"A drawer has 4 black and 4 white socks. You take two at random. Probability they match?",a:3/7,s:"Matching pairs: C(4,2) + C(4,2) = 12. All pairs: C(8,2) = 28. 12/28 = 3/7."},
+ {id:"p23",c:0,t:"quant",l:1,q:"You roll two fair dice. What is the probability their product is even?",a:.75,s:"The product is odd only if both are odd: ½ × ½ = ¼. So even is 1 − ¼ = 3/4."},
+ {id:"p24",c:0,t:"quant",l:2,q:"What is the variance of the number of heads in 100 fair coin flips?",a:25,s:"Binomial variance is np(1 − p) = 100 × ½ × ½ = 25 (standard deviation 5)."},
+ {id:"p25",c:0,t:"quant",l:2,q:"1% of people have a disease. A test is 99% accurate for both sick and healthy people. You test positive. What is the probability you are sick?",a:.5,h:"Picture 10,000 people.",s:"Of 10,000 people, 100 are sick and 99 of them test positive. Of the 9,900 healthy, 1% (99) also test positive. So 99 of 198 positives are sick: 50%."},
+ {id:"p26",c:0,t:"quant",l:2,q:"You roll two dice and are paid the lower of the two. What is the expected payout?",a:91/36,s:"Min + max = sum of the two dice, which averages 7. E[max] = 161/36, so E[min] = 7 − 161/36 = 91/36 ≈ 2.53."},
+ {id:"p27",c:0,t:"quant",l:2,q:"A six-chamber revolver has two bullets in adjacent chambers. The cylinder is spun and the first pull is empty. If you pull again without spinning, what is your chance of surviving?",a:.75,s:"Bullets in chambers 1 and 2. The empty chamber you just hit is 3, 4, 5 or 6, each equally likely. The next chamber is 4, 5, 6 or 1, so only 6 → 1 is a bullet. Survival 3/4, better than spinning again (4/6)."},
+ {id:"p28",c:0,t:"quant",l:2,q:"You roll a die until you get a 6. What is the expected sum of all the rolls, including the 6?",a:21,s:"You expect 6 rolls. The rolls before the 6 are 1 to 5, averaging 3, and there are 5 of them on average: 15. Add the final 6: 21."},
+ {id:"p29",c:0,t:"quant",l:3,q:"Three points are chosen at random on a circle. What is the probability the triangle they form contains the centre?",a:.25,s:"The triangle misses the centre exactly when all three points lie in some half circle, which happens with probability 3/4. So it contains the centre with probability 1/4."},
+ {id:"p30",c:0,t:"quant",l:2,q:"A and B take turns flipping a fair coin, A first. The first to flip heads wins. What is the probability A wins?",a:2/3,s:"P = ½ + ¼P (A wins now, or both miss and the game restarts). So ¾P = ½ and P = 2/3."},
+ {id:"p31",c:0,t:"quant",l:2,q:"You roll two dice and are told the sum is 8. What is the probability that one of them is a 6?",a:.4,s:"Sums of 8: (2,6), (3,5), (4,4), (5,3), (6,2). Two of the five contain a 6: 2/5."},
+ {id:"p32",c:0,t:"quant",l:2,q:"You roll a die, then flip as many fair coins as the number shown. What is the expected number of heads?",a:1.75,s:"Expected number of coins is 3.5, each gives ½ a head on average: 3.5 × ½ = 1.75."},
+ {id:"b16",c:1,t:"both",l:1,q:"If 5 machines take 5 minutes to make 5 widgets, how many minutes do 100 machines take to make 100 widgets?",a:5,s:"Each machine makes one widget in 5 minutes. 100 machines make 100 widgets in the same 5 minutes."},
+ {id:"b17",c:1,t:"both",l:1,q:"A clock takes 5 seconds to strike 6 o'clock. How many seconds does it take to strike 12 o'clock?",a:11,s:"Six strikes have 5 gaps, so each gap is 1 second. Twelve strikes have 11 gaps: 11 seconds."},
+ {id:"b18",c:1,t:"both",l:1,q:"A father is 4 times as old as his son. In 20 years he will be twice as old. How old is the son now?",a:10,s:"Son x, father 4x. 4x + 20 = 2(x + 20), so 2x = 20 and x = 10."},
+ {id:"b19",c:1,t:"both",l:1,q:"What is the sum of all odd numbers from 1 to 99?",a:2500,s:"The first n odd numbers add up to n². There are 50 of them: 50² = 2500."},
+ {id:"b20",c:1,t:"both",l:1,q:"You drive 60 km at 30 km/h, then 60 km at 60 km/h. What is your average speed in km/h?",a:40,s:"Total distance 120 km, total time 2 + 1 = 3 hours. 120 ÷ 3 = 40 km/h, not the 45 people guess."},
+ {id:"b21",c:1,t:"quant",l:2,q:"What is the smallest number above 1 that leaves a remainder of 1 when divided by 2, 3, 4, 5 and 6?",a:61,s:"It must be 1 more than a multiple of lcm(2, 3, 4, 5, 6) = 60. So 61."},
+ {id:"b22",c:1,t:"quant",l:2,q:"How many times does the digit 1 appear when you write all the numbers from 1 to 100?",a:21,s:"Units place: 1, 11, 21, …, 91 → 10. Tens place: 10 to 19 → 10. Plus the 1 in 100. Total 21."},
+ {id:"b23",c:1,t:"quant",l:3,q:"You have two eggs and a 100-floor building. What is the smallest number of drops that always finds the highest safe floor?",a:14,h:"If you start at floor n, next go up n − 1 floors, then n − 2…",s:"With k drops you can cover k + (k − 1) + … + 1 = k(k + 1)/2 floors. The smallest k with k(k + 1)/2 ≥ 100 is 14 (105 floors)."},
+ {id:"b24",c:1,t:"quant",l:2,q:"How many rectangles of any size are on an 8 × 8 chessboard?",a:1296,s:"Pick 2 of the 9 vertical lines and 2 of the 9 horizontal lines: C(9,2)² = 36² = 1296."},
+ {id:"b25",c:1,t:"quant",l:3,q:"12 identical-looking balls, one is heavier or lighter (you don't know which). What is the minimum number of balance weighings to find it and say whether it is heavy or light?",a:3,s:"Weigh 4 vs 4, then use the result to split the suspects 3-3-2 style. Each weighing has 3 outcomes; 3 weighings give 27 outcomes, enough for the 24 cases. Two weighings (9 outcomes) are not."},
+ {id:"b26",c:1,t:"both",l:2,type:"open",q:"You have a 3-litre jug and a 5-litre jug. How do you measure exactly 4 litres?",s:"Fill the 5, pour into the 3 (2 left in the 5). Empty the 3, pour the 2 into it. Fill the 5 again and top up the 3 (it takes 1). 4 litres remain in the 5."},
+ {id:"b27",c:1,t:"both",l:1,type:"open",q:"How do you cut a round cake into 8 equal pieces with only 3 straight cuts?",s:"Two cuts crossing at right angles through the centre make 4 pieces. The third cut is horizontal, through the middle of the cake's height, doubling it to 8."},
+ {id:"b28",c:1,t:"quant",l:2,q:"How many ways can you arrange the letters of the word LEVEL?",a:30,s:"5 letters with L twice and E twice: 5! ÷ (2! × 2!) = 120 ÷ 4 = 30."},
+ {id:"s9",c:4,t:"both",l:1,q:"Next: 1, 3, 6, 10, 15, …",a:21,s:"Triangular numbers: add 2, 3, 4, 5, then 6."},
+ {id:"s10",c:4,t:"both",l:1,q:"Next: 0, 1, 3, 7, 15, …",a:31,s:"Double and add 1 (each is 2ⁿ − 1)."},
+ {id:"s11",c:4,t:"both",l:1,q:"Next: 1, 2, 4, 7, 11, 16, …",a:22,s:"Differences 1, 2, 3, 4, 5, then 6."},
+ {id:"s12",c:4,t:"both",l:2,q:"Next: 2, 5, 10, 17, 26, …",a:37,s:"n² + 1: 6² + 1 = 37."},
+ {id:"s13",c:4,t:"quant",l:3,q:"Next: 1, 4, 27, 256, …",a:3125,s:"nⁿ: 1¹, 2², 3³, 4⁴, then 5⁵ = 3125."},
+ {id:"e10",c:2,t:"both",l:1,q:"Estimate how many hairs are on a human head.",a:100000,range:[40000,300000],s:"A scalp is roughly 600 cm² with about 150–200 hairs per cm²: around 100,000. Commonly quoted figures are 90,000 to 150,000."},
+ {id:"e11",c:2,t:"both",l:2,q:"Estimate how many tennis balls fit in a room 5 m × 4 m × 3 m.",a:245000,range:[100000,700000],s:"Room 60 m³ = 60 million cm³. A tennis ball is about 6.7 cm across, so a cube around it is ~300 cm³; with better packing ~245 cm³ each. 60,000,000 ÷ 245 ≈ 245,000."},
+ {id:"e12",c:2,t:"both",l:1,q:"Estimate how many litres of water a person drinks in a lifetime.",a:55000,range:[20000,150000],s:"About 2 litres a day × 365 ≈ 730 a year × 75 years ≈ 55,000 litres."},
+ {id:"e13",c:2,t:"quant",l:1,q:"Estimate the square root of 50 to two decimals.",a:7.07,range:[7.05,7.09],s:"7² = 49. Add 1 ÷ (2 × 7) ≈ 0.07: about 7.07."},
+ {id:"e14",c:2,t:"quant",l:2,q:"Estimate 1.05¹⁰ to two decimals.",a:1.63,range:[1.6,1.66],s:"Rule of 72 says 5% doubles in ~14 years, so 10 years is a bit over 1.6. Exactly 1.629."},
+ {id:"e15",c:2,t:"quant",l:1,q:"What is the natural log of 2, to two decimals?",a:.693,range:[.68,.70],s:"ln 2 ≈ 0.693. It is why the rule of 70/72 works: doubling time ≈ 0.693 ÷ rate."},
+ {id:"m7",c:3,t:"quant",l:2,q:"I flip a fair coin until it lands tails and pay you $1 for every heads before that. Fair price?",a:1,s:"Expected flips until tails is 2, one of which is the tails, so expected heads is 1. Fair price $1."},
+ {id:"m8",c:3,t:"quant",l:1,q:"What is the fair value of the sum of three fair dice?",a:10.5,s:"Expectations add: 3 × 3.5 = 10.5. A first market might be 10 at 11."},
+ {id:"m9",c:3,t:"quant",l:1,q:"A bet wins $10 with probability 30% and loses $5 otherwise. Expected value in dollars? (Use − for a loss.)",a:-.5,s:"0.3 × 10 − 0.7 × 5 = 3 − 3.5 = −0.5. Don't take it."},
+ {id:"m10",c:3,t:"quant",l:2,q:"I roll a die and pay you the higher of the roll and 3. Fair price?",a:4,s:"Rolls 1, 2, 3 pay 3; 4, 5, 6 pay themselves. (3 + 3 + 3 + 4 + 5 + 6) ÷ 6 = 24 ÷ 6 = 4."},
+ {id:"m11",c:3,t:"quant",l:2,q:"An even-money bet wins 60% of the time. What percentage of your bankroll does the Kelly criterion bet?",a:20,s:"For even money, Kelly = p − q = 0.6 − 0.4 = 20%."},
+ {id:"m12",c:3,t:"quant",l:2,type:"open",q:"Make me a market on the number of countries in Africa. I buy at your offer. What now?",s:"If you're unsure, quote wide around your guess, e.g. 45 at 60. Being lifted suggests the true number is higher than your offer, or the buyer knows more: move up and widen, e.g. 52 at 62. The answer is 54. Interviewers grade a sensible width and how you update, not knowing the fact."},
+ {id:"a13",c:5,t:"ib",l:1,q:"Depreciation rises by $10 and the tax rate is 25%. By how much does net income change? (Use − for a decrease.)",a:-7.5,s:"Pre-tax income falls by 10, taxes fall by 2.5, so net income falls by 7.5."},
+ {id:"a14",c:5,t:"ib",l:1,q:"A company raises $100 of new debt. Ignoring interest, by how much does cash change?",a:100,s:"Cash flow from financing +100, cash +100. On the balance sheet, cash and debt both go up 100."},
+ {id:"a15",c:5,t:"ib",l:1,q:"Accounts receivable rise by $30. Ignoring tax, how does cash change? (Use − for a decrease.)",a:-30,s:"Sales were booked but not collected yet. An increase in receivables uses cash: −30."},
+ {id:"a16",c:5,t:"ib",l:1,q:"Accounts payable rise by $15. Ignoring tax, how does cash change? (Use − for a decrease.)",a:15,s:"You owe suppliers more and haven't paid yet, which keeps cash: +15."},
+ {id:"a17",c:5,t:"ib",l:1,q:"A company pays a $20 dividend. By how much does net income change?",a:0,s:"Dividends are not an expense. Net income is unchanged; cash and retained earnings each fall by 20."},
+ {id:"a18",c:5,t:"ib",l:2,type:"mc",q:"Which valuation method usually gives the highest value?",ch:["Precedent transactions","Comparable companies","52-week trading range","Book value"],a:0,s:"Precedent transactions include a control premium paid by acquirers, so they tend to come out highest. A DCF can be anywhere depending on assumptions."},
+ {id:"a19",c:5,t:"ib",l:1,type:"mc",q:"The discount rate (WACC) in a DCF goes up. The company's value:",ch:["Goes down","Goes up","Stays the same","Depends on revenue"],a:0,s:"Future cash flows are discounted more heavily, so the present value falls."},
+ {id:"a20",c:5,t:"ib",l:2,q:"Using CAPM: risk-free rate 4%, beta 1.5, market risk premium 6%. Cost of equity, in %?",a:13,s:"4% + 1.5 × 6% = 4% + 9% = 13%."},
+ {id:"a21",c:5,t:"ib",l:2,q:"WACC: 60% equity at a 10% cost, 40% debt at 5% before tax, 25% tax rate. WACC in %?",a:7.5,s:"After-tax debt cost 5% × 0.75 = 3.75%. 0.6 × 10% + 0.4 × 3.75% = 6% + 1.5% = 7.5%."},
+ {id:"a22",c:5,t:"ib",l:2,q:"Final-year free cash flow is 100, growing 2% forever, WACC 8%. Terminal value (Gordon growth)?",a:1700,s:"Next year's cash flow 102 ÷ (8% − 2%) = 102 ÷ 0.06 = 1,700."},
+ {id:"a23",c:5,t:"ib",l:1,q:"Enterprise value is 1,000, net debt 300, and there are 50 shares. Share price?",a:14,s:"Equity value = 1,000 − 300 = 700. 700 ÷ 50 = 14."},
+ {id:"a24",c:5,t:"ib",l:1,q:"A company trades at 8x EBITDA, EBITDA is 50, net debt 100. Equity value?",a:300,s:"EV = 8 × 50 = 400. Equity = 400 − 100 = 300."},
+ {id:"a25",c:5,t:"ib",l:1,q:"EPS is $4 and the stock trades at a P/E of 15. Share price?",a:60,s:"Price = P/E × EPS = 15 × 4 = 60."},
+ {id:"a26",c:5,t:"ib",l:2,type:"mc",q:"Which multiple is consistent (numerator and denominator belong together)?",ch:["EV / EBITDA","EV / Net income","Equity value / EBITDA","Equity value / EBIT"],a:0,s:"EBITDA is available to all capital providers, so it pairs with enterprise value. Net income belongs to shareholders only, so it pairs with equity value (P/E)."},
+ {id:"a27",c:5,t:"ib",l:2,type:"mc",q:"Goodwill appears on the balance sheet when:",ch:["An acquirer pays more than the fair value of the target's net identifiable assets","A company's share price rises","A company builds a strong brand internally","Revenue grows faster than costs"],a:0,s:"Goodwill is the excess of the purchase price over the fair value of net identifiable assets in an acquisition. Internally built brands are not recorded."},
+ {id:"a28",c:5,t:"ib",l:2,type:"open",q:"Walk me through a DCF.",s:"Project free cash flow for about 5–10 years (EBIT × (1 − tax) + D&A − capex − change in working capital). Estimate a terminal value with a growth rate or an exit multiple. Discount both to today at the WACC. The sum is enterprise value; subtract net debt to get equity value, divide by diluted shares for a price per share."},
+ {id:"a29",c:5,t:"ib",l:2,type:"open",q:"How are the three financial statements linked?",s:"Net income from the income statement is the top line of the cash flow statement. Non-cash items and working capital changes adjust it to operating cash flow; add investing and financing for the change in cash. Ending cash goes to the balance sheet, and net income (less dividends) flows into retained earnings, so the balance sheet still balances."},
+ {id:"l9",c:6,t:"ib",l:2,q:"Approximate IRR of 3x your money in 3 years, in %?",a:44,range:[42,46],s:"3^(1/3) ≈ 1.44 → about 44% a year."},
+ {id:"l10",c:6,t:"ib",l:2,q:"Approximate IRR of 1.5x your money in 3 years, in %?",a:14.5,range:[13.5,15.5],s:"1.5^(1/3) ≈ 1.145 → about 14–15% a year."},
+ {id:"l11",c:6,t:"ib",l:2,q:"Buy at 10x EBITDA of 100 with 50% debt. EBITDA is flat, you exit at 10x after paying down 200 of debt. Money multiple?",a:1.4,s:"Entry EV 1,000, debt 500, equity 500. Exit EV 1,000, debt 300, equity 700. 700 ÷ 500 = 1.4x. All of the return came from paying down debt."},
+ {id:"l12",c:6,t:"ib",l:2,q:"You put in 200 of equity and get back 600 after 5 years. Approximate IRR, in %?",a:24.6,range:[23.5,26],s:"3x in 5 years: 3^(1/5) ≈ 1.246 → about 25%."},
+ {id:"l13",c:6,t:"ib",l:1,q:"A company has 500 of debt at 8% interest and a 25% tax rate. After-tax interest cost per year?",a:30,s:"Interest 500 × 8% = 40. It is tax deductible, so 40 × (1 − 25%) = 30."},
+ {id:"l14",c:6,t:"ib",l:1,type:"mc",q:"Which company makes the best LBO candidate?",ch:["Stable cash flows, low capex, little existing debt","Fast-growing start-up with no profits","Cyclical miner with heavy capex","Company with a lot of debt already"],a:0,s:"An LBO is paid for with debt, so the target needs steady, predictable cash to pay it down: stable cash flow, low capex needs and room to borrow."},
+ {id:"l15",c:6,t:"ib",l:2,type:"open",q:"Walk me through a basic LBO.",s:"A sponsor buys a company using mostly debt plus some equity. Set the purchase price and the debt/equity split. Project cash flows and use free cash flow to pay down debt. At exit (usually 3–7 years) sell at a multiple of EBITDA, subtract remaining debt to get equity, and compare to the equity put in: money multiple and IRR. Returns come from EBITDA growth, multiple expansion and debt paydown."},
+ {id:"o1",c:7,t:"quant",l:2,q:"Same stock, same expiry, strike 100, interest rates zero. Stock is at 105, the call is 10. What is the put worth?",a:5,s:"Put-call parity: C − P = S − K. 10 − P = 105 − 100, so P = 5."},
+ {id:"o2",c:7,t:"both",l:1,type:"mc",q:"Volatility rises. What happens to the price of a put option?",ch:["It rises","It falls","No change","It depends on the strike"],a:0,s:"More volatility means a bigger chance of a big move in your favour, while losses are capped at the premium. Both calls and puts gain."},
+ {id:"o3",c:7,t:"both",l:1,q:"A bond with a 5% coupon trades exactly at par. What is its yield, in %?",a:5,s:"At par, yield equals the coupon: 5%."},
+ {id:"o4",c:7,t:"both",l:1,type:"mc",q:"Interest rates rise. What happens to existing bond prices?",ch:["They fall","They rise","No change","Only short bonds fall"],a:0,s:"New bonds pay more, so old bonds with lower coupons must fall in price until their yield matches."},
+ {id:"o5",c:7,t:"both",l:2,q:"A bond has a duration of 7. Yields rise by 1%. Approximate % change in price? (Use − for a fall.)",a:-7,s:"Price change ≈ −duration × change in yield = −7 × 1% = −7%."},
+ {id:"o6",c:7,t:"both",l:2,q:"You buy $5,000 of stock with $2,500 of your own money and $2,500 borrowed. The stock rises 20%. Return on your money, in %? (Ignore interest.)",a:40,s:"Gain 20% × 5,000 = 1,000 on 2,500 of equity = 40%. Leverage doubles the return (and the loss)."},
+ {id:"o7",c:7,t:"quant",l:1,q:"Stock at 100, no dividends, interest 5% a year. What is the 1-year forward price (simple interest)?",a:105,s:"Forward = spot × (1 + r) = 100 × 1.05 = 105. Otherwise you could buy the stock with borrowed money and sell the forward for a free profit."},
+ {id:"o8",c:7,t:"both",l:1,q:"EUR/USD is 1.10 (one euro buys 1.10 dollars). How many euros do you get for $550?",a:500,s:"550 ÷ 1.10 = 500 euros."},
+ {id:"o9",c:7,t:"quant",l:2,q:"A stock's annual volatility is 16%. Roughly what is its daily volatility, in %? (About 256 trading days.)",a:1,s:"Volatility scales with the square root of time: 16% ÷ √256 = 16% ÷ 16 = 1%."},
+ {id:"o10",c:7,t:"quant",l:1,type:"mc",q:"The delta of an at-the-money call option is roughly:",ch:["0.5","0","1","−0.5"],a:0,s:"At the money there is about an even chance of finishing in the money, and the call moves about half as much as the stock."},
+ {id:"o11",c:7,t:"both",l:1,q:"You buy a call with strike 100 for $4. At expiry the stock is at 110. Your profit per share?",a:6,s:"Payoff 110 − 100 = 10, minus the 4 you paid = 6."},
+ {id:"o12",c:7,t:"both",l:1,q:"You buy a put with strike 50 for $3. Below what stock price at expiry do you make money?",a:47,s:"Break-even = strike − premium = 50 − 3 = 47."},
+ {id:"k1",c:8,t:"both",l:1,q:"What is 15% of 840?",a:126,s:"10% is 84, 5% is 42: 84 + 42 = 126."},
+ {id:"k2",c:8,t:"both",l:1,q:"What is 17 × 23?",a:391,s:"Both are 3 from 20: 20² − 3² = 400 − 9 = 391."},
+ {id:"k3",c:8,t:"both",l:1,q:"What is 7/8 as a percentage?",a:87.5,s:"1/8 = 12.5%, so 7/8 = 100% − 12.5% = 87.5%."},
+ {id:"k4",c:8,t:"both",l:1,q:"A stock rises 20% and then falls 20%. Total change, in %? (Use − for a fall.)",a:-4,s:"1.2 × 0.8 = 0.96, a 4% loss. Ups and downs of the same size never cancel."},
+ {id:"k5",c:8,t:"both",l:1,q:"What is the square root of 1,764?",a:42,s:"40² = 1600 and 45² = 2025. It ends in 4, so the root ends in 2 or 8: 42² = 1764."},
+ {id:"k6",c:8,t:"both",l:1,q:"What is 0.15 × 0.4?",a:.06,s:"15 × 4 = 60, with three decimal places: 0.060."},
+ {id:"k7",c:8,t:"both",l:1,q:"What is 1/3 + 1/4, as a decimal?",a:7/12,s:"4/12 + 3/12 = 7/12 ≈ 0.583."},
+ {id:"k8",c:8,t:"quant",l:1,q:"What is 2^16?",a:65536,s:"2^10 = 1024, 2^6 = 64. 1024 × 64 = 65,536."},
+ {id:"k9",c:8,t:"both",l:1,q:"What is 88 × 12?",a:1056,s:"88 × 12 = 880 + 176 = 1,056."},
+ {id:"k10",c:8,t:"both",l:1,q:"What is 37²?",a:1369,s:"(40 − 3)² = 1600 − 240 + 9 = 1,369."},
+ {id:"k11",c:8,t:"both",l:1,q:"What is 3/16 as a decimal?",a:.1875,s:"1/16 = 0.0625, × 3 = 0.1875."},
+ {id:"k12",c:8,t:"both",l:2,q:"What is 125 × 48?",a:6000,s:"125 = 1000 ÷ 8, so 48 ÷ 8 × 1000 = 6,000."},
+ {id:"k13",c:8,t:"both",l:2,q:"A $80 item is discounted 25%, then the new price is raised 25%. Final price?",a:75,s:"80 × 0.75 = 60, then 60 × 1.25 = 75."},
+ {id:"k14",c:8,t:"both",l:2,q:"What is 4.5% of 3,200?",a:144,s:"1% is 32; 4.5 × 32 = 128 + 16 = 144."}];
 let solved=LS.get('qf.solved',{});
 const parseNum=s=>{s=String(s).trim().toLowerCase().replace(/[ $]/g,'');if(/^-?\d*,\d+%?$/.test(s)&&!/^-?\d{1,3},\d{3}%?$/.test(s))s=s.replace(',','.');s=s.replace(/,/g,'');if(!s)return NaN;let pct=false;if(s.endsWith('%')){pct=true;s=s.slice(0,-1)}
  let mul=1;const m=s.match(/(k|m|mn|b|bn|x)$/);if(m){mul={k:1e3,m:1e6,mn:1e6,b:1e9,bn:1e9,x:1}[m[1]];s=s.slice(0,-m[1].length)}
@@ -896,62 +994,81 @@ function checkQ(q,raw){
  if(q.c===2&&q.range&&q.a>=1e5&&ok(v*1e3))return true;
  return false;
 }
-function markSolved(id){if(solved[id])return;solved[id]=Date.now();LS.set('qf.solved',solved);cloudSolved(id);drawTracks()}
-function qCard(q,inMock){
- const lv=['','Warm-up','Standard','Hard'][q.l];
- let body='';
- if(q.type==='mc')body=`<div class="choices">${q.ch.map((c,i)=>`<button type="button" data-i="${i}">${esc(c)}</button>`).join('')}</div>`;
- else if(q.type==='open')body=`<p class="small" style="margin:0">Answer out loud, then compare with the model answer.</p>`;
- else body=`<form><input aria-label="Your answer" inputmode="decimal" placeholder="Your answer" autocomplete="off"><button class="btn">Check</button></form>`;
- return `<article class="card q" data-q="${q.id}"><div class="meta"><span>${QC[q.c]}</span><span>${lv}</span><span>${q.t==='ib'?'Banking':q.t==='quant'?'Quant':'All paths'}</span>${solved[q.id]?'<span class="ok">Solved</span>':''}</div><p class="text">${esc(q.q)}</p>${body}<p class="fb" aria-live="polite"></p>${q.h?`<details><summary>Hint</summary><div class="sol">${esc(q.h)}</div></details>`:''}<details class="soln"><summary>${q.type==='open'?'Model answer':'Solution'}</summary><div class="sol">${esc(q.s)}</div>${q.type==='open'?'<div class="row" style="margin-top:8px"><button class="btn line" data-self="1" type="button">I had it</button></div>':''}</details></article>`;
+function markSolved(id){if(solved[id])return;solved[id]=Date.now();LS.set('qf.solved',solved);cloudSolved(id)}
+/* interview rounds: one question at a time, like a drill */
+const IV_MODES=[
+ {k:'mix',n:'Mixed',d:'Every topic, shuffled',c:[0,1,2,3,4,5,6,7,8]},
+ {k:'quant',n:'Quant and trading',d:'Probability, betting games, teasers',c:[0,1,3,4]},
+ {k:'ib',n:'Banking and PE',d:'Accounting, valuation, LBOs',c:[5,6]},
+ {k:'mkt',n:'Markets',d:'Options, bonds, FX',c:[7]},
+ {k:'prob',n:'Probability',d:'Dice, cards, expected value',c:[0]},
+ {k:'bt',n:'Brain teasers',d:'Logic puzzles and sequences',c:[1,4]},
+ {k:'est',n:'Estimation',d:'Fermi questions, rough maths',c:[2]},
+ {k:'math',n:'Quick math',d:'Asked out loud in trading rounds',c:[8]}];
+const IV_LENS=[5,10,20];
+let IV={k:LS.get('qf.iv.k','mix'),n:LS.get('qf.iv.n',10)},ivRuns=LS.get('qf.iv',[]),IR=null,ivTimer=0;
+if(!IV_MODES.some(m=>m.k===IV.k))IV.k='mix';if(!IV_LENS.includes(IV.n))IV.n=10;
+const ivMode=()=>IV_MODES.find(m=>m.k===IV.k);
+const ivSt=st=>{$('v-prep').dataset.st=st;if(st!=='play')clearInterval(ivTimer)};
+function ivNice(q){if(q.type==='mc')return q.ch[q.a];if(q.type==='open')return '';const a=q.a,v=Number.isInteger(a)?a.toLocaleString('en-US'):String(+a.toPrecision(4));return (q.range?'about ':'')+v}
+function drawIv(){
+ if(IR)return;
+ $('ivModes').innerHTML=IV_MODES.map(m=>{const n=Q.filter(q=>m.c.includes(q.c)).length;return `<button type="button" data-k="${m.k}" aria-pressed="${m.k===IV.k}"><b>${m.n}</b><span>${m.d} · ${n} questions</span></button>`}).join('');
+ $('ivLen').innerHTML=IV_LENS.map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===IV.n}">${n}</button>`).join('');
+ const rs=ivRuns.filter(r=>r.k===IV.k),best=rs.reduce((b,r)=>!b||r.s/r.n>b.s/b.n?r:b,null),last=rs[rs.length-1];
+ $('ivBest').textContent=best?best.s+'/'+best.n:'–';$('ivLast').textContent=last?last.s+'/'+last.n:'–';
+ const pool=Q.filter(q=>ivMode().c.includes(q.c));$('ivSolved').textContent=pool.filter(q=>solved[q.id]).length+'/'+pool.length;
+ ivSt('setup');
 }
-function qHandle(root,onResult){
- root.addEventListener('submit',e=>{const card=e.target.closest('[data-q]');if(!card)return;e.preventDefault();const q=Q.find(x=>x.id===card.dataset.q),inp=card.querySelector('input'),fb=card.querySelector('.fb');
-  const r=checkQ(q,inp.value);
-  if(r===null){fb.className='fb bad';fb.textContent='Enter a number. Fractions like 1/3, percents and k, m, b work.';return}
-  if(r){fb.className='fb good';fb.textContent=q.range?'Within a sensible range. Check the solution for a clean approach.':'Correct.';markSolved(q.id);onResult&&onResult(q,true)}
-  else{fb.className='fb bad';fb.textContent='Not quite. Try again or open the hint.';onResult&&onResult(q,false)}});
- root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('[data-q]');if(!card)return;const q=Q.find(x=>x.id===card.dataset.q),fb=card.querySelector('.fb');
-  if(b.dataset.i!=null){const i=+b.dataset.i;card.querySelectorAll('.choices button').forEach((x,j)=>x.classList.toggle('right',j===q.a&&i===q.a));if(i===q.a){fb.className='fb good';fb.textContent='Correct.';markSolved(q.id);onResult&&onResult(q,true)}else{b.classList.add('wrong');fb.className='fb bad';fb.textContent='Not that one.';onResult&&onResult(q,false)}}
-  if(b.dataset.self){markSolved(q.id);fb.className='fb good';fb.textContent='Marked as solved.';onResult&&onResult(q,true)}});
+$('ivModes').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;IV.k=b.dataset.k;LS.set('qf.iv.k',IV.k);drawIv()});
+$('ivLen').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;IV.n=+b.dataset.n;LS.set('qf.iv.n',IV.n);drawIv()});
+function ivStart(){
+ const pool=Q.filter(q=>ivMode().c.includes(q.c)).map(q=>[Math.random()+(solved[q.id]?1:0),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ IR={qs:pool.slice(0,IV.n),i:0,right:0,miss:[],m:ivMode()};ivSt('play');ivShow();window.scrollTo(0,0);
 }
-function drawTracks(){
- $('tracks').innerHTML=TRACKS.map(t=>{const pool=Q.filter(q=>t.cats.includes(q.c)),n=pool.filter(q=>solved[q.id]).length,pc=Math.round(100*n/pool.length);
-  return `<div class="track"><h3>${t.n}</h3><span class="small">${t.d}</span><ul>${t.items.map(i=>`<li>${i}</li>`).join('')}</ul><div><div class="row" style="justify-content:space-between"><span class="small">Readiness</span><b>${pc}%</b></div><div class="meter"><i style="width:${pc}%"></i></div><span class="small">${n} of ${pool.length} questions solved</span></div><div class="row" style="margin-top:auto"><button class="btn" data-drill="${t.drill}">Speed drill</button><button class="btn line" data-tq="${t.cats.join(',')}">Questions</button></div></div>`}).join('');
+function ivShow(){
+ const q=IR.qs[IR.i],n=IR.qs.length;IR.ans=false;IR.t0=Date.now();
+ $('ivLabel').textContent=IR.m.n;$('ivNum').textContent=IR.i+1;$('ivOf').textContent=n;$('ivScore').textContent=IR.right;$('ivBar').style.width=(100*IR.i/n)+'%';
+ $('ivTopic').textContent=QC[q.c]+' · '+['','Warm-up','Standard','Hard'][q.l];$('ivQ').textContent=q.q;
+ $('ivA').innerHTML=q.type==='mc'?`<div class="ivCh">${q.ch.map((c,i)=>[Math.random(),i,c]).sort((a,b)=>a[0]-b[0]).map(([,i,c])=>`<button type="button" data-i="${i}">${esc(c)}</button>`).join('')}</div>`
+  :q.type==='open'?`<p class="ivOpen">Answer out loud as you would in the interview, then compare with the model answer.</p>`
+  :`<form class="ivForm" id="ivForm" autocomplete="off"><input id="ivIn" aria-label="Your answer" placeholder="Your answer" enterkeyhint="done" autocomplete="off"><button class="btn">Check</button></form>`;
+ $('ivFb').textContent='';$('ivFb').className='ivFb';$('ivSol').hidden=true;
+ $('ivBtns').innerHTML=(q.h?'<button type="button" class="btn line" data-a="hint">Hint</button>':'')+(q.type==='open'?'<button type="button" class="btn" data-a="reveal">Show model answer</button>':'<button type="button" class="btn line" data-a="skip">Show answer</button>');
+ const inp=$('ivIn');if(inp&&!B.classList.contains('touch'))inp.focus();
+ clearInterval(ivTimer);ivTimer=setInterval(()=>{const t=Math.floor((Date.now()-IR.t0)/1000);$('ivClock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')},500);$('ivClock').textContent='0:00';
 }
-$('tracks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.drill){S=clone(PRESETS[b.dataset.drill]);LS.set('qf.settings',S);drawOps();location.hash='#play'}
- if(b.dataset.tq){const c=b.dataset.tq.split(',');$('fCat').value=c.length===1?c[0]:'all';tqCats=c.map(Number);drawQs();$('fCat').scrollIntoView({block:'center'})}});
-let tqCats=null;
-$('fCat').innerHTML='<option value="all">All topics</option>'+QC.map((c,i)=>`<option value="${i}">${c}</option>`).join('');
-function drawQs(){
- const c=$('fCat').value,t=$('fTrack').value,l=+$('fLvl').value,d=$('fDone').value;
- const list=Q.filter(q=>(c==='all'?(!tqCats||tqCats.includes(q.c)):q.c===+c)&&(t==='all'||q.t===t||q.t==='both')&&(!l||q.l===l)&&(d==='all'||(d==='done')===!!solved[q.id]));
- $('qCount').textContent=`${list.length} questions · ${Object.keys(solved).filter(k=>Q.some(q=>q.id===k)).length} of ${Q.length} solved overall`;
- $('qs').innerHTML=list.map(q=>qCard(q)).join('')||'<div class="empty">Nothing matches these filters.</div>';
+function ivSol(q,head){const a=ivNice(q);$('ivSol').innerHTML=(head||a?`<b>${esc(head||('Answer: '+a))}</b>`:'')+esc(q.s);$('ivSol').hidden=false}
+function ivResult(ok,msg){
+ const q=IR.qs[IR.i];if(IR.ans)return;IR.ans=true;clearInterval(ivTimer);
+ if(ok){IR.right++;markSolved(q.id)}else IR.miss.push(q);
+ $('ivScore').textContent=IR.right;$('ivFb').className='ivFb '+(ok?'good':'bad');$('ivFb').textContent=msg;
+ const inp=$('ivIn');if(inp)inp.disabled=true;$('ivA').querySelectorAll('button').forEach(b=>b.disabled=true);
+ if(q.type!=='open')ivSol(q);
+ const last=IR.i+1>=IR.qs.length;$('ivBtns').innerHTML=`<button type="button" class="btn" data-a="next">${last?'See results':'Next question'}</button>`;$('ivBtns').querySelector('button').focus();
 }
-['fCat','fTrack','fLvl','fDone'].forEach(id=>$(id).addEventListener('change',()=>{tqCats=null;drawQs()}));
-qHandle($('qs'));
-/* mock interview */
-let M=null;
-$('mockStart').addEventListener('click',()=>{
- const t=$('fTrack').value;let pool=Q.filter(q=>t==='all'||q.t===t||q.t==='both');
- pool=pool.map(q=>[Math.random()+(solved[q.id]?1:0),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,5);
- M={qs:pool,i:0,right:0,t0:Date.now(),done:{}};drawMock();$('mockBox').scrollIntoView({block:'start'});
-});
-let mockTimer=0;
-function drawMock(){
- const box=$('mockBox');clearInterval(mockTimer);
- if(!M){box.innerHTML='';return}
- if(M.i>=M.qs.length){const mins=((Date.now()-M.t0)/60000).toFixed(1);
-  box.innerHTML=`<div class="mock"><div class="top"><span>Mock interview complete</span><span>${mins} min</span></div><h3 style="font-size:26px">${M.right} of ${M.qs.length} right first time</h3><p class="small">${M.right>=4?'Strong round. Try a harder path or difficulty next.':M.right>=2?'Solid. Read the solutions you missed and redo them tomorrow.':'Work through the solutions out loud, then try another round.'}</p><div class="row"><button class="btn" id="mAgain">Another round</button><button class="btn line" id="mClose">Close</button></div></div>`;
-  $('mAgain').onclick=()=>$('mockStart').click();$('mClose').onclick=()=>{M=null;drawMock()};return}
- const q=M.qs[M.i];
- box.innerHTML=`<div class="mock"><div class="top"><span>Question ${M.i+1} of ${M.qs.length} · think out loud</span><span><b id="mClock">2:00</b></span></div>${qCard(q,true)}<div class="row" style="margin-top:12px"><button class="btn line" id="mNext">${M.i+1<M.qs.length?'Next question':'Finish'}</button></div></div>`;
- const end=Date.now()+120000;mockTimer=setInterval(()=>{const l=Math.max(0,end-Date.now()),el=$('mClock');if(!el)return clearInterval(mockTimer);el.textContent=Math.floor(l/60000)+':'+String(Math.floor(l/1000)%60).padStart(2,'0');if(!l){el.textContent='Time';clearInterval(mockTimer)}},500);
- $('mNext').onclick=()=>{M.i++;drawMock()};
+$('ivA').addEventListener('submit',e=>{e.preventDefault();if(!IR||IR.ans)return;const q=IR.qs[IR.i],v=$('ivIn').value,r=checkQ(q,v);
+ if(r===null){$('ivFb').className='ivFb bad';$('ivFb').textContent='Type a number. 1/3, 25% and 2.5k all work.';return}
+ ivResult(r,r?(q.range?'Good estimate.':'Correct.'):'Not quite.')});
+$('ivA').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||!IR||IR.ans)return;const q=IR.qs[IR.i],i=+b.dataset.i;
+ b.classList.add(i===q.a?'right':'wrong');$('ivA').querySelector(`[data-i="${q.a}"]`).classList.add('right');ivResult(i===q.a,i===q.a?'Correct.':'Not that one.')});
+$('ivBtns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!IR)return;const q=IR.qs[IR.i],a=b.dataset.a;
+ if(a==='hint'){$('ivFb').className='ivFb';$('ivFb').textContent='Hint: '+q.h;b.remove();const inp=$('ivIn');if(inp)inp.focus()}
+ if(a==='skip')ivResult(false,'Here is how to solve it.');
+ if(a==='reveal'){clearInterval(ivTimer);ivSol(q,'Model answer');$('ivBtns').innerHTML='<button type="button" class="btn" data-a="got">I had it</button><button type="button" class="btn line" data-a="missed">I missed it</button>'}
+ if(a==='got')ivResult(true,'Nice.');
+ if(a==='missed')ivResult(false,'Read it once more, then try saying it out loud.');
+ if(a==='next'){IR.i++;if(IR.i<IR.qs.length){ivShow();window.scrollTo(0,0)}else ivFinish()}});
+function ivFinish(){
+ const n=IR.qs.length,r=IR.right,p=r/n;ivRuns.push({k:IR.m.k,n,s:r,at:Date.now()});LS.set('qf.iv',ivRuns.slice(-300));
+ $('ivDLabel').textContent=IR.m.n+' · '+n+' questions';$('ivDScore').textContent=r+'/'+n;
+ $('ivDMsg').textContent=p===1?'Perfect round. Try a harder topic or a longer round.':p>=.7?'Strong round. Go through the ones you missed below.':p>=.4?'Solid start. Read the solutions below and try again tomorrow.':'Read each solution below out loud, then go again.';
+ $('ivRev').innerHTML=IR.miss.length?`<h3>Review what you missed</h3>`+IR.miss.map(q=>{const a=ivNice(q);return `<details><summary><i>✕</i>${esc(q.q)}</summary><div class="ivSol">${a?`<b>Answer: ${esc(a)}</b>`:''}${esc(q.s)}</div></details>`}).join(''):'';
+ IR=null;ivSt('done');window.scrollTo(0,0);
 }
-qHandle($('mockBox'),(q,ok)=>{if(!M||M.done[q.id])return;M.done[q.id]=1;if(ok)M.right++});
+$('ivStart').onclick=ivStart;$('ivAgain').onclick=ivStart;$('ivBack').onclick=()=>{IR=null;drawIv()};
+$('ivQuit').onclick=()=>{IR=null;drawIv()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&IR&&location.hash==='#prep'){IR=null;drawIv()}});
 
 /* ---------- history ---------- */
 let runs=LS.get('qf.runs',[]);
@@ -1613,7 +1730,7 @@ function route(){
  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v!=='play'){if(G&&!G.over)quit();B.classList.remove('finished')}
- if(v==='vs')drawVs(true);if(v==='admin')drawAdmin(true);if(v==='stats')drawStats();if(v==='learn')drawLessons();if(v==='ranks'){drawBoard();drawLB()}if(v==='prep'){drawTracks();drawQs()}
+ if(v==='vs')drawVs(true);if(v==='admin')drawAdmin(true);if(v==='stats')drawStats();if(v==='learn')drawLessons();if(v==='ranks'){drawBoard();drawLB()}if(v==='prep')drawIv()
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 drawOps();route();initCloud();
