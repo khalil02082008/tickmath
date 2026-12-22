@@ -585,7 +585,7 @@ body.authOn{overflow:hidden}
   <div class="band stagewrap"><div class="wrap">
     <div class="ivSetup">
       <h1>Real interview questions.</h1>
-      <p class="ivLede">The questions trading firms, quant funds and banks actually ask. Pick a topic, answer one question at a time, and see the full solution straight after.</p>
+      <p class="ivLede">The questions trading firms, quant funds and banks actually ask. Pick a topic and answer one at a time, with the full solution straight after. Questions you get right don't come back; the ones you miss return a few rounds later.</p>
       <div class="modes ivModes" id="ivModes" role="group" aria-label="Topic"></div>
       <div class="ivLen"><span>Questions per round</span><div class="seg" id="ivLen" role="group" aria-label="Questions per round"></div></div>
       <div class="row"><button class="btn big" id="ivStart">Start</button></div>
@@ -995,6 +995,101 @@ function checkQ(q,raw){
  return false;
 }
 function markSolved(id){if(solved[id])return;solved[id]=Date.now();LS.set('qf.solved',solved);cloudSolved(id)}
+/* generated interview questions: endless variants with fresh numbers */
+const gi=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),gp=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>b?gcd(b,a%b):a,fr=(n,d)=>{const g=gcd(n,d);return d/g===1?String(n/g):`${n/g}/${d/g}`};
+const Cn=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+const N=x=>Number.isInteger(x)?x.toLocaleString('en-US'):String(+x.toFixed(4)),d2=x=>String(+x.toFixed(2)),d3=x=>String(+x.toFixed(3));
+const sgn=x=>x<0?'−'+N(-x):N(x);
+const GT=[
+ /* probability */
+ ['sum2',0,1,()=>{const k=gi(2,12),w=6-Math.abs(k-7);return{q:`You roll two fair dice. What is the probability the sum is ${k}?`,a:w/36,s:`${w} of the 36 equally likely outcomes sum to ${k}: ${fr(w,36)} ≈ ${d3(w/36)}.`}}],
+ ['six',0,1,()=>{const n=gi(2,5),p=1-(5/6)**n;return{q:`What is the probability of at least one six in ${n} rolls of a fair die?`,a:p,s:`Take the complement: 1 − (5/6)^${n} = 1 − ${5**n}/${6**n} = ${fr(6**n-5**n,6**n)} ≈ ${d3(p)}.`}}],
+ ['balls',0,1,()=>{const r=gi(2,7),b=gi(2,7),t=r+b,p=r*(r-1)/(t*(t-1));return{q:`A bag holds ${r} red and ${b} blue balls. You draw two without replacement. What is the probability both are red?`,a:p,s:`${r}/${t} × ${r-1}/${t-1} = ${fr(r*(r-1),t*(t-1))} ≈ ${d3(p)}.`}}],
+ ['match',0,2,()=>{const r=gi(2,6),b=gi(2,6),t=r+b,w=r*(r-1)/2+b*(b-1)/2,all=t*(t-1)/2;return{q:`A drawer has ${r} black and ${b} white socks. You take two at random. What is the probability they match?`,a:w/all,s:`Matching pairs: C(${r},2) + C(${b},2) = ${w}. All pairs: C(${t},2) = ${all}. ${fr(w,all)} ≈ ${d3(w/all)}.`}}],
+ ['kheads',0,1,()=>{const n=gi(3,7),k=gi(1,n-1),w=Cn(n,k);return{q:`What is the probability of exactly ${k} heads in ${n} fair coin flips?`,a:w/2**n,s:`C(${n},${k}) ÷ 2^${n} = ${w} ÷ ${2**n} = ${fr(w,2**n)} ≈ ${d3(w/2**n)}.`}}],
+ ['wait',0,1,()=>{const m=gi(2,6),p=7-m;return{q:`You roll a fair die until you get ${m===6?'a 6':m+' or higher'}. What is the expected number of rolls?`,a:6/p,s:`Each roll succeeds with probability ${fr(p,6)}, so the expected wait is 1/p = ${fr(6,p)}${6%p?' ≈ '+d2(6/p):''}.`}}],
+ ['cards',0,1,()=>{const[k,w]=gp([[13,'hearts'],[26,'red'],[12,'picture cards (J, Q, K)'],[4,'aces'],[8,'aces or kings']]),p=k*(k-1)/2652;return{q:`Two cards are drawn from a standard 52-card deck without replacement. What is the probability both are ${w}?`,a:p,s:`${k}/52 × ${k-1}/51 = ${fr(k*(k-1),2652)} ≈ ${d3(p)}.`}}],
+ ['bayes',0,2,()=>{const p=gp([1,2,5,10,20]),se=gp([80,90,95,99]),f=gp([1,5,10,20]),tp=p*se/100,fp=(100-p)*f/100,a=tp/(tp+fp);return{q:`${p}% of people have a condition. A test catches ${se}% of people who have it, and wrongly flags ${f}% of people who don't. You test positive. What is the probability you have it?`,a,h:'Picture 100 people.',s:`Out of 100 people: ${p} have it and ${d2(tp)} of them test positive. ${100-p} don't, and ${d2(fp)} of them test positive. ${d2(tp)} ÷ (${d2(tp)} + ${d2(fp)}) ≈ ${d3(a)}.`}}],
+ ['bias',0,2,()=>{const p=gp([.3,.4,.6,.7,.8]),a=3*p*p*(1-p);return{q:`A coin lands heads with probability ${p}. What is the probability of exactly 2 heads in 3 flips?`,a,s:`Three possible orders, each with probability ${p}² × ${d2(1-p)}: 3 × ${d3(p*p*(1-p))} = ${d3(a)}.`}}],
+ ['turns',0,2,()=>{const[w,p]=gp([['a 6',1/6],['a 5 or a 6',1/3],['an even number',1/2],['a number below 5',2/3]]),a=1/(2-p);return{q:`A and B take turns rolling a die, A first. The first to roll ${w} wins. What is the probability A wins?`,a,s:`P = p + (1 − p)² × P, because if both miss the game restarts. So P = 1 ÷ (2 − p) = 1 ÷ (2 − ${fr(Math.round(p*6),6)}) ≈ ${d3(a)}.`}}],
+ ['evdie',0,1,()=>{const n=gp([4,6,8,10,12,20]),k=gi(2,5);return{q:`What is the expected value of a fair ${n}-sided die roll multiplied by ${k}?`,a:k*(n+1)/2,s:`One roll averages (1 + ${n}) ÷ 2 = ${(n+1)/2}. Times ${k}: ${k*(n+1)/2}.`}}],
+ /* brain teasers */
+ ['hand',1,1,()=>{const n=gi(6,40),a=n*(n-1)/2;return{q:`${n} people each shake hands once with everyone else. How many handshakes are there?`,a,s:`Choose 2 of ${n}: ${n} × ${n-1} ÷ 2 = ${N(a)}.`}}],
+ ['sumn',1,1,()=>{const n=gp([40,50,60,80,99,150,200,250,300,400,500,1000]),a=n*(n+1)/2;return{q:`What is the sum of the whole numbers from 1 to ${n}?`,a,s:`Pair the ends: n(n + 1) ÷ 2 = ${n} × ${n+1} ÷ 2 = ${N(a)}.`}}],
+ ['zeros',1,2,()=>{const n=gi(26,260),t=[];for(let p=5;p<=n;p*=5)t.push(Math.floor(n/p));const a=t.reduce((x,y)=>x+y,0);return{q:`How many zeros are at the end of ${n}! (${n} factorial)?`,a,h:'Each zero needs a 2 and a 5. Count the 5s.',s:`Count factors of 5: ${t.map((x,i)=>`⌊${n}/${5**(i+1)}⌋ = ${x}`).join(', ')}. Total ${a}.`}}],
+ ['clock',1,1,()=>{const h=gi(1,11),m=gp([10,15,20,25,30,40,45,50]),hd=30*h+m/2,md=6*m;let a=Math.abs(hd-md);if(a>180)a=360-a;return{q:`What is the smaller angle between the hour and minute hands at ${h}:${String(m).padStart(2,'0')}, in degrees?`,a,s:`Minute hand: ${m} × 6 = ${md}°. Hour hand: ${h} × 30 + ${m} × 0.5 = ${hd}°. Gap ${Math.abs(hd-md)}°${Math.abs(hd-md)>180?`, the smaller side is ${a}°`:''}.`}}],
+ ['work',1,1,()=>{const[x,y]=gp([[3,6],[4,12],[6,12],[10,15],[12,24],[20,30],[5,20],[6,30],[8,24],[15,30],[12,36]]),a=x*y/(x+y);return{q:`One machine finishes a job in ${x} hours, another in ${y} hours. Working together, how many hours do they take?`,a,s:`Rates add: 1/${x} + 1/${y} = 1/${a}. So ${a} hours.`}}],
+ ['speed',1,1,()=>{const[u,v]=gp([[30,60],[40,60],[60,90],[20,30],[30,70],[45,90],[40,120],[60,120]]),a=2*u*v/(u+v);return{q:`You drive somewhere at ${u} km/h and come back the same way at ${v} km/h. What is your average speed for the round trip, in km/h?`,a,s:`Average speed is total distance ÷ total time: 2 × ${u} × ${v} ÷ (${u} + ${v}) = ${a}. Not ${(u+v)/2}, because you spend longer at the slow speed.`}}],
+ ['diag',1,1,()=>{const n=gi(5,20),a=n*(n-3)/2;return{q:`How many diagonals does a polygon with ${n} sides have?`,a,s:`Each corner connects to ${n-3} non-neighbours, and each diagonal is counted twice: ${n} × ${n-3} ÷ 2 = ${a}.`}}],
+ ['lastd',1,2,()=>{const b=gp([2,3,7,8,9,13,17]),e=gi(21,99),cyc=[];let x=b%10;while(!cyc.includes(x)){cyc.push(x);x=x*b%10}const a=cyc[(e-1)%cyc.length];return{q:`What is the last digit of ${b}^${e}?`,a,s:`Last digits of powers of ${b} cycle ${cyc.join(', ')} (length ${cyc.length}). ${e} is position ${(e-1)%cyc.length+1} in the cycle, so the last digit is ${a}.`}}],
+ ['sqs',1,2,()=>{const n=gi(3,10),a=n*(n+1)*(2*n+1)/6;return{q:`How many squares of any size are on a ${n} × ${n} grid?`,a,s:`Count by size: ${n}² squares of size 1, ${n-1}² of size 2, and so on down to 1 of size ${n}. 1² + 2² + … + ${n}² = ${a}.`}}],
+ ['age',1,1,()=>{const s=gi(4,15),k=gp([3,4,5]),y=(k-2)*s;return{q:`A mother is ${k} times as old as her daughter. In ${y} years she will be twice as old. How old is the daughter now?`,a:s,s:`Daughter x, mother ${k}x. ${k}x + ${y} = 2(x + ${y}), so ${k-2}x = ${y} and x = ${s}.`}}],
+ ['odd',1,1,()=>{const n=gp([10,20,25,30,40,50,60,75,100]);return{q:`What is the sum of the first ${n} odd numbers?`,a:n*n,s:`The first n odd numbers always add up to n²: ${n}² = ${N(n*n)}.`}}],
+ ['snail',1,1,()=>{const up=gi(3,6),dn=gi(1,up-1),h=gi(up+5,30),a=Math.ceil((h-up)/(up-dn))+1;return{q:`A snail climbs ${up} m each day and slips ${dn} m each night, in a ${h} m well. On which day does it get out?`,a,s:`It gains ${up-dn} m a day, but on the last day it climbs out before slipping. It needs to reach ${h-up} m by a morning: after ${a-1} days it is at ${(a-1)*(up-dn)} m, and on day ${a} it climbs out.`}}],
+ /* sequences */
+ ['arith',4,1,()=>{const s=gi(1,40),d=gp([-7,-3,3,4,6,7,9,11,13]),t=[0,1,2,3,4].map(i=>s+i*d);return{q:`Next in the sequence: ${t.join(', ')}, …`,a:s+5*d,s:`It goes up by ${d} each time${d<0?' (down by '+(-d)+')':''}: ${s+5*d}.`}}],
+ ['geo',4,1,()=>{const s=gi(1,5),r=gp([2,3,-2]),t=[0,1,2,3,4].map(i=>s*r**i);return{q:`Next in the sequence: ${t.join(', ')}, …`,a:s*r**5,s:`Each term is the previous one times ${r}: ${s*r**5}.`}}],
+ ['quad',4,2,()=>{const c=gi(-3,6),o=gi(1,4),t=[0,1,2,3,4].map(i=>(o+i)**2+c);return{q:`Next in the sequence: ${t.join(', ')}, …`,a:(o+5)**2+c,s:`Each term is a square ${c>=0?'plus '+c:'minus '+(-c)}: ${o+5}² ${c>=0?'+ '+c:'− '+(-c)} = ${(o+5)**2+c}.`}}],
+ ['fib',4,1,()=>{const t=[gi(1,5),gi(2,9)];while(t.length<6)t.push(t[t.length-1]+t[t.length-2]);return{q:`Next in the sequence: ${t.join(', ')}, …`,a:t[4]+t[5],s:`Each term is the sum of the two before it: ${t[4]} + ${t[5]} = ${t[4]+t[5]}.`}}],
+ ['gaps',4,2,()=>{const k=gi(1,3),g0=gi(1,4),t=[gi(1,10)];for(let i=0;i<5;i++)t.push(t[i]+g0+i*k);const g=g0+5*k;return{q:`Next in the sequence: ${t.join(', ')}, …`,a:t[5]+g,s:`The gaps are ${t.slice(1).map((x,i)=>x-t[i]).join(', ')}, growing by ${k}. Next gap ${g}: ${t[5]+g}.`}}],
+ ['cube',4,2,()=>{const c=gi(-2,3),o=gi(1,3),t=[0,1,2,3].map(i=>(o+i)**3+c);return{q:`Next in the sequence: ${t.join(', ')}, …`,a:(o+4)**3+c,s:`Cubes ${c>=0?'plus '+c:'minus '+(-c)}: ${o+4}³ ${c>=0?'+ '+c:'− '+(-c)} = ${(o+4)**3+c}.`}}],
+ /* estimation */
+ ['sqrt',2,1,()=>{let x;do x=gi(20,999);while(Number.isInteger(Math.sqrt(x)));const a=Math.sqrt(x),r=Math.round(a),df=x-r*r;return{q:`Estimate the square root of ${x} to one decimal.`,a,range:[a-.1,a+.1],s:`${r}² = ${r*r}, so adjust by ${sgn(df)} ÷ (2 × ${r}) ≈ ${sgn(+(df/(2*r)).toFixed(2))}: about ${d2(r+df/(2*r))}. Exact ${d2(a)}.`}}],
+ ['r72',2,1,()=>{const r=gp([2,3,4,6,8,9,12,18,24]),a=Math.log(2)/Math.log(1+r/100);return{q:`Roughly how many years does money take to double at ${r}% a year?`,a,range:[a*.9,a*1.1],s:`Rule of 72: 72 ÷ ${r} = ${d2(72/r)} years. (Exact: ${d2(a)}.)`}}],
+ ['grow',2,2,()=>{const g=gp([3,4,5,6,7,8,9,10,12]),n=gp([5,8,10,12,15,20]),a=(1+g/100)**n;return{q:`Something grows ${g}% a year for ${n} years. Roughly what does it multiply by?`,a,range:[a*.95,a*1.05],h:'Count doublings with the rule of 72.',s:`It doubles about every 72 ÷ ${g} = ${d2(72/g)} years, so ${n} years is ${d2(n*g/72)} doublings: 2^${d2(n*g/72)} ≈ ${d2(2**(n*g/72))}. Exact ${d2(a)}.`}}],
+ ['bigmul',2,1,()=>{const x=gi(11,99)*gp([100,1000]),y=gi(11,99)*gp([10,100]),a=x*y;return{q:`Roughly what is ${N(x)} × ${N(y)}? (Within 10% is fine.)`,a,range:[a*.9,a*1.1],s:`Round to ${N(+x.toPrecision(1))} × ${N(+y.toPrecision(1))} ≈ ${N(+x.toPrecision(1)*+y.toPrecision(1))}, then correct. Exact ${N(a)}.`}}],
+ /* market making */
+ ['mult',3,1,()=>{const k=gi(2,12);return{q:`I roll a fair die and pay you $${k} times the number shown. What is a fair price?`,a:3.5*k,s:`The die averages 3.5, so the game is worth 3.5 × ${k} = $${3.5*k}.`}}],
+ ['maxm',3,2,()=>{const m=gi(2,5);let t=0;for(let i=m+1;i<=6;i++)t+=i;const a=(m*m+t)/6;return{q:`I roll a die and pay you the higher of the roll and ${m}. What is a fair price?`,a,s:`Rolls 1 to ${m} pay ${m}; ${m+1} to 6 pay themselves. (${m} × ${m} + ${t}) ÷ 6 = ${fr(m*m+t,6)} ≈ ${d2(a)}.`}}],
+ ['ev',3,1,()=>{const p=gp([10,20,25,30,40,50,60,70]),W=gp([5,10,20,50,100]),L=gp([2,5,10,20,50]),a=p/100*W-(1-p/100)*L;return{q:`A bet wins $${W} with probability ${p}% and loses $${L} otherwise. What is its expected value in dollars? (Use − for a loss.)`,a,s:`${p/100} × ${W} − ${d2(1-p/100)} × ${L} = ${sgn(+a.toFixed(2))}. ${a>0?'Take it.':a<0?"Don't take it.":'Break-even.'}`}}],
+ ['kelly',3,2,()=>{const p=gp([52,55,60,65,70,75]);return{q:`An even-money bet wins ${p}% of the time. What percentage of your bankroll does the Kelly criterion bet?`,a:2*p-100,s:`For an even-money bet, Kelly = p − q = ${p}% − ${100-p}% = ${2*p-100}%.`}}],
+ ['ndice',3,1,()=>{const n=gi(2,10),s=gp([4,6,8,10,12,20]),a=n*(s+1)/2;return{q:`What is the fair value of the sum of ${n} fair ${s}-sided dice?`,a,s:`Each die averages (1 + ${s}) ÷ 2 = ${(s+1)/2}, and expectations add: ${n} × ${(s+1)/2} = ${a}.`}}],
+ ['reroll',3,2,()=>{const n=gp([4,6,8,10,12,20]),e=(n+1)/2;let k=0,c=0;for(let i=1;i<=n;i++)if(i>e)k+=i;else c++;const a=(k+c*e)/n;return{q:`You roll a fair ${n}-sided die and are paid the number shown. You may reroll once, but must keep the second roll. What is the game worth?`,a,h:`A reroll is worth ${e} on average.`,s:`Keep anything above ${e}, reroll the rest. Value = (${k} + ${c} × ${e}) ÷ ${n} = ${d3(a)}.`}}],
+ /* accounting and valuation */
+ ['evb',5,1,()=>{const e=gi(10,90)*10,d=gi(2,40)*10,c=gi(1,20)*10;return{q:`Equity value is ${e}, debt ${d}, cash ${c}. What is enterprise value?`,a:e+d-c,s:`EV = equity value + debt − cash = ${e} + ${d} − ${c} = ${e+d-c}.`}}],
+ ['px',5,1,()=>{const p=gi(5,60),sh=gp([10,20,25,50,100]),nd=gi(1,40)*10,ev=p*sh+nd;return{q:`Enterprise value is ${N(ev)}, net debt ${nd}, and there are ${sh} shares. What is the share price?`,a:p,s:`Equity value = ${N(ev)} − ${nd} = ${N(p*sh)}. ÷ ${sh} shares = ${p}.`}}],
+ ['dep',5,1,()=>{const D=gp([10,20,30,40,50,100]),t=gp([20,25,30,40]);return gp([0,1])?{q:`Depreciation rises by $${D} and the tax rate is ${t}%. By how much does net income change? (Use − for a decrease.)`,a:-D*(1-t/100),s:`Pre-tax income falls ${D}, tax falls ${D*t/100}, so net income falls ${D*(1-t/100)}.`}:{q:`Depreciation rises by $${D} and the tax rate is ${t}%. By how much does cash change? (Use − for a decrease.)`,a:D*t/100,s:`Net income falls ${D*(1-t/100)}, but depreciation isn't cash, so add back ${D}: cash rises ${D*t/100} (the tax shield).`}}],
+ ['wc',5,1,()=>{const[it,sg,why]=gp([['Accounts receivable',-1,'an asset'],['Inventory',-1,'an asset'],['Prepaid expenses',-1,'an asset'],['Accounts payable',1,'a liability'],['Accrued expenses',1,'a liability'],['Deferred revenue',1,'a liability']]),up=gp([1,-1]),x=gi(1,20)*5,a=sg*up*x;return{q:`${it} ${up>0?'rise':'fall'} by $${x}. Ignoring tax, how does cash change? (Use − for a decrease.)`,a,s:`${it} is ${why}. ${sg<0?'An asset going up uses cash; going down frees it.':'A liability going up keeps cash in the business; going down uses it.'} So cash ${a>0?'+':'−'}${x}.`}}],
+ ['capm',5,1,()=>{const rf=gp([2,3,4,5]),b=gp([.8,1,1.2,1.5,2]),m=gp([5,6,7]),a=rf+b*m;return{q:`Risk-free rate ${rf}%, beta ${b}, market risk premium ${m}%. What is the cost of equity (CAPM), in %?`,a,s:`${rf}% + ${b} × ${m}% = ${d2(a)}%.`}}],
+ ['wacc',5,2,()=>{const we=gp([50,60,70,80]),ke=gp([8,10,12,14]),kd=gp([4,5,6,8]),t=gp([20,25,30]),a=we/100*ke+(1-we/100)*kd*(1-t/100);return{q:`${we}% equity costing ${ke}%, ${100-we}% debt at ${kd}% before tax, tax rate ${t}%. What is the WACC, in %?`,a,s:`After-tax debt cost ${kd}% × ${d2(1-t/100)} = ${d2(kd*(1-t/100))}%. ${we/100} × ${ke}% + ${d2(1-we/100)} × ${d2(kd*(1-t/100))}% = ${d2(a)}%.`}}],
+ ['tv',5,2,()=>{const cf=gp([50,100,200]),g=gp([1,2,3]),r=gp([7,8,9,10,12]),a=cf*(1+g/100)/((r-g)/100);return{q:`Final-year free cash flow is ${cf}, growing ${g}% forever, discount rate ${r}%. What is the terminal value (Gordon growth)?`,a,s:`Next year's cash flow ${d2(cf*(1+g/100))} ÷ (${r}% − ${g}%) = ${d2(cf*(1+g/100))} ÷ ${(r-g)/100} = ${N(+a.toFixed(1))}.`}}],
+ ['pe',5,1,()=>{const e=gp([1,2,2.5,3,4,5,6]),m=gp([8,10,12,15,18,20,25]);return gp([0,1])?{q:`EPS is $${e} and the stock trades at a P/E of ${m}. What is the share price?`,a:e*m,s:`Price = P/E × EPS = ${m} × ${e} = ${e*m}.`}:{q:`A stock trades at $${e*m} and earns $${e} per share. What is its P/E?`,a:m,s:`P/E = price ÷ EPS = ${e*m} ÷ ${e} = ${m}.`}}],
+ ['tsm',5,2,()=>{const P=gp([20,25,40,50]),K=gp([5,10,15]),n=gp([10,20,40,100]),sh=gi(1,10)*100,a=sh+n-n*K/P;return{q:`Share price $${P}, ${sh} basic shares, and ${n} options with a $${K} strike. Diluted shares under the treasury stock method?`,a,s:`Exercise brings in ${n} × ${K} = ${n*K}, which buys back ${n*K} ÷ ${P} = ${d2(n*K/P)} shares. Net new shares ${d2(n-n*K/P)}: ${d2(a)} in total.`}}],
+ ['evm',5,1,()=>{const m=gi(5,14),e=gi(2,20)*10,nd=gi(0,Math.floor(m*e/20))*10;return{q:`A company trades at ${m}x EBITDA, EBITDA is ${e}, net debt ${nd}. What is the equity value?`,a:m*e-nd,s:`EV = ${m} × ${e} = ${m*e}. Equity = ${m*e} − ${nd} = ${m*e-nd}.`}}],
+ ['perp',5,1,()=>{const cf=gi(1,20)*5,r=gp([4,5,8,10,12.5,20]);return{q:`A cash flow of ${cf} a year forever, discount rate ${r}%. What is it worth today?`,a:cf/(r/100),s:`Perpetuity: ${cf} ÷ ${r/100} = ${N(cf/(r/100))}.`}}],
+ ['cagr',5,2,()=>{const g=gp([5,10,20,25,30,50]),e=100*(1+g/100)**2;return{q:`Revenue grows from 100 to ${N(+e.toFixed(2))} over two years. What is the annual growth rate, in %?`,a:g,s:`${N(+e.toFixed(2))} ÷ 100 = ${d3(e/100)} = ${1+g/100}², so ${g}% a year.`}}],
+ /* LBO */
+ ['mom',6,2,()=>{const m=gp([6,8,10,12]),E=gp([50,100,200]),dp=gp([50,60,70]),g=gp([1.2,1.5,2]),xm=gp([m-2,m,m,m+2]),pay=gp([0,.25,.5]),ev=m*E,d=ev*dp/100,eq=ev-d,xev=xm*E*g,dl=d*(1-pay),xe=xev-dl,a=xe/eq;return{q:`Buy at ${m}x EBITDA of ${E}, with ${dp}% debt. At exit EBITDA is ${N(E*g)}, the exit multiple is ${xm}x, and ${pay?pay*100+'% of the debt has been repaid':'no debt has been repaid'}. What is the money multiple on the equity? (Two decimals.)`,a,s:`Entry EV ${N(ev)}, debt ${N(d)}, equity ${N(eq)}. Exit EV ${xm} × ${N(E*g)} = ${N(xev)}, less ${N(dl)} of debt = ${N(xe)}. ${N(xe)} ÷ ${N(eq)} = ${d2(a)}x.`}}],
+ ['irr',6,2,()=>{const[m,y]=gp([[2,3],[2,4],[2,5],[2.5,5],[3,5],[3,3],[1.5,3],[1.5,5],[4,5],[2,7],[3,7],[2.5,4]]),a=(m**(1/y)-1)*100;return{q:`Approximate IRR of ${m}x your money in ${y} years, in %?`,a,range:[a-1.5,a+1.5],s:`${m}^(1/${y}) ≈ ${d3(m**(1/y))}, so about ${Math.round(a)}% a year.`}}],
+ ['lev',6,1,()=>{const e=gp([50,80,100,200,250]),t=gp([2,3,4,5,6,7]);return gp([0,1])?{q:`Net debt is ${e*t} and EBITDA ${e}. What is leverage, in turns of EBITDA?`,a:t,s:`${e*t} ÷ ${e} = ${t}x.`}:{q:`A lender allows ${t}x leverage on EBITDA of ${e}. How much debt can the company raise?`,a:e*t,s:`${t} × ${e} = ${e*t}.`}}],
+ ['ati',6,1,()=>{const D=gp([200,400,500,800,1000]),r=gp([5,6,8,10]),t=gp([20,25,30]),a=D*r/100*(1-t/100);return{q:`A company has ${D} of debt at ${r}% interest and a ${t}% tax rate. What is the after-tax interest cost per year?`,a,s:`Interest ${D} × ${r}% = ${D*r/100}. Tax deductible, so × (1 − ${t}%) = ${d2(a)}.`}}],
+ /* markets */
+ ['pcp',7,2,()=>{const K=gp([50,100,200]),S=K+gp([-10,-5,5,10,15]),P=gi(Math.max(2,K-S+1),15),C=P+S-K;return gp([0,1])?{q:`Same stock, same expiry, strike ${K}, interest rates zero. The stock is at ${S} and the call costs ${C}. What is the put worth?`,a:P,s:`Put-call parity: C − P = S − K. ${C} − P = ${S-K}, so P = ${P}.`}:{q:`Same stock, same expiry, strike ${K}, interest rates zero. The stock is at ${S} and the put costs ${P}. What is the call worth?`,a:C,s:`Put-call parity: C − P = S − K. C − ${P} = ${S-K}, so C = ${C}.`}}],
+ ['opt',7,1,()=>{const K=gp([50,100,150]),pr=gi(2,10),call=gp([0,1]),S=K+gi(-15,25)*(call?1:-1),pay=Math.max(call?S-K:K-S,0),a=pay-pr;return{q:`You buy a ${call?'call':'put'} with strike ${K} for $${pr}. At expiry the stock is at ${S}. What is your profit per share? (Use − for a loss.)`,a,s:`Payoff ${pay?`${call?S+' − '+K:K+' − '+S} = ${pay}`:'0 (it expires worthless)'}, minus the ${pr} paid = ${sgn(a)}.`}}],
+ ['be',7,1,()=>{const K=gp([40,50,80,100,120]),pr=gi(2,9),call=gp([0,1]);return{q:`You buy a ${call?'call':'put'} with strike ${K} for $${pr}. At what stock price at expiry do you break even?`,a:call?K+pr:K-pr,s:`${call?'Strike + premium':'Strike − premium'} = ${K} ${call?'+':'−'} ${pr} = ${call?K+pr:K-pr}.`}}],
+ ['dur',7,1,()=>{const D=gi(2,15),dy=gp([.25,.5,1,-.5,-1]),a=-D*dy;return{q:`A bond has a duration of ${D}. Yields ${dy>0?'rise':'fall'} by ${Math.abs(dy)}%. Approximate % change in its price? (Use − for a fall.)`,a,s:`Price change ≈ −duration × change in yield = −${D} × ${dy>0?'':'−'}${Math.abs(dy)}% = ${sgn(a)}%.`}}],
+ ['levr',7,1,()=>{const own=gp([20,25,50]),mv=gp([-20,-10,10,15,20,30]),a=mv*100/own;return{q:`You buy stock using ${own}% your own money and ${100-own}% borrowed. The stock ${mv>0?'rises':'falls'} ${Math.abs(mv)}%. What is the return on your own money, in %? (Ignore interest; use − for a loss.)`,a,s:`You control ${100/own}x your money, so the move is multiplied by ${100/own}: ${mv}% × ${100/own} = ${sgn(a)}%.`}}],
+ ['fwd',7,1,()=>{const S=gp([50,80,100,200]),r=gp([2,3,4,5,10]),a=S*(1+r/100);return{q:`Stock at ${S}, no dividends, interest ${r}% a year. What is the 1-year forward price (simple interest)?`,a,s:`Forward = spot × (1 + r) = ${S} × ${1+r/100} = ${d2(a)}.`}}],
+ ['fx',7,1,()=>{const r=gp([1.05,1.1,1.2,1.25,1.5]),e=gi(1,20)*100,usd=+(e*r).toFixed(2);return{q:`EUR/USD is ${r} (one euro buys ${r} dollars). How many euros do you get for $${N(usd)}?`,a:e,s:`${N(usd)} ÷ ${r} = ${N(e)} euros.`}}],
+ ['vol',7,2,()=>gp([0,1])?(()=>{const a=gp([8,16,24,32,40,48]);return{q:`A stock's annual volatility is ${a}%. Roughly what is its daily volatility, in %? (About 256 trading days.)`,a:a/16,s:`Volatility scales with √time: ${a}% ÷ √256 = ${a}% ÷ 16 = ${a/16}%.`}})():(()=>{const d=gp([.5,1,1.5,2,2.5]);return{q:`A stock moves about ${d}% a day (one standard deviation). Roughly what is its annual volatility, in %? (About 256 trading days.)`,a:d*16,s:`× √256 = × 16: ${d}% × 16 = ${d*16}%.`}})()],
+ ['zcb',7,2,()=>{const y=gp([2,4,5,8,10]),n=gp([1,2,3]),a=100/(1+y/100)**n;return{q:`What is the price of a zero-coupon bond paying 100 in ${n} year${n>1?'s':''} at a ${y}% yield? (Two decimals.)`,a,s:`100 ÷ ${1+y/100}^${n} = 100 ÷ ${d3((1+y/100)**n)} ≈ ${d2(a)}.`}}],
+ /* quick math */
+ ['pct',8,1,()=>{const p=gp([2.5,5,12.5,15,20,25,35,45,60,75,4.5]),x=gi(4,99)*gp([10,20,40]),a=p*x/100;return{q:`What is ${p}% of ${N(x)}?`,a,s:`1% is ${N(x/100)}, so ${p}% is ${N(x/100)} × ${p} = ${N(a)}.`}}],
+ ['mul',8,1,()=>{const x=gi(12,99),y=gi(12,99);return{q:`What is ${x} × ${y}?`,a:x*y,s:`${x} × ${y-y%10} = ${x*(y-y%10)}, plus ${x} × ${y%10} = ${x*(y%10)}: ${N(x*y)}.`}}],
+ ['sq',8,1,()=>{const n=gi(11,99),r=Math.round(n/10)*10,d=n-r;return{q:`What is ${n}²?`,a:n*n,s:`(${r} ${d<0?'−':'+'} ${Math.abs(d)})² = ${r*r} ${d<0?'−':'+'} ${Math.abs(2*r*d)} + ${d*d} = ${N(n*n)}.`}}],
+ ['frp',8,1,()=>{const[n,d]=gp([[1,8],[3,8],[5,8],[7,8],[1,16],[3,16],[5,16],[2,3],[1,6],[5,6],[1,12],[7,20],[3,40],[9,16],[11,16],[4,9],[1,7]]),a=n/d*100;return{q:`What is ${n}/${d} as a percentage? (Two decimals if needed.)`,a,s:`${n} ÷ ${d} = ${String(+(n/d).toFixed(4))}, so ${d2(a)}%.`}}],
+ ['chain',8,2,()=>{const u=gp([10,20,25,50]),d=gp([10,20,25,50]),up=gp([0,1]),a=((1+u/100)*(1-d/100)-1)*100;return{q:`A price ${up?`rises ${u}% and then falls ${d}%`:`falls ${d}% and then rises ${u}%`}. What is the total change, in %? (Use − for a fall.)`,a,s:`${1+u/100} × ${d2(1-d/100)} = ${d3((1+u/100)*(1-d/100))}, a change of ${sgn(+a.toFixed(2))}%. The order doesn't matter.`}}],
+ ['div',8,1,()=>{const d=gi(3,19),q=gi(12,99);return{q:`What is ${N(d*q)} ÷ ${d}?`,a:q,s:`${d} × ${q} = ${N(d*q)}, so ${q}.`}}],
+ ['dec',8,1,()=>{const x=gp([.2,.25,.4,.5,.6,.75,1.5,2.5,.125]),y=gi(4,99)*gp([1,10]);return{q:`What is ${x} × ${N(y)}?`,a:x*y,s:`${x} is ${fr(Math.round(x*1000),1000)}, so ${N(y)} × ${fr(Math.round(x*1000),1000)} = ${N(+(x*y).toFixed(4))}.`}}]];
+function genQ(cats,avoid,per,n){
+ // fresh numbers each time; skips anything already in this round or answered right before
+ const ts=GT.filter(t=>cats.includes(t[1])),cap=Math.max(2,Math.ceil(n/ts.length)+1);
+ for(let k=0;k<200;k++){const[key,c,l,f]=gp(ts);if((per[key]||0)>=cap&&k<150)continue;const o=f(),id='g.'+key+'.'+hash(o.q).toString(36);if(avoid.has(id)||IVS.due[id]||IVS.ok.includes(id))continue;
+  avoid.add(id);per[key]=(per[key]||0)+1;return{id,c,t:'both',l,gen:1,...o}}
+ return null;
+}
+
 /* interview rounds: one question at a time, like a drill */
 const IV_MODES=[
  {k:'mix',n:'Mixed',d:'Every topic, shuffled',c:[0,1,2,3,4,5,6,7,8]},
@@ -1006,14 +1101,15 @@ const IV_MODES=[
  {k:'est',n:'Estimation',d:'Fermi questions, rough maths',c:[2]},
  {k:'math',n:'Quick math',d:'Asked out loud in trading rounds',c:[8]}];
 const IV_LENS=[5,10,20];
-let IV={k:LS.get('qf.iv.k','mix'),n:LS.get('qf.iv.n',10)},ivRuns=LS.get('qf.iv',[]),IR=null,ivTimer=0;
+let IVS=LS.get('qf.iv.s',{r:0,due:{},ok:[]}),IV={k:LS.get('qf.iv.k','mix'),n:LS.get('qf.iv.n',10)},ivRuns=LS.get('qf.iv',[]),IR=null,ivTimer=0;
+if(!Array.isArray(IVS.ok))IVS.ok=[];if(!IVS.due)IVS.due={};
 if(!IV_MODES.some(m=>m.k===IV.k))IV.k='mix';if(!IV_LENS.includes(IV.n))IV.n=10;
 const ivMode=()=>IV_MODES.find(m=>m.k===IV.k);
 const ivSt=st=>{$('v-prep').dataset.st=st;if(st!=='play')clearInterval(ivTimer)};
 function ivNice(q){if(q.type==='mc')return q.ch[q.a];if(q.type==='open')return '';const a=q.a,v=Number.isInteger(a)?a.toLocaleString('en-US'):String(+a.toPrecision(4));return (q.range?'about ':'')+v}
 function drawIv(){
  if(IR)return;
- $('ivModes').innerHTML=IV_MODES.map(m=>{const n=Q.filter(q=>m.c.includes(q.c)).length;return `<button type="button" data-k="${m.k}" aria-pressed="${m.k===IV.k}"><b>${m.n}</b><span>${m.d} · ${n} questions</span></button>`}).join('');
+ $('ivModes').innerHTML=IV_MODES.map(m=>{return `<button type="button" data-k="${m.k}" aria-pressed="${m.k===IV.k}"><b>${m.n}</b><span>${m.d}</span></button>`}).join('');
  $('ivLen').innerHTML=IV_LENS.map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===IV.n}">${n}</button>`).join('');
  const rs=ivRuns.filter(r=>r.k===IV.k),best=rs.reduce((b,r)=>!b||r.s/r.n>b.s/b.n?r:b,null),last=rs[rs.length-1];
  $('ivBest').textContent=best?best.s+'/'+best.n:'–';$('ivLast').textContent=last?last.s+'/'+last.n:'–';
@@ -1022,9 +1118,16 @@ function drawIv(){
 }
 $('ivModes').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;IV.k=b.dataset.k;LS.set('qf.iv.k',IV.k);drawIv()});
 $('ivLen').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;IV.n=+b.dataset.n;LS.set('qf.iv.n',IV.n);drawIv()});
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 function ivStart(){
- const pool=Q.filter(q=>ivMode().c.includes(q.c)).map(q=>[Math.random()+(solved[q.id]?1:0),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
- IR={qs:pool.slice(0,IV.n),i:0,right:0,miss:[],m:ivMode()};ivSt('play');ivShow();window.scrollTo(0,0);
+ // right answers never come back; misses come back 3-4 rounds later; the rest is fresh questions
+ const m=ivMode(),n=IV.n,R=++IVS.r,avoid=new Set();
+ const due=(Object.entries(IVS.due).filter(([id,d])=>d.r<=R).sort((x,y)=>x[1].r-y[1].r).map(([id,d])=>d.q||Q.find(q=>q.id===id)).filter(q=>q&&m.c.includes(q.c))).slice(0,Math.ceil(n/2));
+ due.forEach(q=>avoid.add(q.id));
+ const fresh=shuf(Q.filter(q=>m.c.includes(q.c)&&!solved[q.id]&&!IVS.due[q.id])).slice(0,Math.ceil((n-due.length)*.5));
+ const qs=[...due,...fresh];const per={};while(qs.length<n){const g=genQ(m.c,avoid,per,n);if(!g)break;qs.push(g)}
+ LS.set('qf.iv.s',IVS);
+ IR={qs:shuf(qs),i:0,right:0,miss:[],m};ivSt('play');ivShow();window.scrollTo(0,0);
 }
 function ivShow(){
  const q=IR.qs[IR.i],n=IR.qs.length;IR.ans=false;IR.t0=Date.now();
@@ -1041,7 +1144,9 @@ function ivShow(){
 function ivSol(q,head){const a=ivNice(q);$('ivSol').innerHTML=(head||a?`<b>${esc(head||('Answer: '+a))}</b>`:'')+esc(q.s);$('ivSol').hidden=false}
 function ivResult(ok,msg){
  const q=IR.qs[IR.i];if(IR.ans)return;IR.ans=true;clearInterval(ivTimer);
- if(ok){IR.right++;markSolved(q.id)}else IR.miss.push(q);
+ if(ok){IR.right++;if(!q.gen)markSolved(q.id);else{IVS.ok.push(q.id);if(IVS.ok.length>3000)IVS.ok.splice(0,IVS.ok.length-3000)}delete IVS.due[q.id]}
+ else{IR.miss.push(q);IVS.due[q.id]={r:IVS.r+3+(Math.random()<.5?0:1),...(q.gen?{q}:{})};const ks=Object.keys(IVS.due);if(ks.length>400)ks.sort((a,b)=>IVS.due[a].r-IVS.due[b].r).slice(0,ks.length-400).forEach(k=>delete IVS.due[k])}
+ LS.set('qf.iv.s',IVS);
  $('ivScore').textContent=IR.right;$('ivFb').className='ivFb '+(ok?'good':'bad');$('ivFb').textContent=msg;
  const inp=$('ivIn');if(inp)inp.disabled=true;$('ivA').querySelectorAll('button').forEach(b=>b.disabled=true);
  if(q.type!=='open')ivSol(q);
