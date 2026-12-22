@@ -24,6 +24,7 @@
 <meta name="twitter:title" content="Tickmath: free mental math drill for finance interviews">
 <meta name="twitter:description" content="Timed mental math drills, ranks and a daily leaderboard. A free Zetamac alternative built for trading, quant and banking prep.">
 <meta name="twitter:image" content="https://khalil02082008.github.io/tickmath/og-image.png">
+<script>(function(){var l;try{l=JSON.parse(localStorage.getItem('tm.lang'))}catch(e){}if(['fr','de','es','it','pt','zh','ja','ko'].indexOf(l)>-1){document.documentElement.lang=l;document.write('<script src="lang/'+l+'.js"><\/script>')}})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -351,6 +352,22 @@ h2.sec{font-weight:800}
 .board li .rk{margin-left:8px;font-size:12px}
 #dRank{border-color:#fff;color:#fff}
 /* --- account button --- */
+.lang{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px 0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:600;letter-spacing:.02em;margin-left:-10px;flex:none}
+.lang svg{width:16px;height:16px;flex:none}
+.lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
+.lang:focus-within{outline:2px solid var(--lemon);outline-offset:2px}
+.authLang{position:absolute;top:-6px;right:0;margin:0;min-height:40px}.authX:not([hidden])~.authLang{right:52px}
+.wk{margin:16px 0 18px;max-width:900px}
+.wkRow{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 3.6em 9em;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.wkRow:first-child{border-top:1px solid var(--line)}
+.wkRow b{display:block;font-weight:600}
+.wkRow div>span{font-size:13px;color:var(--mute)}
+.wkRow s{display:block;height:8px;border-radius:4px;background:var(--acc);width:var(--w);text-decoration:none}
+.wkRow em{font-style:normal;font-weight:700;text-align:right}
+.wkRow>span{text-align:right;font-size:14px;color:var(--mute)}
+.term .wkRow{border-color:var(--tLine)}.term .wkRow s{background:var(--tAcc)}.term .wkRow div>span,.term .wkRow>span{color:var(--tMute)}
+.term .wk{margin:8px 0 12px}
+@media(max-width:600px){.wkRow{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.wkRow div{grid-column:1;grid-row:1}.wkRow em{grid-column:2;grid-row:1}.wkRow s{grid-column:1/-1;grid-row:2}.wkRow>span{grid-column:1/-1;grid-row:3;text-align:left}}
 .acct{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;min-height:36px;padding:0 14px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .acct .av{width:24px;height:24px;border-radius:50%;background:var(--lemon);color:#0f1230;display:grid;place-items:center;font-size:12px;font-weight:700;margin-left:-8px}
 @media(max-width:700px){.acct{margin-left:auto}}
@@ -397,6 +414,7 @@ body.authOn{overflow:hidden}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#play"><i></i>Tickmath</a>
+  <label class="lang" id="langH"></label>
   <nav aria-label="Sections">
     <a href="#play" data-v="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Drill</a>
     <a href="#vs" data-v="vs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M5 13l6 6M8 16l-4 4M3 19l2 2"/></svg>Versus<i class="nb" id="vsDot" hidden></i></a>
@@ -411,6 +429,7 @@ body.authOn{overflow:hidden}
 <div class="auth" id="auth" hidden role="dialog" aria-modal="true" aria-labelledby="authH">
  <div class="authIn">
   <button type="button" class="authX" id="authX" aria-label="Close">✕</button>
+  <label class="lang authLang" id="langA"></label>
   <div class="authBrand"><i><svg viewBox="0 0 24 24" fill="#0f1230"><path d="M4.2 12.7 7.1 9.9 10.6 13.4 19.1 4.9 21.9 7.8 10.6 19.1z"/></svg></i>Tickmath</div>
   <div id="authMain">
    <h2 id="authH">Get interview-fast at mental math.</h2>
@@ -453,7 +472,7 @@ body.authOn{overflow:hidden}
       <div class="hero">
         <h1>Mental math, at interview speed.</h1>
         <p>Answer as many problems as you can before time runs out. One point per correct answer, nothing for a wrong one. The next problem appears the moment you get it right.</p>
-        <div class="row"><button class="btn big" id="start">Start drill</button><button class="btn line" id="dailyBtn">Daily challenge</button></div>
+        <div class="row"><button class="btn big" id="start">Start drill</button><button class="btn line" id="dailyBtn">Daily challenge</button><button class="btn line" id="weakBtn" hidden>Weak spots</button></div>
         <div class="modes" id="presets" role="group" aria-label="Mode"></div>
         <div class="mini">
           <div><b id="mBest">–</b><span>Best in this mode</span></div>
@@ -508,6 +527,7 @@ body.authOn{overflow:hidden}
         <div class="bars" id="dOps"></div>
         <h3 style="margin-top:16px">Slowest problems</h3>
         <ul class="slow" id="dSlow"></ul>
+        <div id="dWeak"></div>
       </div>
     </div>
   </div></div>
@@ -535,7 +555,7 @@ body.authOn{overflow:hidden}
 </section>
 
 <!-- LEARN -->
-<section class="view" id="v-admin">
+<section class="view" id="v-admin" translate="no">
   <div class="band"><div class="wrap">
     <h2 class="sec">Host dashboard</h2>
     <p class="lede" id="adLede" hidden>Only you can see this page. Numbers come straight from the database each time you open it.</p>
@@ -618,6 +638,12 @@ body.authOn{overflow:hidden}
 <!-- STATS -->
 <section class="view" id="v-stats">
   <div class="band"><div class="wrap">
+    <h2 class="sec">Your weak spots</h2>
+    <p class="lede">Built from every answer you give in drills. The problem types that cost you the most time, or that you get wrong, are at the top. 1.0× is your average speed.</p>
+    <div class="wk" id="wkList"></div>
+    <div class="row"><button class="btn" id="wkGo">Drill my weak spots</button><span class="small" id="wkFast"></span></div>
+  </div></div>
+  <div class="band"><div class="wrap">
     <h2 class="sec">Your progress</h2>
     <div class="filters" style="margin-top:12px"><label>Mode<select id="sKey"></select></label></div>
     <div class="tiles" id="sTiles"></div>
@@ -652,8 +678,8 @@ body.authOn{overflow:hidden}
   <div class="band"><div class="wrap" id="install">
     <h2 class="sec" style="font-size:28px">Put Tickmath on your phone</h2>
     <div class="two" style="margin-top:12px">
-      <div><h3 style="font-size:19px;margin-bottom:6px">iPhone</h3><p class="small" style="margin:0">Open this site in <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>. It opens full screen like an app and works offline.</p></div>
-      <div><h3 style="font-size:19px;margin-bottom:6px">Android and computers</h3><p class="small" style="margin:0 0 10px">In Chrome, tap the menu and choose <b>Install app</b> or <b>Add to Home screen</b>, or use the button below when it appears.</p><button class="btn" id="installBtn" hidden>Install Tickmath</button></div>
+      <div><h3 style="font-size:19px;margin-bottom:6px">iPhone</h3><p class="small" style="margin:0" data-th>Open this site in <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>. It opens full screen like an app and works offline.</p></div>
+      <div><h3 style="font-size:19px;margin-bottom:6px">Android and computers</h3><p class="small" style="margin:0 0 10px" data-th>In Chrome, tap the menu and choose <b>Install app</b> or <b>Add to Home screen</b>, or use the button below when it appears.</p><button class="btn" id="installBtn" hidden>Install Tickmath</button></div>
     </div>
     <h3 style="font-size:19px;margin:28px 0 6px">Back up your progress</h3>
     <p class="small" style="margin:0 0 10px">Your scores live on this device only. Save a backup file to move them to a new phone or browser.</p>
@@ -670,6 +696,41 @@ body.authOn{overflow:hidden}
 <script>
 {
 const $=id=>document.getElementById(id);
+/* ---------- language ---------- */
+const LANGS=[['en','English'],['fr','Français'],['de','Deutsch'],['es','Español'],['it','Italiano'],['pt','Português'],['zh','中文'],['ja','日本語'],['ko','한국어']];
+const LANG=document.documentElement.lang||'en',DICT=LANG!=='en'&&window.TM_DICT||null;
+const norm=s=>s.replace(/\s+/g,' ').trim();
+function tx(s,p){let r=DICT&&DICT[s]||s;if(p)r=r.replace(/\{(\w+)\}/g,(m,k)=>p[k]!=null?p[k]:m);return r}
+// labels saved in runs stay in English; translate them when shown
+function tl(l){l=String(l||'');let m;
+ if(m=/^Custom (\d+)s$/.exec(l))return tx('Custom {n}s',{n:m[1]});
+ if(m=/^Daily (\d{4}-\d\d-\d\d)$/.exec(l))return tx('Daily {d}',{d:m[1]});
+ if(m=/^vs (.+)$/.exec(l))return tx('vs {x}',{x:m[1]});
+ if(m=/^(.+) drill$/.exec(l))return tx('{x} drill',{x:tx(m[1])});
+ return tx(l)}
+const trDone=new WeakSet();
+function trText(n){if(trDone.has(n))return;const v=n.nodeValue,k=norm(v);if(!k)return;const r=DICT[k];if(r&&r!==k){trDone.add(n);n.nodeValue=v.match(/^\s*/)[0]+r+v.match(/\s*$/)[0]}}
+function trAttrs(el){for(const a of ['placeholder','aria-label','title']){const v=el.getAttribute(a);if(v){const r=DICT[norm(v)];if(r&&r!==v)el.setAttribute(a,r)}}}
+function trAll(n){
+ if(n.nodeType===3)return trText(n);
+ if(n.nodeType!==1||n.getAttribute('translate')==='no'||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;
+ trAttrs(n);
+ if(n.hasAttribute('data-th')){const k=norm(n.innerHTML),r=DICT[k];if(r&&r!==k){n.innerHTML=r;return}}
+ for(const c of [...n.childNodes])trAll(c);
+}
+if(DICT){
+ trAll(document.body);
+ new MutationObserver(ms=>{for(const m of ms){
+  if(m.type==='attributes'){trAttrs(m.target);continue}
+  m.addedNodes.forEach(n=>{const p=n.nodeType===1?n:n.parentElement;if(p&&p.closest('[translate="no"]'))return;trAll(n)});
+ }}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
+}
+function drawLang(){
+ const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
+ const h=ic+'<span>'+LANG.toUpperCase()+'</span><select aria-label="Language">'+LANGS.map(([k,n])=>'<option value="'+k+'"'+(k===LANG?' selected':'')+' lang="'+k+'">'+n+'</option>').join('')+'</select>';
+ ['langH','langA'].forEach(id=>{const el=$(id);el.innerHTML=h;el.title=tx('Language');el.querySelector('select').addEventListener('change',e=>{try{localStorage.setItem('tm.lang',JSON.stringify(e.target.value))}catch(err){}location.reload()})});
+}
+drawLang();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -744,32 +805,37 @@ const pick=a=>a[Math.floor(rnd()*a.length)];
 function mulberry(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const fmt=n=>String(r6(n));
+// skill tags for the weak-spot tracker
+const kAdd=(x,y)=>{const m=Math.max(x,y);return m<100?(x%10+y%10>=10?'add2c':'add2'):m<1000?'add3':'add4'};
+const kSub=(a,b)=>a<100?(a%10<b%10?'sub2b':'sub2'):a<1000?'sub3':'sub4';
+const kMul=(x,y)=>{const s=Math.min(x,y);return s<=12?'mul'+s:s<=25?'mulT':'mulL'};
+const kDiv=x=>x<=12?'div'+x:x<=25?'divT':'divL';
 const GEN={
- add:o=>{const x=ri(...o.add.a),y=ri(...o.add.b);return{t:`${x} + ${y}`,a:x+y}},
- sub:o=>{const x=ri(...o.add.a),y=ri(...o.add.b);return{t:`${x+y} − ${x}`,a:y}},
- mul:o=>{const x=ri(...o.mul.a),y=ri(...o.mul.b);return{t:`${x} × ${y}`,a:x*y}},
- div:o=>{const x=ri(...o.mul.a),y=ri(...o.mul.b);return{t:`${x*y} ÷ ${x}`,a:y}},
- pct:()=>{for(;;){const p=pick([5,10,12,15,20,25,30,40,45,50,60,75,80,90]),b=ri(1,40)*10;if(p*b%100===0)return{t:`${p}% of ${b}`,a:p*b/100}}},
- sq:o=>{const n=ri(...o.sq.a);return{t:`${n}²`,a:n*n}},
- dec:()=>{const f=ri(0,2);
-  if(f===0){const x=ri(11,99)/10,y=ri(2,40);return{t:`${fmt(x)} × ${y}`,a:r6(x*y)}}
-  if(f===1){const p=pick([0.05,0.15,0.25,0.35,0.45,0.6,0.75,0.125,0.375]),b=ri(2,40)*20;return{t:`${p} × ${b}`,a:r6(p*b)}}
-  const y=pick([0.2,0.25,0.4,0.5,0.8,1.5,2.5]),q=ri(2,60);return{t:`${fmt(q*y)} ÷ ${y}`,a:q}},
- frac:()=>{const f=ri(0,2);
-  if(f===0){const d=pick([3,4,5,6,8,12]),n=ri(1,d-1),b=d*ri(3,25);return{t:`${n}/${d} of ${b}`,a:n*b/d}}
-  if(f===1){const d1=pick([2,4,8]),d2=pick([4,8,5]),n1=ri(1,d1-1),n2=ri(1,d2-1);return{t:`${n1}/${d1} + ${n2}/${d2}`,a:r6(n1/d1+n2/d2),u:'as a decimal'}}
-  const[n,d]=pick([[1,8],[3,8],[5,8],[7,8],[1,16],[3,16],[1,3],[2,3],[1,6],[5,6],[1,12],[7,20],[3,40],[1,7]]);return{t:`${n}/${d} in %`,a:r6(n/d*100),tol:.05}},
- chg:()=>{const f=ri(0,2),b=ri(2,40)*20;
-  if(f===0){const g=pick([5,10,15,20,25,30,40,50]);return{t:`${b} grown ${g}%`,a:b*(1+g/100)}}
-  if(f===1){const g=pick([-40,-25,-20,-15,-10,-5,5,10,15,20,25,30,50,60]);return{t:`${b} → ${r6(b*(1+g/100))}, % change`,a:g}}
-  const y=pick([40,80,120,160,200,250,400,500,800]);for(;;){const p=ri(1,19)*5;if(y*p%100===0)return{t:`${y*p/100} is what % of ${y}`,a:p}}},
- fin:()=>{const f=ri(0,5);
-  if(f===0){const m=ri(4,15),e=ri(2,40)*5;return{t:`${e} EBITDA at ${m}x → EV`,a:m*e}}
-  if(f===1){const m=ri(4,15),e=ri(2,40)*5;return{t:`EV ${m*e}, EBITDA ${e} → multiple`,a:m}}
-  if(f===2){const pe=ri(8,25),eps=pick([1.5,2,2.4,3,3.2,4,5]);return{t:`P/E ${pe}x, EPS ${eps} → price`,a:r6(pe*eps)}}
-  if(f===3){const r=ri(2,50)*20,m=ri(1,8)*5;return{t:`Revenue ${r}, ${m}% margin → EBITDA`,a:r*m/100}}
-  if(f===4){const r=pick([3,4,6,8,9,12,18,24]);return{t:`Rule of 72 at ${r}% → years to double`,a:72/r}}
-  const e=ri(2,40)*20,t=pick([20,25,30,40]);return{t:`EBIT ${e}, ${t}% tax → NOPAT`,a:e*(1-t/100)}}};
+ add:o=>{const x=ri(...o.add.a),y=ri(...o.add.b);return{t:`${x} + ${y}`,a:x+y,k:kAdd(x,y)}},
+ sub:o=>{const x=ri(...o.add.a),y=ri(...o.add.b);return{t:`${x+y} − ${x}`,a:y,k:kSub(x+y,x)}},
+ mul:o=>{const x=ri(...o.mul.a),y=ri(...o.mul.b);return{t:`${x} × ${y}`,a:x*y,k:kMul(x,y)}},
+ div:o=>{const x=ri(...o.mul.a),y=ri(...o.mul.b);return{t:`${x*y} ÷ ${x}`,a:y,k:kDiv(x)}},
+ pct:()=>{for(;;){const p=pick([5,10,12,15,20,25,30,40,45,50,60,75,80,90]),b=ri(1,40)*10;if(p*b%100===0)return{t:tx('{p}% of {b}',{p,b}),a:p*b/100,k:'pct'}}},
+ sq:o=>{const n=ri(...o.sq.a);return{t:`${n}²`,a:n*n,k:n<=30?'sqS':'sqL'}},
+ dec:(o,f=ri(0,2))=>{const k='dec'+f;
+  if(f===0){const x=ri(11,99)/10,y=ri(2,40);return{t:`${fmt(x)} × ${y}`,a:r6(x*y),k}}
+  if(f===1){const p=pick([0.05,0.15,0.25,0.35,0.45,0.6,0.75,0.125,0.375]),b=ri(2,40)*20;return{t:`${p} × ${b}`,a:r6(p*b),k}}
+  const y=pick([0.2,0.25,0.4,0.5,0.8,1.5,2.5]),q=ri(2,60);return{t:`${fmt(q*y)} ÷ ${y}`,a:q,k}},
+ frac:(o,f=ri(0,2))=>{const k='frac'+f;
+  if(f===0){const d=pick([3,4,5,6,8,12]),n=ri(1,d-1),b=d*ri(3,25);return{t:tx('{f} of {b}',{f:n+'/'+d,b}),a:n*b/d,k}}
+  if(f===1){const d1=pick([2,4,8]),d2=pick([4,8,5]),n1=ri(1,d1-1),n2=ri(1,d2-1);return{t:`${n1}/${d1} + ${n2}/${d2}`,a:r6(n1/d1+n2/d2),u:'as a decimal',k}}
+  const[n,d]=pick([[1,8],[3,8],[5,8],[7,8],[1,16],[3,16],[1,3],[2,3],[1,6],[5,6],[1,12],[7,20],[3,40],[1,7]]);return{t:tx('{f} in %',{f:n+'/'+d}),a:r6(n/d*100),tol:.05,k}},
+ chg:(o,f=ri(0,2))=>{const k='chg'+f,b=ri(2,40)*20;
+  if(f===0){const g=pick([5,10,15,20,25,30,40,50]);return{t:tx('{b} grown {g}%',{b,g}),a:b*(1+g/100),k}}
+  if(f===1){const g=pick([-40,-25,-20,-15,-10,-5,5,10,15,20,25,30,50,60]);return{t:tx('{a} → {b}, % change',{a:b,b:r6(b*(1+g/100))}),a:g,k}}
+  const y=pick([40,80,120,160,200,250,400,500,800]);for(;;){const p=ri(1,19)*5;if(y*p%100===0)return{t:tx('{a} is what % of {b}',{a:y*p/100,b:y}),a:p,k}}},
+ fin:(o,f=ri(0,5))=>{const k='fin'+f;
+  if(f===0){const m=ri(4,15),e=ri(2,40)*5;return{t:tx('{e} EBITDA at {m}x → EV',{e,m}),a:m*e,k}}
+  if(f===1){const m=ri(4,15),e=ri(2,40)*5;return{t:tx('EV {v}, EBITDA {e} → multiple',{v:m*e,e}),a:m,k}}
+  if(f===2){const pe=ri(8,25),eps=pick([1.5,2,2.4,3,3.2,4,5]);return{t:tx('P/E {p}x, EPS {e} → price',{p:pe,e:eps}),a:r6(pe*eps),k}}
+  if(f===3){const r=ri(2,50)*20,m=ri(1,8)*5;return{t:tx('Revenue {r}, {m}% margin → EBITDA',{r,m}),a:r*m/100,k}}
+  if(f===4){const r=pick([3,4,6,8,9,12,18,24]);return{t:tx('Rule of 72 at {r}% → years to double',{r}),a:72/r,k}}
+  const e=ri(2,40)*20,t=pick([20,25,30,40]);return{t:tx('EBIT {e}, {t}% tax → NOPAT',{e,t}),a:e*(1-t/100),k}}};
 const OPN={add:'Addition',sub:'Subtraction',mul:'Multiplication',div:'Division',pct:'Percent of',sq:'Squares',dec:'Decimals',frac:'Fractions',chg:'Growth and % change',fin:'Valuation math'};
 function genArith(s){const on=OPS.filter(o=>s.ops[o.k].on).map(o=>o.k);const k=pick(on.length?on:['add']);return{op:k,...GEN[k](s.ops)}}
 
@@ -789,19 +855,19 @@ const L=[
  {id:'sq50',c:'Squares',h:'Squares near 50',r:'For 50 + d: the first part is 25 + d, the last two digits are d².',ex:['47² (d = −3)','25 − 3 = 22, 3² = 09','= 2209'],g:()=>{const x=ri(41,59);return{t:`${x}²`,a:x*x}}},
  {id:'ltr',c:'Add and subtract',h:'Add left to right',r:'Hundreds, then tens, then units, with a running total.',ex:['468 + 357','700 → 810 → 825'],g:()=>{const x=ri(120,899),y=ri(120,899);return{t:`${x} + ${y}`,a:x+y}}},
  {id:'cmp',c:'Add and subtract',h:'Round and fix',r:'Subtract a round number nearby, then correct for the difference.',ex:['523 − 298','523 − 300 = 223, add back 2','= 225'],g:()=>{const h=ri(1,7)*100,b=h+pick([-5,-4,-3,-2,-1,1,2,3,4]),a=ri(b+20,999);return{t:`${a} − ${b}`,a:a-b}}},
- {id:'pct',c:'Percent and fractions',h:'Percent flip',r:'x% of y equals y% of x. Flip whichever way is easier.',ex:['16% of 25 = 25% of 16','= 4'],g:()=>{for(;;){const e=pick([25,50,20,10,5,75]),y=ri(2,99);if(e*y%100===0)return{t:`${y}% of ${e}`,a:e*y/100}}}},
+ {id:'pct',c:'Percent and fractions',h:'Percent flip',r:'x% of y equals y% of x. Flip whichever way is easier.',ex:['16% of 25 = 25% of 16','= 4'],g:()=>{for(;;){const e=pick([25,50,20,10,5,75]),y=ri(2,99);if(e*y%100===0)return{t:tx('{p}% of {b}',{p:y,b:e}),a:e*y/100}}}},
  {id:'frac',c:'Percent and fractions',h:'Fractions to decimals',r:'Know eighths, fifths and sixteenths by heart and build the rest from them.',ex:['1/8 = 0.125, 3/8 = 0.375','1/16 = 0.0625, 4/5 = 0.8'],g:()=>{const[d,n]=pick([[8,1],[8,3],[8,5],[8,7],[5,1],[5,2],[5,3],[5,4],[4,1],[4,3],[16,1],[16,3],[16,5],[20,1],[20,3],[20,7],[25,1],[25,2],[40,1],[40,3]]);return{t:`${n}/${d}`,a:n/d}}},
- {id:'chg',c:'Finance math',h:'Percent change',r:'Change ÷ starting value. Find 1% of the start first, then count how many 1%s the change is.',ex:['80 → 92: change is 12','1% of 80 = 0.8','12 ÷ 0.8 = 15%'],g:()=>{const b=ri(2,40)*20,g=pick([-25,-20,-15,-10,-5,5,10,15,20,25,30,50]);return{t:`${b} → ${r6(b*(1+g/100))}, % change`,a:g}}},
- {id:'r72',c:'Finance math',h:'Rule of 72',r:'Years to double ≈ 72 ÷ annual rate. It also runs backwards: doubling in 6 years is about 12% a year.',ex:['8% → 72 ÷ 8 = 9 years','Double in 4 years → about 18%'],g:()=>{const r=pick([3,4,6,8,9,12,18,24,36]);return rnd()<.5?{t:`72 rule: ${r}% → years`,a:72/r}:{t:`72 rule: ${72/r} yrs → %`,a:r}}},
+ {id:'chg',c:'Finance math',h:'Percent change',r:'Change ÷ starting value. Find 1% of the start first, then count how many 1%s the change is.',ex:['80 → 92: change is 12','1% of 80 = 0.8','12 ÷ 0.8 = 15%'],g:()=>{const b=ri(2,40)*20,g=pick([-25,-20,-15,-10,-5,5,10,15,20,25,30,50]);return{t:tx('{a} → {b}, % change',{a:b,b:r6(b*(1+g/100))}),a:g}}},
+ {id:'r72',c:'Finance math',h:'Rule of 72',r:'Years to double ≈ 72 ÷ annual rate. It also runs backwards: doubling in 6 years is about 12% a year.',ex:['8% → 72 ÷ 8 = 9 years','Double in 4 years → about 18%'],g:()=>{const r=pick([3,4,6,8,9,12,18,24,36]);return rnd()<.5?{t:tx('72 rule: {r}% → years',{r}),a:72/r}:{t:tx('72 rule: {y} yrs → %',{y:72/r}),a:r}}},
  {id:'decm',c:'Finance math',h:'Multiplying decimals',r:'Drop the decimal points, multiply whole numbers, then put back the total number of decimal places.',ex:['0.35 × 640','35 × 64 = 2240','two places back → 22.40 × 10 = 224'],g:()=>{const p=pick([0.05,0.15,0.25,0.35,0.45,0.6,0.75]),b=ri(2,40)*20;return{t:`${p} × ${b}`,a:r6(p*b)}}},
  {id:'ddec',c:'Finance math',h:'Dividing by decimals',r:'Scale both numbers by 10 or 100 until the divisor is whole.',ex:['7.2 ÷ 0.4','= 72 ÷ 4','= 18'],g:()=>{const y=pick([0.2,0.25,0.4,0.5,0.8,1.5,2.5]),q=ri(2,60);return{t:`${fmt(q*y)} ÷ ${y}`,a:q}}},
- {id:'mult',c:'Finance math',h:'Multiples both ways',r:'EV = multiple × EBITDA, so multiple = EV ÷ EBITDA. Round the EBITDA, then adjust.',ex:['EBITDA 85 at 12x','12 × 85 = 1020'],g:()=>{const m=ri(5,14),e=ri(3,30)*5;return rnd()<.5?{t:`${e} at ${m}x → EV`,a:m*e}:{t:`EV ${m*e}, EBITDA ${e} → x`,a:m}}},
+ {id:'mult',c:'Finance math',h:'Multiples both ways',r:'EV = multiple × EBITDA, so multiple = EV ÷ EBITDA. Round the EBITDA, then adjust.',ex:['EBITDA 85 at 12x','12 × 85 = 1020'],g:()=>{const m=ri(5,14),e=ri(3,30)*5;return rnd()<.5?{t:tx('{e} at {m}x → EV',{e,m}),a:m*e}:{t:tx('EV {v}, EBITDA {e} → x',{v:m*e,e}),a:m}}},
  {id:'d5',c:'Division',h:'Divide by 5 and 25',r:'÷ 5 is double then ÷ 10. ÷ 25 is × 4 then ÷ 100.',ex:['340 ÷ 5 = 680 ÷ 10 = 68','900 ÷ 25 = 3600 ÷ 100 = 36'],g:()=>{const m=pick([5,25]),y=ri(4,99);return{t:`${m*y} ÷ ${m}`,a:y}}}];
 let cat='All';
 function drawLessons(){
  const best=bestByKey();
  $('cats').innerHTML=CATS.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
- $('lessons').innerHTML=L.filter(l=>cat==='All'||l.c===cat).map(l=>{const b=best['lesson:'+l.id];return `<article class="card"><span class="cat">${l.c}</span><h3>${l.h}</h3><div>${l.r}</div><ul class="ex">${l.ex.map(x=>`<li>${x}</li>`).join('')}</ul><div class="foot"><span class="small">${b!=null?'Best: '+b+' in 60s':'Not drilled yet'}</span><button class="btn" data-l="${l.id}">Drill 60s</button></div></article>`}).join('');
+ $('lessons').innerHTML=L.filter(l=>cat==='All'||l.c===cat).map(l=>{const b=best['lesson:'+l.id];return `<article class="card"><span class="cat">${l.c}</span><h3>${l.h}</h3><div>${l.r}</div><ul class="ex">${l.ex.map(x=>`<li>${x}</li>`).join('')}</ul><div class="foot"><span class="small">${b!=null?tx('Best: {n} in 60s',{n:b}):'Not drilled yet'}</span><button class="btn" data-l="${l.id}">Drill 60s</button></div></article>`}).join('');
 }
 $('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawLessons()}});
 $('lessons').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=L.find(x=>x.id===b.dataset.l);location.hash='#play';start({key:'lesson:'+l.id,label:l.h+' drill',dur:60,mode:'auto',gen:()=>({op:l.id,...l.g()})})});
@@ -1106,7 +1172,7 @@ if(!Array.isArray(IVS.ok))IVS.ok=[];if(!IVS.due)IVS.due={};
 if(!IV_MODES.some(m=>m.k===IV.k))IV.k='mix';if(!IV_LENS.includes(IV.n))IV.n=10;
 const ivMode=()=>IV_MODES.find(m=>m.k===IV.k);
 const ivSt=st=>{$('v-prep').dataset.st=st;if(st!=='play')clearInterval(ivTimer)};
-function ivNice(q){if(q.type==='mc')return q.ch[q.a];if(q.type==='open')return '';const a=q.a,v=Number.isInteger(a)?a.toLocaleString('en-US'):String(+a.toPrecision(4));return (q.range?'about ':'')+v}
+function ivNice(q){if(q.type==='mc')return q.ch[q.a];if(q.type==='open')return '';const a=q.a,v=Number.isInteger(a)?a.toLocaleString('en-US'):String(+a.toPrecision(4));return (q.range?tx('about')+' ':'')+v}
 function drawIv(){
  if(IR)return;
  $('ivModes').innerHTML=IV_MODES.map(m=>{return `<button type="button" data-k="${m.k}" aria-pressed="${m.k===IV.k}"><b>${m.n}</b><span>${m.d}</span></button>`}).join('');
@@ -1132,7 +1198,7 @@ function ivStart(){
 function ivShow(){
  const q=IR.qs[IR.i],n=IR.qs.length;IR.ans=false;IR.t0=Date.now();
  $('ivLabel').textContent=IR.m.n;$('ivNum').textContent=IR.i+1;$('ivOf').textContent=n;$('ivScore').textContent=IR.right;$('ivBar').style.width=(100*IR.i/n)+'%';
- $('ivTopic').textContent=QC[q.c]+' · '+['','Warm-up','Standard','Hard'][q.l];$('ivQ').textContent=q.q;
+ $('ivTopic').textContent=tx(QC[q.c])+' · '+tx(['','Warm-up','Standard','Hard'][q.l]);$('ivQ').textContent=q.q;
  $('ivA').innerHTML=q.type==='mc'?`<div class="ivCh">${q.ch.map((c,i)=>[Math.random(),i,c]).sort((a,b)=>a[0]-b[0]).map(([,i,c])=>`<button type="button" data-i="${i}">${esc(c)}</button>`).join('')}</div>`
   :q.type==='open'?`<p class="ivOpen">Answer out loud as you would in the interview, then compare with the model answer.</p>`
   :`<form class="ivForm" id="ivForm" autocomplete="off"><input id="ivIn" aria-label="Your answer" placeholder="Your answer" enterkeyhint="done" autocomplete="off"><button class="btn">Check</button></form>`;
@@ -1141,7 +1207,7 @@ function ivShow(){
  const inp=$('ivIn');if(inp&&!B.classList.contains('touch'))inp.focus();
  clearInterval(ivTimer);ivTimer=setInterval(()=>{const t=Math.floor((Date.now()-IR.t0)/1000);$('ivClock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')},500);$('ivClock').textContent='0:00';
 }
-function ivSol(q,head){const a=ivNice(q);$('ivSol').innerHTML=(head||a?`<b>${esc(head||('Answer: '+a))}</b>`:'')+esc(q.s);$('ivSol').hidden=false}
+function ivSol(q,head){const a=ivNice(q);$('ivSol').innerHTML=(head||a?`<b>${esc(head?tx(head):tx('Answer:')+' '+a)}</b>`:'')+esc(q.s);$('ivSol').hidden=false}
 function ivResult(ok,msg){
  const q=IR.qs[IR.i];if(IR.ans)return;IR.ans=true;clearInterval(ivTimer);
  if(ok){IR.right++;if(!q.gen)markSolved(q.id);else{IVS.ok.push(q.id);if(IVS.ok.length>3000)IVS.ok.splice(0,IVS.ok.length-3000)}delete IVS.due[q.id]}
@@ -1158,7 +1224,7 @@ $('ivA').addEventListener('submit',e=>{e.preventDefault();if(!IR||IR.ans)return;
 $('ivA').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||!IR||IR.ans)return;const q=IR.qs[IR.i],i=+b.dataset.i;
  b.classList.add(i===q.a?'right':'wrong');$('ivA').querySelector(`[data-i="${q.a}"]`).classList.add('right');ivResult(i===q.a,i===q.a?'Correct.':'Not that one.')});
 $('ivBtns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!IR)return;const q=IR.qs[IR.i],a=b.dataset.a;
- if(a==='hint'){$('ivFb').className='ivFb';$('ivFb').textContent='Hint: '+q.h;b.remove();const inp=$('ivIn');if(inp)inp.focus()}
+ if(a==='hint'){$('ivFb').className='ivFb';$('ivFb').textContent=tx('Hint:')+' '+q.h;b.remove();const inp=$('ivIn');if(inp)inp.focus()}
  if(a==='skip')ivResult(false,'Here is how to solve it.');
  if(a==='reveal'){clearInterval(ivTimer);ivSol(q,'Model answer');$('ivBtns').innerHTML='<button type="button" class="btn" data-a="got">I had it</button><button type="button" class="btn line" data-a="missed">I missed it</button>'}
  if(a==='got')ivResult(true,'Nice.');
@@ -1166,9 +1232,9 @@ $('ivBtns').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if
  if(a==='next'){IR.i++;if(IR.i<IR.qs.length){ivShow();window.scrollTo(0,0)}else ivFinish()}});
 function ivFinish(){
  const n=IR.qs.length,r=IR.right,p=r/n;ivRuns.push({k:IR.m.k,n,s:r,at:Date.now()});LS.set('qf.iv',ivRuns.slice(-300));
- $('ivDLabel').textContent=IR.m.n+' · '+n+' questions';$('ivDScore').textContent=r+'/'+n;
+ $('ivDLabel').textContent=tx(IR.m.n)+' · '+tx('{n} questions',{n});$('ivDScore').textContent=r+'/'+n;
  $('ivDMsg').textContent=p===1?'Perfect round. Try a harder topic or a longer round.':p>=.7?'Strong round. Go through the ones you missed below.':p>=.4?'Solid start. Read the solutions below and try again tomorrow.':'Read each solution below out loud, then go again.';
- $('ivRev').innerHTML=IR.miss.length?`<h3>Review what you missed</h3>`+IR.miss.map(q=>{const a=ivNice(q);return `<details><summary><i>✕</i>${esc(q.q)}</summary><div class="ivSol">${a?`<b>Answer: ${esc(a)}</b>`:''}${esc(q.s)}</div></details>`}).join(''):'';
+ $('ivRev').innerHTML=IR.miss.length?`<h3>Review what you missed</h3>`+IR.miss.map(q=>{const a=ivNice(q);return `<details><summary><i>✕</i>${esc(q.q)}</summary><div class="ivSol">${a?`<b>${tx('Answer:')} ${esc(a)}</b>`:''}${esc(q.s)}</div></details>`}).join(''):'';
  IR=null;ivSt('done');window.scrollTo(0,0);
 }
 $('ivStart').onclick=ivStart;$('ivAgain').onclick=ivStart;$('ivBack').onclick=()=>{IR=null;drawIv()};
@@ -1187,15 +1253,16 @@ function drawMini(){
  $('rankNow').innerHTML=rankCard();
  $('tierBars').innerHTML=RANKS.map((r,i)=>`<div class="${ob!=null&&ob>=r[0]?'on':''}${ot===r?' cur':''}" style="--rk:${r[3]}"><b>${r[1]}</b><span class="small">${RANKS[i+1]?r[0]+'–'+(RANKS[i+1][0]-1):r[0]+'+'}</span></div>`).join('');
  const d=runs.find(r=>r.key==='daily:'+today());
- $('dailyInfo').textContent=d?`You scored ${d.score} today. Reruns are practice and don't change the board.`:'Same 120 seconds of Classic problems for everyone today. Your first run counts on the board.';
+ $('weakBtn').hidden=wkStats().length<3;
+ $('dailyInfo').textContent=d?tx("You scored {n} today. Reruns are practice and don't change the board.",{n:d.score}):'Same 120 seconds of Classic problems for everyone today. Your first run counts on the board.';
 }
 
 /* ---------- ranks ---------- */
 function officialBest(){const ck=cfgKey(PRESETS.classic);let m=null;runs.forEach(r=>{if((r.key===ck||r.key.startsWith('daily:')||r.key.startsWith('practice:daily:'))&&(m==null||r.score>m))m=r.score});return m}
-const badge=(t,big)=>`<span class="rk${big?' big':''}" style="--rk:${t[3]}"><i></i>${esc(t[1])}</span>`;
+const badge=(t,big)=>`<span class="rk${big?' big':''}" style="--rk:${t[3]}"><i></i>${esc(tx(t[1]))}</span>`;
 function rankCard(){const b=officialBest(),t=tierOf(b||0),i=RANKS.indexOf(t),nx=RANKS[i+1];
  const pct=nx?Math.max(3,Math.min(100,((b||0)-t[0])/(nx[0]-t[0])*100)):100;
- return `<div class="rkTop">${badge(t,true)}<span class="small">${b==null?'Play a Classic 120-second drill to get ranked.':'Best Classic score <b>'+b+'</b> · '+esc(t[2])}</span></div><div class="rkBar"><i style="width:${pct}%;background:${(nx||t)[3]}"></i></div><div class="small">${nx?`<b>${nx[0]-(b||0)}</b> more points to reach ${badge(nx)}`:'Top rank. Nothing left to prove.'}</div>`}
+ return `<div class="rkTop">${badge(t,true)}<span class="small">${b==null?'Play a Classic 120-second drill to get ranked.':tx('Best Classic score {b}',{b:'<b>'+b+'</b>'})+' · '+esc(tx(t[2]))}</span></div><div class="rkBar"><i style="width:${pct}%;background:${(nx||t)[3]}"></i></div><div class="small">${nx?tx('{n} more points to reach {r}',{n:'<b>'+(nx[0]-(b||0))+'</b>',r:badge(nx)}):'Top rank. Nothing left to prove.'}</div>`}
 
 
 /* ---------- keypad ---------- */
@@ -1217,14 +1284,14 @@ function start(o){
  rnd=o.seed!=null?mulberry(o.seed):Math.random;
  $('vsBar').hidden=!o.vs;if(!o.vs&&VS.stopSearch)vsStopSearch();
  B.classList.remove('finished');B.classList.add('playing');
- $('gLabel').textContent=o.label;$('gScore').textContent='0';$('gStreak').textContent='';
+ $('gLabel').textContent=tl(o.label);$('gScore').textContent='0';$('gStreak').textContent='';
  $('gHint').textContent=touch?(o.mode==='strict'?'Tap Submit for each answer':'Answers advance when right'):(o.mode==='strict'?'Enter to submit · Esc to quit':'Esc to quit');
  $('pad').querySelector('.k-ent').style.visibility=o.mode==='strict'?'visible':'hidden';
  next();ansEl.value='';if(!touch)ansEl.focus();scrollTo(0,0);
  requestAnimationFrame(tick);
  const g=G;clearTimeout(start.to);start.to=setTimeout(()=>{if(G===g&&!g.over)finish()},o.dur*1000+40);
 }
-function next(){let p;do{p=G.gen()}while(G.cur&&p.t===G.cur.t);G.cur=p;G.t0=performance.now();const el=$('gProb');el.textContent=p.t+(p.u?' ('+p.u+')':'');el.classList.toggle('long',el.textContent.length>13)}
+function next(){let p;do{p=G.gen()}while(G.cur&&p.t===G.cur.t);G.cur=p;G.t0=performance.now();const el=$('gProb');el.textContent=p.t+(p.u?' ('+tx(p.u)+')':'');el.classList.toggle('long',el.textContent.length>13)}
 function tick(){
  if(!G||G.over)return;
  const left=Math.max(0,G.end-performance.now());
@@ -1234,12 +1301,12 @@ function tick(){
 }
 const same=(v,c)=>{const x=parseFloat(v.replace(',','.').replace('−','-'));if(!isFinite(x)||/[.\-]$/.test(v))return false;return Math.abs(x-c.a)<=Math.max(c.tol||1e-6,roundTol(c.a))};
 function answer(ok){
- const ms=performance.now()-G.t0;G.log.push({op:G.cur.op,t:G.cur.t,ms,ok});
+ const ms=performance.now()-G.t0;G.log.push({op:G.cur.op,k:G.cur.k,t:G.cur.t,ms,ok});
  const el=$('gProb');el.classList.remove('flash','shake');void el.offsetWidth;
  if(ok){G.score++;G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);el.classList.add('flash')}
  else{G.wrong++;G.streak=0;el.classList.add('shake');if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}}
  $('gScore').textContent=G.score;if(G.vs)vsPush();
- $('gStreak').textContent=G.streak>=5?`${G.streak} in a row`:'';
+ $('gStreak').textContent=G.streak>=5?tx('{n} in a row',{n:G.streak}):'';
  ansEl.value='';next();
 }
 function onType(){if(G&&!G.over&&G.mode==='auto'&&same(ansEl.value,G.cur))answer(true)}
@@ -1258,7 +1325,7 @@ document.addEventListener('keydown',e=>{if(B.classList.contains('finished')&&e.k
 $('quitBtn').addEventListener('click',quit);
 
 function finish(){
- G.over=true;ansEl.blur();
+ G.over=true;ansEl.blur();wkAdd(G.log);
  if(G.vs)return vsEnd(G,false);
  const g=G,okLog=g.log.filter(x=>x.ok);
  const per={};okLog.forEach(x=>{(per[x.op]=per[x.op]||{n:0,ms:0}).n++;per[x.op].ms+=x.ms});
@@ -1271,10 +1338,10 @@ function finish(){
  const newOB=officialBest(),rUp=newOB!=null&&RANKS.indexOf(tierOf(newOB))>(prevOB==null?0:RANKS.indexOf(tierOf(prevOB)));
  B.classList.remove('playing');B.classList.add('finished');scrollTo(0,0);
  const rate=g.score*60/g.dur,t=tierOf(g.score*120/g.dur),ni=TIERS.indexOf(t)+1;
- $('dLabel').textContent=g.label+' · '+g.dur+'s'+(g.daily&&!firstDaily?' · practice rerun':'');
+ $('dLabel').textContent=tl(g.label)+' · '+g.dur+'s'+(g.daily&&!firstDaily?' · '+tx('practice rerun'):'');
  $('dScore').textContent=g.score;$('dTier').innerHTML=badge(t);
- $('dNext').textContent=ni<TIERS.length?`${Math.max(1,Math.ceil(TIERS[ni][0]*g.dur/120)-g.score)} more for ${TIERS[ni][1]}`:'Top tier.';
- const isPB=prevBest==null?g.score>0:g.score>prevBest;$('dPB').hidden=!isPB;$('dRank').hidden=!rUp;if(rUp)$('dRank').textContent='New rank: '+tierOf(newOB)[1];
+ $('dNext').textContent=ni<TIERS.length?tx('{n} more for {r}',{n:Math.max(1,Math.ceil(TIERS[ni][0]*g.dur/120)-g.score),r:tx(TIERS[ni][1])}):'Top tier.';
+ const isPB=prevBest==null?g.score>0:g.score>prevBest;$('dPB').hidden=!isPB;$('dRank').hidden=!rUp;if(rUp)$('dRank').textContent=tx('New rank: {r}',{r:tx(tierOf(newOB)[1])});
  $('dRate').textContent=rate.toFixed(1);
  $('dAvg').textContent=okLog.length?(okLog.reduce((s,x)=>s+x.ms,0)/okLog.length/1000).toFixed(2):'–';
  const strict=g.mode==='strict';
@@ -1284,6 +1351,7 @@ function finish(){
  $('dSlow').innerHTML=okLog.slice().sort((a,b)=>b.ms-a.ms).slice(0,5).map(x=>`<li><span>${esc(x.t)}</span><span>${(x.ms/1000).toFixed(1)} s</span></li>`).join('')||'<li>No correct answers this time.</li>';
  $('copied').textContent='';
  G.result={label:g.label,dur:g.dur,score:g.score,tier:t[1],rate};
+ $('dWeak').innerHTML=wkHTML(3,true);
  drawMini();vsShowInvite();
 }
 function opName(k){return OPN[k]||(L.find(l=>l.id===k)||{}).h||k}
@@ -1297,12 +1365,12 @@ function daily(){location.hash='#play';const s=clone(PRESETS.classic);start({key
 $('dailyBtn').addEventListener('click',daily);$('dailyBtn2').addEventListener('click',daily);
 $('again').addEventListener('click',()=>{const g=G;if(!g)return;start({key:g.key,label:g.label,dur:g.dur,mode:g.mode,gen:g.gen,daily:g.daily,seed:g.seed})});
 $('back').addEventListener('click',()=>{B.classList.remove('finished');G=null});
-$('copy').addEventListener('click',async()=>{const r=G?.result;if(!r)return;const txt=`Tickmath · ${r.label} ${r.dur}s: ${r.score} (${r.tier}, ${r.rate.toFixed(1)}/min).`;try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied.'}catch(e){$('copied').textContent=txt}});
+$('copy').addEventListener('click',async()=>{const r=G?.result;if(!r)return;const txt=tx('Tickmath · {l} {d}s: {s} ({r}, {m}/min).',{l:tl(r.label),d:r.dur,s:r.score,r:tx(r.tier),m:r.rate.toFixed(1)});try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied.'}catch(e){$('copied').textContent=txt}});
 
 /* ---------- stats ---------- */
 let chartRuns=[];
 function drawStats(){
- const groups={};runs.forEach(r=>{if(r.key.startsWith('practice:'))return;const k=r.key.startsWith('daily:')?'daily':r.key;groups[k]=k==='daily'?'Daily challenges':r.label+(r.key.startsWith('lesson:')?'':' · '+r.dur+'s')});
+ const groups={};runs.forEach(r=>{if(r.key.startsWith('practice:'))return;const k=r.key.startsWith('daily:')?'daily':r.key;groups[k]=k==='daily'?tx('Daily challenges'):tl(r.label)+(r.key.startsWith('lesson:')?'':' · '+r.dur+'s')});
  const sel=$('sKey'),cur=sel.value||cfgKey(S);
  sel.innerHTML=`<option value="all">All runs</option>`+Object.entries(groups).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');
  sel.value=groups[cur]||cur==='all'?cur:'all';
@@ -1315,7 +1383,8 @@ function drawStats(){
  chartRuns=rs;drawChart();
  const per={};runs.forEach(r=>Object.entries(r.per||{}).forEach(([k,x])=>{if(!OPN[k])return;(per[k]=per[k]||{n:0,ms:0}).n+=x.n;per[k].ms+=x.ms}));
  drawOpBars($('sOps'),per);
- $('sHist').innerHTML=runs.slice(-12).reverse().map(r=>{const d=new Date(r.at);return `<tr><td>${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</td><td>${esc(r.label)}</td><td><b>${r.score}</b></td><td>${(r.score*60/r.dur).toFixed(1)}</td></tr>`}).join('')||'<tr><td colspan="4">No runs yet.</td></tr>';
+ drawWeak();
+ $('sHist').innerHTML=runs.slice(-12).reverse().map(r=>{const d=new Date(r.at);return `<tr><td>${d.toLocaleDateString(LANG,{month:'short',day:'numeric'})}</td><td>${esc(tl(r.label))}</td><td><b>${r.score}</b></td><td>${(r.score*60/r.dur).toFixed(1)}</td></tr>`}).join('')||'<tr><td colspan="4">No runs yet.</td></tr>';
 }
 $('sKey').addEventListener('change',drawStats);
 function drawChart(){
@@ -1332,9 +1401,80 @@ function drawChart(){
  +(n>2?`<polyline points="${avg.map(q=>q[0]+','+q[1]).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`:'')
  +(n<=80?pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${q[2]?4:2.5}" fill="${q[2]?'var(--acc)':'var(--bg)'}" stroke="${q[2]?'var(--acc)':'currentColor'}" stroke-opacity="${q[2]?1:.5}" stroke-width="1.5"/>`).join(''):'')
  +(n>2?`<text x="${W-p.r}" y="${Math.max(14,avg[n-1][1]-10)}" text-anchor="end" font-size="13" font-weight="600" fill="var(--acc)">5-run average</text>`:'')
- +`<text x="${p.l}" y="${H-4}" font-size="12" fill="currentColor" opacity=".55">Run 1</text><text x="${W-p.r}" y="${H-4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".55">Run ${n} · blue dots are new bests</text>`;
+ +`<text x="${p.l}" y="${H-4}" font-size="12" fill="currentColor" opacity=".55">${tx('Run {n}',{n:1})}</text><text x="${W-p.r}" y="${H-4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".55">${tx('Run {n} · blue dots are new bests',{n})}</text>`;
 }
 const chartRO=new ResizeObserver(()=>drawChart());chartRO.observe($('chart'));
+
+/* ---------- weak spots ---------- */
+// Every answered drill problem is tagged with a skill (e.g. times 7, 2-digit addition with carrying).
+// The last 30 answers per skill are kept on this device; skills slower than your average, or often wrong, rank first.
+const SKN={add2:'2-digit addition, no carrying',add2c:'2-digit addition with carrying',add3:'3-digit addition',add4:'Addition with 4+ digits',
+ sub2:'2-digit subtraction, no borrowing',sub2b:'2-digit subtraction with borrowing',sub3:'3-digit subtraction',sub4:'Subtraction with 4+ digits',
+ mulT:'Times 13 to 25',mulL:'Multiplying two numbers above 25',divT:'Dividing by 13 to 25',divL:'Dividing by numbers above 25',
+ pct:'Percent of a number',sqS:'Squares up to 30',sqL:'Squares from 31 to 99',
+ dec0:'Decimal × whole number',dec1:'Decimal multipliers',dec2:'Dividing by decimals',
+ frac0:'Fraction of a number',frac1:'Adding fractions',frac2:'Fractions to percent',
+ chg0:'Growing by a percent',chg1:'Percent change',chg2:'What percent of',
+ fin0:'EBITDA × multiple',fin1:'Finding the multiple',fin2:'Price from P/E',fin3:'Margin to EBITDA',fin4:'Rule of 72',fin5:'EBIT to NOPAT'};
+const skName=k=>{const m=/^(mul|div)(\d+)$/.exec(k);return m?tx(m[1]==='mul'?'Times {n}':'Dividing by {n}',{n:m[2]}):tx(SKN[k]||k)};
+const skOp=k=>(/^(add|sub|mul|div|pct|sq|dec|frac|chg|fin)/.exec(k)||[0,'add'])[1];
+function skGen(k){
+ let m;const y2=()=>ri(3,99);
+ if(m=/^mul(\d+)$/.exec(k)){const n=+m[1],y=y2();return rnd()<.5?{t:`${n} × ${y}`,a:n*y}:{t:`${y} × ${n}`,a:n*y}}
+ if(m=/^div(\d+)$/.exec(k)){const n=+m[1],y=y2();return{t:`${n*y} ÷ ${n}`,a:y}}
+ const rej=(g,ok)=>{let r;for(let i=0;i<60;i++){r=g();if(ok(r))break}return r};
+ const add=(x,y)=>({t:`${x} + ${y}`,a:x+y}),sub=(a,b)=>({t:`${a} − ${b}`,a:a-b}),mul=(x,y)=>({t:`${x} × ${y}`,a:x*y}),div=(x,y)=>({t:`${x*y} ÷ ${x}`,a:y});
+ switch(k){
+  case 'add2':case 'add2c':return add(...rej(()=>[ri(10,99),ri(10,99)],([x,y])=>kAdd(x,y)===k));
+  case 'add3':return add(ri(100,999),ri(100,999));
+  case 'add4':return add(ri(1000,9999),ri(100,9999));
+  case 'sub2':case 'sub2b':return sub(...rej(()=>{const a=ri(21,99);return[a,ri(10,a-1)]},([a,b])=>kSub(a,b)===k));
+  case 'sub3':{const a=ri(200,999);return sub(a,ri(100,a-1))}
+  case 'sub4':{const a=ri(2000,9999);return sub(a,ri(100,a-1))}
+  case 'mulT':return mul(ri(13,25),y2());
+  case 'mulL':return mul(ri(26,99),ri(26,99));
+  case 'divT':return div(ri(13,25),y2());
+  case 'divL':return div(ri(26,99),y2());
+  case 'pct':return GEN.pct();
+  case 'sqS':{const n=ri(11,30);return{t:`${n}²`,a:n*n}}
+  case 'sqL':{const n=ri(31,99);return{t:`${n}²`,a:n*n}}
+ }
+ if(m=/^(dec|frac|chg|fin)(\d)$/.exec(k))return GEN[m[1]](S.ops,+m[2]);
+ return add(ri(10,99),ri(10,99));
+}
+let WK=LS.get('qf.wk',{});if(!WK||typeof WK!=='object')WK={};
+function wkAdd(log){let ch=0;(log||[]).forEach(x=>{if(!x.k)return;const a=WK[x.k]||(WK[x.k]={s:[],e:''});a.s.push([Math.round(Math.min(x.ms,20000)),x.ok?1:0]);if(a.s.length>30)a.s.splice(0,a.s.length-30);a.e=x.t;ch=1});if(ch)LS.set('qf.wk',WK)}
+function wkStats(){
+ const rows=[];let tot=0,cnt=0;
+ for(const k in WK){const s=WK[k]&&WK[k].s;if(!Array.isArray(s)||s.length<4)continue;const ok=s.filter(x=>x[1]),sum=ok.reduce((a,x)=>a+x[0],0);
+  rows.push({k,n:s.length,ms:ok.length?sum/ok.length:20000,acc:ok.length/s.length,e:WK[k].e||''});tot+=sum;cnt+=ok.length}
+ const base=cnt?tot/cnt:1;rows.forEach(r=>{r.x=r.ms/base;r.w=r.x*(1+1.5*(1-r.acc))});
+ rows.sort((a,b)=>b.w-a.w);return rows;
+}
+function wkHTML(lim,inDone){
+ const rows=wkStats();
+ if(rows.length<3)return inDone?'':`<p class="small">${tx('Play a few drills and your weak spots show up here. Every answer counts.')}</p>`;
+ let weak=rows.filter(r=>r.w>=1.15).slice(0,lim);
+ if(!weak.length)return (inDone?`<h3 style="margin-top:16px">${tx('Your weak spots')}</h3>`:'')+`<p class="small">${tx('No weak spots right now: every problem type is close to your average speed.')}</p>`;
+ const mx=Math.max(...weak.map(r=>r.w));
+ return (inDone?`<h3 style="margin-top:16px">${tx('Your weak spots')}</h3>`:'')+`<div class="wk">${weak.map(r=>`<div class="wkRow"><div><b>${esc(skName(r.k))}</b><span>${esc(tx('e.g. {x}',{x:r.e}))}</span></div><s style="--w:${Math.max(6,r.w/mx*100)}%"></s><em>${r.x.toFixed(1)}×</em><span>${(r.ms/1000).toFixed(1)} s${r.acc<1?' · '+tx('{n}% right',{n:Math.round(r.acc*100)}):''}</span></div>`).join('')}</div>`
+  +(inDone?`<button type="button" class="btn line" id="dWeakGo">${tx('Drill my weak spots')}</button>`:'');
+}
+function drawWeak(){
+ $('wkList').innerHTML=wkHTML(6,false);
+ const rows=wkStats();$('wkGo').hidden=rows.length<3;
+ const fast=rows.slice().sort((a,b)=>a.w-b.w).slice(0,3);
+ $('wkFast').textContent=rows.length>=6?tx('Your fastest: {x}.',{x:fast.map(r=>skName(r.k)).join(', ')}):'';
+}
+function weakDrill(){
+ const rows=wkStats();if(rows.length<3)return;
+ const weak=rows.filter(r=>r.w>=1.15).slice(0,4),pool=weak.length?weak:rows.slice(0,3),tot=pool.reduce((s,r)=>s+r.w,0);
+ // three in four problems come from your weak spots, the rest from everything you've played
+ const gen=()=>{let k;if(rnd()<.75){let x=rnd()*tot;k=pool[pool.length-1].k;for(const r of pool){x-=r.w;if(x<=0){k=r.k;break}}}else k=pick(rows).k;return{op:skOp(k),k,...skGen(k)}};
+ location.hash='#play';start({key:'weak',label:'Weak spots',dur:60,mode:'auto',gen});
+}
+$('wkGo').addEventListener('click',weakDrill);$('weakBtn').addEventListener('click',weakDrill);
+$('dWeak').addEventListener('click',e=>{if(e.target.id==='dWeakGo')weakDrill()});
 
 /* ---------- records (local) ---------- */
 /* ---------- accounts, sync and leaderboard (cloud.js) ---------- */
@@ -1376,9 +1516,9 @@ $('aReset').addEventListener('click',()=>{const em=$('aEmail').value.trim();if(!
 $('meForm').addEventListener('submit',async e=>{e.preventDefault();try{await C.setName($('meName').value);$('meMsg').className='aMsg ok';$('meMsg').textContent='Saved.';drawLB()}catch(err){$('meMsg').className='aMsg';$('meMsg').textContent=err.message}});
 $('meOut').addEventListener('click',async()=>{await C.out();hideAuth()});
 $('meDel').addEventListener('click',async()=>{
- if(!confirm('Delete your Tickmath account? Your name, scores and leaderboard entries are erased for good. Scores saved on this device stay here.'))return;
+ if(!confirm(tx('Delete your Tickmath account? Your name, scores and leaderboard entries are erased for good. Scores saved on this device stay here.')))return;
  const days=[...new Set(runs.filter(r=>r.key.startsWith('daily:')).map(r=>r.key.slice(6)))];
- try{await C.deleteAccount(days);LS.set('qf.entered','guest');hideAuth();alert('Your account has been deleted.')}catch(e){$('meMsg').className='aMsg';$('meMsg').textContent=e.message}});
+ try{await C.deleteAccount(days);LS.set('qf.entered','guest');hideAuth();alert(tx('Your account has been deleted.'))}catch(e){$('meMsg').className='aMsg';$('meMsg').textContent=e.message}});
 $('lbSign').addEventListener('click',()=>showAuth(false));
 const LBT=[['daily',"Today's daily"],['classic','Classic'],['quant','Quant trading'],['ib','Banking'],['test','8-minute test'],['hard','Hardcore']];
 const lbRank=r=>{const v=lbTab==='daily'||lbTab==='classic'?r.score:r.classic;return typeof v==='number'?badge(tierOf(v)):''};
@@ -1426,8 +1566,8 @@ async function drawPush(msg){
  const ok=await C.push.supported();let h='';
  if(!ok){if(isIOS&&!standalone)h='<p class="small">To get a notification when a friend challenges you, add Tickmath to your Home Screen (Share, then Add to Home Screen) and open it from there.</p>';}
  else if(Notification.permission==='denied')h='<p class="small">Notifications are blocked for this site. Allow them in your browser or phone settings to hear about challenges.</p>';
- else if(C.push.on())h=`<p class="small"><b>Notifications on.</b> You'll hear about challenges and friend requests even when Tickmath is closed.${msg?' '+esc(msg):''}</p><button type="button" class="btn sm line" data-act="ptest">Test</button><button type="button" class="btn sm line" data-act="poff">Turn off</button>`;
- else h=`<p class="small">Get a notification when a friend challenges you, even with Tickmath closed.${msg?' '+esc(msg):''}</p><button type="button" class="btn sm" data-act="pon">Turn on notifications</button>`;
+ else if(C.push.on())h=`<p class="small"><b>${tx('Notifications on.')}</b> ${tx("You'll hear about challenges and friend requests even when Tickmath is closed.")}${msg?' '+esc(tx(msg)):''}</p><button type="button" class="btn sm line" data-act="ptest">Test</button><button type="button" class="btn sm line" data-act="poff">Turn off</button>`;
+ else h=`<p class="small">${tx('Get a notification when a friend challenges you, even with Tickmath closed.')}${msg?' '+esc(tx(msg)):''}</p><button type="button" class="btn sm" data-act="pon">Turn on notifications</button>`;
  el.innerHTML=h;el.hidden=!h;
 }
 async function vsPushAct(a,b){
@@ -1459,7 +1599,7 @@ function drawVs(fresh){
  if(!C)g='<div class="empty">1v1 needs an internet connection. Check your connection, then reload.</div>';
  else if(!ME)g='<div class="row"><button type="button" class="btn big" id="vsSignIn">Sign in to play</button><span class="small">You need an account so friends can find you.</span></div>';
  else if(VS.p===undefined)g='<p class="small">Loading…</p>';
- else if(!VS.p)g=`<form class="vsAdd" id="vsName" autocomplete="off" style="flex-wrap:wrap"><label class="small" style="width:100%" for="vsNameIn">Pick a username. Friends use it to add you.</label><input id="vsNameIn" placeholder="e.g. ${esc(suggestName())}" maxlength="16" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">Save</button></form><p class="small" id="vsNameMsg" aria-live="polite">3 to 16 letters, numbers or underscores.</p>`;
+ else if(!VS.p)g=`<form class="vsAdd" id="vsName" autocomplete="off" style="flex-wrap:wrap"><label class="small" style="width:100%" for="vsNameIn">Pick a username. Friends use it to add you.</label><input id="vsNameIn" placeholder="${esc(tx('e.g. {x}',{x:suggestName()}))}" maxlength="16" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">Save</button></form><p class="small" id="vsNameMsg" aria-live="polite">3 to 16 letters, numbers or underscores.</p>`;
  if(gate.dataset.g!==g){gate.innerHTML=g;gate.dataset.g=g}
  gate.hidden=!g;$('vsMain').hidden=!!g;$('vsFriendsBand').hidden=!!g;$('vsTopBand').hidden=!C;
  if(!g){
@@ -1484,7 +1624,7 @@ function drawFriends(){
  if(inc.length)h+='<li class="head">Friend requests</li>'+inc.map(f=>{const id=other(f);return `<li><button type="button" class="who" data-act="prof" data-id="${id}"><span class="av">${esc(initials(f.names?.[id]))}</span><div><b>${nm(f,id)}</b><span>Wants to be friends</span></div></button><div class="acts"><button type="button" class="btn sm" data-act="acc" data-id="${f.id}">Accept</button><button type="button" class="btn line sm" data-act="rm" data-id="${f.id}">Decline</button></div></li>`}).join('');
  if(out.length)h+='<li class="head">Sent</li>'+out.map(f=>{const id=other(f);return `<li><div class="who"><span class="av">${esc(initials(f.names?.[id]))}</span><div><b>${nm(f,id)}</b><span>Waiting for them to accept</span></div></div><div class="acts"><button type="button" class="btn line sm" data-act="rm" data-id="${f.id}">Cancel</button></div></li>`}).join('');
  $('vsReq').innerHTML=h;
- $('vsFriends').innerHTML='<li class="head">Your friends</li>'+(acc.length?acc.map(({f,id,p})=>`<li><button type="button" class="who" data-act="prof" data-id="${id}"><span class="av">${esc(initials(p?.username||f.names?.[id]))}</span><div><b>${nm(f,id)}</b><span><i class="dot${online(p)?' on':''}"></i>${online(p)?'Online':'Offline'}${p?' · '+(p.trophies??1000)+' trophies':''}</span></div></button><div class="acts"><button type="button" class="btn sm" data-act="ch" data-id="${id}">Challenge</button></div></li>`).join(''):`<li><span class="small">No friends yet. Add one by username above, or tell them yours: <b>${esc(atU(VS.p.username))}</b></span></li>`);
+ $('vsFriends').innerHTML='<li class="head">Your friends</li>'+(acc.length?acc.map(({f,id,p})=>`<li><button type="button" class="who" data-act="prof" data-id="${id}"><span class="av">${esc(initials(p?.username||f.names?.[id]))}</span><div><b>${nm(f,id)}</b><span><i class="dot${online(p)?' on':''}"></i>${tx(online(p)?'Online':'Offline')}${p?' · '+tx('{n} trophies',{n:p.trophies??1000}):''}</span></div></button><div class="acts"><button type="button" class="btn sm" data-act="ch" data-id="${id}">Challenge</button></div></li>`).join(''):`<li><span class="small">No friends yet. Add one by username above, or tell them yours: <b>${esc(atU(VS.p.username))}</b></span></li>`);
 }
 async function drawTop(){
  const el=$('vsTop');if(!el.innerHTML)el.innerHTML='<li><span class="small">Loading…</span></li>';
@@ -1524,10 +1664,10 @@ async function vsProfile(id){
  if(!mine&&VS.p)acts=friend?`<button type="button" class="btn" data-act="ch" data-id="${id}">Challenge</button><button type="button" class="btn line" data-act="rm" data-id="${fr.id}">Remove friend</button>`
   :fr?'<span class="small">Friend request pending</span>':`<button type="button" class="btn" data-act="add" data-u="${esc(p.username)}">Add friend</button>`;
  sheet(`<div class="vsWho"><span class="av big">${esc(initials(p.username))}</span><div><b>${esc(atU(p.username))}</b><span>${!mine&&online(p)?'<i class="dot on"></i>Online':!mine?'<i class="dot"></i>Offline':'This is you'}</span></div></div>
- <div class="row" style="margin-top:14px">${p.best!=null?badge(tierOf(p.best),true)+`<span class="small">Best Classic score ${p.best}</span>`:'<span class="small">No Classic score yet</span>'}</div>
+ <div class="row" style="margin-top:14px">${p.best!=null?badge(tierOf(p.best),true)+`<span class="small">${tx('Best Classic score {b}',{b:p.best})}</span>`:'<span class="small">No Classic score yet</span>'}</div>
  <div class="tiles vsTiles"><div><b>${p.trophies??1000}</b><span>Trophies</span></div><div><b>${p.w||0}</b><span>Wins</span></div><div><b>${p.l||0}</b><span>Losses</span></div><div><b>${p.d||0}</b><span>Draws</span></div></div>
  <h4>Recent matches</h4>
- <ul class="recent">${rec.length?rec.map(r=>`<li><span><span class="${esc(r.r)}">${r.r==='W'?'Win':r.r==='L'?'Loss':'Draw'}</span> vs ${esc(atU(r.o))}<span class="small"> · ${r.k==='r'?'Ranked':esc(vsMatchText({mode:r.m,dur:r.t}))}</span></span><span>${+r.a||0} – ${+r.b||0}</span></li>`).join(''):'<li><span class="small">No matches yet.</span></li>'}</ul>
+ <ul class="recent">${rec.length?rec.map(r=>`<li><span><span class="${esc(r.r)}">${tx(r.r==='W'?'Win':r.r==='L'?'Loss':'Draw')}</span> ${tx('vs')} ${esc(atU(r.o))}<span class="small"> · ${r.k==='r'?tx('Ranked'):esc(vsMatchText({mode:r.m,dur:r.t}))}</span></span><span>${+r.a||0} – ${+r.b||0}</span></li>`).join(''):'<li><span class="small">No matches yet.</span></li>'}</ul>
  ${acts?`<div class="acts">${acts}</div>`:''}`);
 }
 $('sheetBody').addEventListener('click',async e=>{
@@ -1547,15 +1687,15 @@ $('sheetBody').addEventListener('click',async e=>{
 const VS_MODES=[['classic','Classic'],['warm','Warm-up'],['quant','Quant'],['ib','Banking'],['hard','Hardcore']],VS_DURS=[[30,'30 s'],[60,'1 min'],[120,'2 min']];
 const vsModeName=k=>(VS_MODES.find(x=>x[0]===k)||VS_MODES[0])[1];
 const vsDurName=d=>(VS_DURS.find(x=>x[0]===d)||[0,d+' s'])[1];
-const vsMatchText=d=>vsModeName(d?.mode||'classic')+' · '+vsDurName(d?.dur||60);
+const vsMatchText=d=>tx(vsModeName(d?.mode||'classic'))+' · '+tx(vsDurName(d?.dur||60));
 function vsPick(id){
  if(!VS.p||VS.m||VS.stopSearch)return;
  const o=LS.get('qf.vsPick',{mode:'classic',dur:60}),name=VS.fp[id]?.username;
  const draw=()=>{$('vpMode').innerHTML=VS_MODES.map(([k,n])=>`<button type="button" data-act="pm" data-v="${k}" aria-pressed="${o.mode===k}">${n}</button>`).join('');
   $('vpDur').innerHTML=VS_DURS.map(([d,n])=>`<button type="button" data-act="pd" data-v="${d}" aria-pressed="${o.dur===d}">${n}</button>`).join('');
-  $('vpDesc').textContent=PRESETS[o.mode].desc.replace(/, 60 seconds$/,'')+(PRESETS[o.mode].mode==='strict'?'. Submit each answer.':'.')};
+  $('vpDesc').textContent=tx(PRESETS[o.mode].desc.replace(/, 60 seconds$/,''))+(PRESETS[o.mode].mode==='strict'?'. '+tx('Submit each answer.'):'.')};
  VS.pick=o;
- sheet(`<h3>Challenge ${esc(atU(name||'friend'))}</h3><div class="vsPick"><div><p class="small">Mode</p><div class="seg" id="vpMode" role="group" aria-label="Mode"></div><p class="small" id="vpDesc"></p></div><div><p class="small">Length</p><div class="seg" id="vpDur" role="group" aria-label="Length"></div></div></div><div class="acts"><button type="button" class="btn" data-act="send" data-id="${id}">Send challenge</button><button type="button" class="btn line" data-act="close">Cancel</button></div>`);
+ sheet(`<h3>${esc(tx('Challenge {x}',{x:atU(name||'friend')}))}</h3><div class="vsPick"><div><p class="small">Mode</p><div class="seg" id="vpMode" role="group" aria-label="Mode"></div><p class="small" id="vpDesc"></p></div><div><p class="small">Length</p><div class="seg" id="vpDur" role="group" aria-label="Length"></div></div></div><div class="acts"><button type="button" class="btn" data-act="send" data-id="${id}">Send challenge</button><button type="button" class="btn line" data-act="close">Cancel</button></div>`);
  VS.pickDraw=draw;draw();
 }
 // Direct challenge: send an invite and wait up to 90 s for an answer.
@@ -1573,9 +1713,9 @@ async function vsChallenge(id,opt){
   if(why==='live'){VS.onClose=null;$('sheet').hidden=true;return vsPlay(mid)}
   C.vs.cancelInvite(mid);
   if(why==='cancel')return;
-  sheet(`<h3>${why==='declined'?esc(atU(name))+' declined':'No answer'}</h3><p class="small">${why==='declined'?'Maybe next time.':esc(atU(name))+' didn\'t answer in time. They may not have notifications on. Try again when they\'re online.'}</p><div class="acts"><button type="button" class="btn" data-act="close">OK</button></div>`);
+  sheet(`<h3>${why==='declined'?esc(tx('{x} declined',{x:atU(name)})):tx('No answer')}</h3><p class="small">${why==='declined'?tx('Maybe next time.'):esc(tx("{x} didn't answer in time. They may not have notifications on. Try again when they're online.",{x:atU(name)}))}</p><div class="acts"><button type="button" class="btn" data-act="close">OK</button></div>`);
  }
- sheet(`<h3>Challenge sent</h3><p>${vsMatchText(opt)}. Waiting for ${esc(atU(name))} to accept… <b id="invLeft">90 s</b></p><p class="small">They see it if Tickmath is open, or as a notification if they turned those on.</p><div class="acts"><button type="button" class="btn line" data-act="close">Cancel</button></div>`,()=>done('cancel'));
+ sheet(`<h3>${tx('Challenge sent')}</h3><p>${vsMatchText(opt)}. ${esc(tx('Waiting for {x} to accept…',{x:atU(name)}))} <b id="invLeft">90 s</b></p><p class="small">They see it if Tickmath is open, or as a notification if they turned those on.</p><div class="acts"><button type="button" class="btn line" data-act="close">Cancel</button></div>`,()=>done('cancel'));
  un=C.vs.watchMatch(mid,d=>{if(!d)return;if(d.status==='live')done('live');else if(d.status==='declined')done('declined')},()=>{});
 }
 // Incoming challenge pop-up (never interrupts a drill; shown when it ends).
@@ -1585,7 +1725,7 @@ function vsShowInvite(){
  if(!inv)return;
  VS.seenInv.add(inv.id);VS.invShown=inv.id;
  const from=inv.names?.[inv.from];
- sheet(`<h3>${esc(atU(from))} challenges you</h3><p><b>${vsMatchText(inv)}</b>. Same problems for both of you, highest score wins.</p><div class="acts"><button type="button" class="btn" data-act="accInv" data-id="${inv.id}">Accept</button><button type="button" class="btn line" data-act="decInv" data-id="${inv.id}">Decline</button></div>`,()=>{C.vs.answer(inv.id,false).catch(()=>{})});
+ sheet(`<h3>${esc(tx('{x} challenges you',{x:atU(from)}))}</h3><p><b>${vsMatchText(inv)}</b>. ${tx('Same problems for both of you, highest score wins.')}</p><div class="acts"><button type="button" class="btn" data-act="accInv" data-id="${inv.id}">Accept</button><button type="button" class="btn line" data-act="decInv" data-id="${inv.id}">Decline</button></div>`,()=>{C.vs.answer(inv.id,false).catch(()=>{})});
 }
 async function vsAnswer(id,yes){
  VS.onClose=null;VS.invShown=null;$('sheet').hidden=true;
@@ -1601,7 +1741,7 @@ function vsFind(){
   mid=>{VS.stopSearch=null;vsStopSearch();vsPlay(mid)},
   ()=>{vsStopSearch();$('vsFindMsg').textContent='Couldn\'t search. Check your connection.'});
  clearInterval(VS.searchT);
- VS.searchT=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);$('vsSearchT').textContent=s+' s'+(s>=40?' · Few players are searching right now. Try challenging a friend.':'')},1000);
+ VS.searchT=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);$('vsSearchT').textContent=s+' s'+(s>=40?' · '+tx('Few players are searching right now. Try challenging a friend.'):'')},1000);
  $('vsSearchT').textContent='0 s';drawVs();
 }
 function vsStopSearch(){if(VS.stopSearch){VS.stopSearch();VS.stopSearch=null}clearInterval(VS.searchT);drawVs()}
@@ -1631,7 +1771,7 @@ function vsCountdown(){
  if(location.hash!=='#play')location.hash='#play';
  B.classList.add('playing');scrollTo(0,0);
  $('vsBar').hidden=false;$('vbOpp').textContent=atU(m.oppName);$('vbMeS').textContent='0';vsBars();
- $('gLabel').textContent='vs '+atU(m.oppName);$('gScore').textContent='0';$('gTime').textContent=m.d.dur;$('gBar').style.width='100%';$('gStreak').textContent='';$('gHint').textContent=vsMatchText(m.d);
+ $('gLabel').textContent=tx('vs {x}',{x:atU(m.oppName)});$('gScore').textContent='0';$('gTime').textContent=m.d.dur;$('gBar').style.width='100%';$('gStreak').textContent='';$('gHint').textContent=vsMatchText(m.d);
  const el=$('gProb');let n=3;el.classList.remove('long');el.textContent=n;ansEl.value='';
  clearInterval(VS.cd);
  VS.cd=setInterval(()=>{n--;if(n>0){el.textContent=n;return}clearInterval(VS.cd);VS.cd=null;
@@ -1650,7 +1790,7 @@ function vsEnd(g,forfeit){
  m.ended=true;m.forfeit=forfeit;if(g)m.mine=g.score;clearTimeout(m.pending);
  C.vs.score(m.id,m.mine,forfeit?'quit':true).catch(()=>{});
  location.hash='#vs';
- sheet(`<h3>${forfeit?'You left the match':'Time!'}</h3><p>You scored <b>${m.mine}</b>. Waiting for ${esc(atU(m.oppName))} to finish…</p>`);
+ sheet(`<h3>${tx(forfeit?'You left the match':'Time!')}</h3><p>${tx('You scored {n}.',{n:'<b>'+m.mine+'</b>'})} ${esc(tx('Waiting for {x} to finish…',{x:atU(m.oppName)}))}</p>`);
  m.wait=setTimeout(()=>vsMaybeResult(true),9000);
  vsMaybeResult(forfeit);
 }
@@ -1672,8 +1812,8 @@ function vsApply(m,o,prev){
 function vsShowResult(m,o){
  VS.resId=m.id;
  sheet(`<div class="vsRes ${o.r.toLowerCase()}">${o.r==='W'?'You win':o.r==='L'?'You lose':'Draw'}</div>
- <div class="vsScore"><span>You ${o.a}</span><span class="small">vs</span><span>${esc(atU(m.oppName))} ${o.b}</span></div>
- <p class="small">${m.forfeit?'Leaving counts as a loss. ':o.of==='quit'?esc(atU(m.oppName))+' left the match. ':!o.of?esc(atU(m.oppName))+' hasn\'t finished yet; this updates if their final score comes in. ':''}${o.ranked?(o.delta>0?'+':'')+o.delta+' trophies, now '+(VS.p.trophies)+'.':'Friend match: trophies unchanged.'}</p>
+ <div class="vsScore"><span>${tx('You')} ${o.a}</span><span class="small">${tx('vs')}</span><span>${esc(atU(m.oppName))} ${o.b}</span></div>
+ <p class="small">${m.forfeit?tx('Leaving counts as a loss.')+' ':o.of==='quit'?esc(tx('{x} left the match.',{x:atU(m.oppName)}))+' ':!o.of?esc(tx("{x} hasn't finished yet; this updates if their final score comes in.",{x:atU(m.oppName)}))+' ':''}${o.ranked?tx('{d} trophies, now {n}.',{d:(o.delta>0?'+':'')+o.delta,n:VS.p.trophies}):tx('Friend match: trophies unchanged.')}</p>
  <div class="acts"><button type="button" class="btn" data-act="again">${o.ranked?'Play again':'Rematch'}</button><button type="button" class="btn line" data-act="close">Done</button></div>`,()=>{VS.resId=null});
  drawVs();
 }
@@ -1794,11 +1934,11 @@ function drawBoard(){
  const rec=records(),dailies=runs.filter(r=>r.key.startsWith('daily:'));
  const solvedN=Object.keys(solved).filter(k=>Q.some(q=>q.id===k)).length;
  $('recTop').innerHTML=[[dayStreak(),'Day streak'],[runs.length,'Runs'],[dailies.length?Math.max(...dailies.map(r=>r.score)):'–','Best daily'],[solvedN+'/'+Q.length,'Questions solved']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
- $('board').innerHTML=rec.map(r=>`<li${r.best?'':' style="opacity:.6"'}><span class="pos">${r.dur>=60?r.dur/60+'m':r.dur+'s'}</span><span>${r.name}<br><span class="small">${r.best?tierOf(r.best.score*120/r.dur)[1]+' · '+new Date(r.best.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+r.n+' runs':'Not played yet'}</span></span><span class="sc">${r.best?r.best.score:'–'}</span></li>`).join('');
+ $('board').innerHTML=rec.map(r=>`<li${r.best?'':' style="opacity:.6"'}><span class="pos">${r.dur>=60?r.dur/60+'m':r.dur+'s'}</span><span>${r.name}<br><span class="small">${r.best?tx(tierOf(r.best.score*120/r.dur)[1])+' · '+new Date(r.best.at).toLocaleDateString(LANG,{month:'short',day:'numeric'})+' · '+tx('{n} runs',{n:r.n}):tx('Not played yet')}</span></span><span class="sc">${r.best?r.best.score:'–'}</span></li>`).join('');
 }
 $('shareRec').addEventListener('click',async()=>{
- const lines=records().filter(r=>r.best).map(r=>`${r.name}: ${r.best.score}`);
- const txt=`My Tickmath records\n${lines.join('\n')||'No runs yet'}\nRank: ${officialBest()==null?'unranked':tierOf(officialBest())[1]}\nStreak: ${dayStreak()} days\nBeat me: ${location.origin+location.pathname}`;
+ const lines=records().filter(r=>r.best).map(r=>`${tx(r.name)}: ${r.best.score}`);
+ const txt=[tx('My Tickmath records'),lines.join('\n')||tx('No runs yet'),tx('Rank: {r}',{r:officialBest()==null?tx('unranked'):tx(tierOf(officialBest())[1])}),tx('Streak: {n} days',{n:dayStreak()}),tx('Beat me: {u}',{u:location.origin+location.pathname})].join('\n');
  try{await navigator.clipboard.writeText(txt);$('shareMsg').textContent='Copied. Paste it anywhere.'}catch(e){$('shareMsg').textContent=txt}});
 /* backup */
 $('exportBtn').addEventListener('click',()=>{
@@ -1812,7 +1952,7 @@ $('importFile').addEventListener('change',async e=>{
   d.runs.forEach(r=>{if(r&&r.id&&typeof r.score==='number'&&typeof r.key==='string'&&!have.has(r.id)){runs.push({id:String(r.id),at:+r.at||Date.now(),key:r.key,label:String(r.label||''),dur:+r.dur||120,score:+r.score,wrong:+r.wrong||0,streak:+r.streak||0,per:r.per&&typeof r.per==='object'?r.per:{}});n++}});
   runs.sort((a,b)=>a.at-b.at);saveLocal();
   if(d.solved&&typeof d.solved==='object')for(const k in d.solved)if(!solved[k])solved[k]=+d.solved[k]||1;LS.set('qf.solved',solved);
-  $('bakMsg').textContent=`Restored ${n} runs.`;drawBoard();drawMini();
+  $('bakMsg').textContent=tx('Restored {n} runs.',{n});drawBoard();drawMini();
  }catch(err){$('bakMsg').textContent='That file is not a Tickmath backup.'}
  e.target.value=''});
 /* install */
